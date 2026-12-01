@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACERVO FEMINISTA — Repositório Enciclopédico & Indexação Colaborativa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0A0A0A',
+            paper: '#F8F5F6',
+            paperDark: '#EFE9EC',
+            magenta: '#F24484',
+            magentaDeep: '#E83A7A',
+            magentaSoft: '#FDE8F0'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          },
+          boxShadow: {
+            'woodcut': '5px 5px 0px 0px #0A0A0A',
+            'woodcut-magenta': '5px 5px 0px 0px #F24484',
+            'woodcut-sm': '3px 3px 0px 0px #0A0A0A',
+            'woodcut-lg': '8px 8px 0px 0px #0A0A0A'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Textura sutil de papel e estética de xilogravura editorial */
+    body {
+      background-color: #F8F5F6;
+      color: #0A0A0A;
+      background-image: radial-gradient(rgba(10, 10, 10, 0.06) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* Padrão de hachura de xilogravura para fundos gráficos */
+    .woodcut-hatch {
+      background-color: #0A0A0A;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #0A0A0A,
+        #0A0A0A 3px,
+        #F24484 3px,
+        #F24484 5px
+      );
+    }
+
+    .woodcut-hatch-subtle {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(10, 10, 10, 0.08) 0px,
+        rgba(10, 10, 10, 0.08) 1px,
+        transparent 1px,
+        transparent 6px
+      );
+    }
+
+    /* Carimbo gráfico rotacionado */
+    .stamp-badge {
+      position: relative;
+      border: 3px solid #0A0A0A;
+      box-shadow: 5px 5px 0px #0A0A0A;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stamp-badge:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #0A0A0A;
+    }
+
+    /* Scrollbar customizada */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F5F6;
+      border-left: 2px solid #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0A0A0A;
+      border: 2px solid #F24484;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F24484;
+    }
+
+    /* Tipografia de leitura enciclopédica */
+    .prose-archive p {
+      margin-bottom: 1.15rem;
+      line-height: 1.75;
+    }
+    .prose-archive h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid #0A0A0A;
+      padding-bottom: 0.25rem;
+    }
+    .prose-archive blockquote {
+      border-left: 4px solid #F24484;
+      background-color: #EFE9EC;
+      padding: 0.85rem 1.25rem;
+      margin: 1.25rem 0;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-magenta selection:text-ink">
+
+  <!-- FAIXA SUPERIOR ARQUIVÍSTICA & SELETOR DE IDIOMAS (PT / EN / ES) -->
+  <div class="bg-ink text-paper border-b-2 border-ink sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 font-mono text-xs tracking-wider uppercase">
+        <span class="inline-block w-2.5 h-2.5 bg-magenta animate-pulse"></span>
+        <span id="top-archive-code">ISSN 2965-AF01 // REPOSITÓRIO ABERTO</span>
+        <span class="hidden md:inline text-magenta">|</span>
+        <span id="top-archive-stats" class="hidden md:inline text-paper/80">15 VERBETES & GRAVURAS INDEXADAS</span>
+      </div>
+
+      <!-- Seletor de Idiomas com 3 Seções Independentes -->
+      <div class="flex items-center gap-1.5" role="group" aria-label="Language switcher">
+        <span class="font-mono text-[11px] uppercase text-paper/70 mr-1 hidden sm:inline" id="lang-label">SEÇÃO / IDIOMA:</span>
+        <button onclick="setLanguage('pt')" id="btn-lang-pt"
+          class="px-2.5 py-1 font-mono text-xs font-bold uppercase border border-magenta transition-colors cursor-pointer bg-magenta text-ink">
+          PT • Português
+        </button>
+        <button onclick="setLanguage('en')" id="btn-lang-en"
+          class="px-2.5 py-1 font-mono text-xs font-bold uppercase border border-paper/40 text-paper hover:border-magenta hover:text-magenta transition-colors cursor-pointer">
+          EN • English
+        </button>
+        <button onclick="setLanguage('es')" id="btn-lang-es"
+          class="px-2.5 py-1 font-mono text-xs font-bold uppercase border border-paper/40 text-paper hover:border-magenta hover:text-magenta transition-colors cursor-pointer">
+          ES • Español
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO PRINCIPAL & SELO CHAMATIVO DE XILOGRAVURA -->
+  <header class="border-b-4 border-ink bg-paper relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Bloco Título Editorial + Arte Xilogravura SVG -->
+        <div class="lg:col-span-7 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+          <!-- Gravura SVG Inspirada na Xilogravura Magenta & Preto -->
+          <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 border-3 border-ink bg-ink shadow-woodcut-magenta overflow-hidden relative group">
+            <svg viewBox="0 0 200 200" class="w-full h-full" aria-label="Xilogravura Acervo Feminista">
+              <rect width="200" height="200" fill="#0A0A0A"/>
+              <!-- Fundo magenta recortado -->
+              <path d="M15,15 L185,15 L185,130 L110,130 L110,185 L15,185 Z" fill="#F24484"/>
+              <!-- Hachuras de xilogravura -->
+              <g stroke="#0A0A0A" stroke-width="3">
+                <line x1="20" y1="30" x2="175" y2="30"/>
+                <line x1="20" y1="42" x2="160" y2="42"/>
+                <line x1="125" y1="145" x2="190" y2="145"/>
+                <line x1="125" y1="158" x2="190" y2="158"/>
+                <line x1="125" y1="171" x2="190" y2="171"/>
+              </g>
+              <!-- Figura leitora estilizada em xilogravura -->
+              <circle cx="88" cy="72" r="22" fill="#0A0A0A"/>
+              <path d="M52,185 C52,130 62,102 88,102 C114,102 124,130 124,185 Z" fill="#0A0A0A"/>
+              <!-- Livro aberto em destaque -->
+              <polygon points="48,112 88,124 88,166 48,154" fill="#F24484" stroke="#0A0A0A" stroke-width="3.5"/>
+              <polygon points="128,112 88,124 88,166 128,154" fill="#F24484" stroke="#0A0A0A" stroke-width="3.5"/>
+              <line x1="56" y1="126" x2="80" y2="133" stroke="#0A0A0A" stroke-width="2.5"/>
+              <line x1="56" y1="138" x2="80" y2="145" stroke="#0A0A0A" stroke-width="2.5"/>
+              <line x1="96" y1="133" x2="120" y2="126" stroke="#0A0A0A" stroke-width="2.5"/>
+              <line x1="96" y1="145" x2="120" y2="138" stroke="#0A0A0A" stroke-width="2.5"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest bg-ink text-magenta px-2.5 py-0.5 mb-2">
+              <span id="header-kicker">ENCICLOPÉDIA & ARQUIVO VIVO</span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-none uppercase">
+              ACERVO FEMINISTA
+            </h1>
+            <p id="header-subtitle" class="mt-3 text-sm sm:text-base text-ink/85 max-w-xl leading-relaxed">
+              Repositório enciclopédico, bibliográfico e iconográfico dedicado à memória, teoria crítica e circulação livre de textos autorais, traduções e obras históricas dos feminismos.
+            </p>
+          </div>
+        </div>
+
+        <!-- SELO CHAMATIVO DE INDEXAÇÃO COLABORATIVA + AÇÃO PRINCIPAL -->
+        <div class="lg:col-span-5 flex flex-col items-start lg:items-end gap-4">
+          <div onclick="openContributeModal()" role="button" tabindex="0"
+            class="stamp-badge bg-magenta text-ink p-4 sm:p-5 w-full lg:max-w-md cursor-pointer select-none">
+            <div class="border-2 border-ink p-3 bg-magenta relative">
+              <!-- Cantoneiras gráficas -->
+              <div class="flex items-center justify-between border-b-2 border-ink pb-1.5 mb-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-widest bg-ink text-paper px-2 py-0.5" id="stamp-tag">
+                  ★ SELO ABERTO • GIT + VERCEL
+                </span>
+                <span class="font-mono text-xs font-bold">Nº 01/2026</span>
+              </div>
+              <p id="stamp-title" class="font-mono text-sm sm:text-base font-bold uppercase leading-snug tracking-tight text-ink">
+                INDEXAÇÃO COLABORATIVA DE TEXTOS AUTORAIS E TEXTOS DE TERCEIROS
+              </p>
+              <div class="mt-3 pt-2 border-t border-ink/40 flex items-center justify-between text-xs font-mono font-semibold">
+                <span id="stamp-cta">→ SUBMETER .MD / GERAR JSON</span>
+                <span class="underline">ABRIR FERRAMENTA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Barra de Navegação Primária (Modos de Visualização) -->
+    <nav class="border-t-2 border-ink bg-paperDark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2 py-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchMainTab('archive')" id="nav-tab-archive"
+            class="px-4 py-2 font-mono text-xs sm:text-sm font-bold uppercase border-2 border-ink bg-ink text-paper shadow-woodcut-sm cursor-pointer transition-all">
+            <span id="tab-label-archive">01. Acervo Enciclopédico</span>
+          </button>
+          <button onclick="switchMainTab('gallery')" id="nav-tab-gallery"
+            class="px-4 py-2 font-mono text-xs sm:text-sm font-bold uppercase border-2 border-ink bg-paper text-ink hover:bg-magenta transition-all cursor-pointer">
+            <span id="tab-label-gallery">02. Galeria & Xilogravuras</span>
+          </button>
+          <button onclick="openContributeModal()" id="nav-tab-contribute"
+            class="px-4 py-2 font-mono text-xs sm:text-sm font-bold uppercase border-2 border-ink bg-magenta text-ink hover:bg-ink hover:text-magenta transition-all cursor-pointer flex items-center gap-2">
+            <span>+</span>
+            <span id="tab-label-contribute">03. Indexar / Contribuir (GitHub + Vercel)</span>
+          </button>
+        </div>
+
+        <div class="font-mono text-xs text-ink/75 hidden xl:block" id="nav-status-hint">
+          Filtre por vertente teórica, tipo de documento ou idioma
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- PAINEL DE BUSCA E FILTROS TEMÁTICOS -->
+    <section class="bg-paper border-2 border-ink shadow-woodcut p-5 sm:p-6 mb-8" aria-label="Ferramenta de Busca">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b-2 border-ink">
+        <div>
+          <h2 id="search-section-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+            Indexador & Busca Enciclopédica
+          </h2>
+          <p id="search-section-desc" class="text-xs sm:text-sm text-ink/75 mt-0.5">
+            Pesquise por título, autoria, conceito teórico, textos autorais ou textos de terceiros.
+          </p>
+        </div>
+
+        <!-- Filtro de Tipo de Registro (Todos / Autoral / Terceiros / Imagem) -->
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+          <button onclick="setOriginFilter('all')" id="origin-all"
+            class="px-3 py-1.5 border-2 border-ink bg-ink text-paper font-bold uppercase cursor-pointer">
+            Todos
+          </button>
+          <button onclick="setOriginFilter('autoral')" id="origin-autoral"
+            class="px-3 py-1.5 border-2 border-ink bg-paper text-ink hover:bg-magentaSoft font-semibold uppercase cursor-pointer">
+            Texto Autoral
+          </button>
+          <button onclick="setOriginFilter('terceiros')" id="origin-terceiros"
+            class="px-3 py-1.5 border-2 border-ink bg-paper text-ink hover:bg-magentaSoft font-semibold uppercase cursor-pointer">
+            Texto de Terceiros
+          </button>
+          <button onclick="setOriginFilter('imagem')" id="origin-imagem"
+            class="px-3 py-1.5 border-2 border-ink bg-paper text-ink hover:bg-magentaSoft font-semibold uppercase cursor-pointer">
+            Imagem / Gravura
+          </button>
+        </div>
+      </div>
+
+      <!-- Campo de Busca em Tempo Real -->
+      <div class="mt-4 relative">
+        <label for="search-input" class="sr-only">Buscar no acervo</label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none font-mono font-bold text-magentaDeep">
+              ⌕
+            </span>
+            <input type="text" id="search-input" oninput="handleSearchInput(this.value)"
+              placeholder="Buscar por título, autora(or), resumo ou palavra-chave..."
+              class="w-full pl-10 pr-10 py-3 bg-white border-2 border-ink font-sans text-sm sm:text-base text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-magenta" />
+            <button id="clear-search-btn" onclick="clearAllFilters()"
+              class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center font-mono text-xs font-bold uppercase text-magentaDeep hover:text-ink cursor-pointer">
+              [LIMPAR]
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PALAVRAS-CHAVE / ETIQUETAS TEMÁTICAS OBRIGATÓRIAS -->
+      <div class="mt-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <span id="keywords-label" class="font-mono text-xs font-bold uppercase tracking-wider text-ink">
+            PALAVRAS-CHAVE & VERTENTES INDEXADAS:
+          </span>
+          <button onclick="clearTagFilter()" id="reset-tag-btn" class="hidden font-mono text-xs underline text-magentaDeep hover:text-ink cursor-pointer">
+            Mostrar todas as palavras-chave
+          </button>
+        </div>
+        <div id="keyword-chips-container" class="flex flex-wrap gap-2">
+          <!-- Gerado dinamicamente via JS conforme idioma ativo (PT / EN / ES) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYOUT PRINCIPAL EM DUAS COLUNAS: ÍNDICE DE CATEGORIAS + GRADE DE VERBETES -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- COLUNA ESQUERDA: NAVEGAÇÃO POR CATEGORIAS ENCICLOPÉDICAS -->
+      <aside class="lg:col-span-3 bg-paper border-2 border-ink shadow-woodcut p-4 sm:p-5 lg:sticky lg:top-14">
+        <div class="border-b-2 border-ink pb-2.5 mb-3 flex items-center justify-between">
+          <h3 id="categories-heading" class="font-mono text-xs font-bold uppercase tracking-widest text-ink">
+            ÍNDICE ENCICLOPÉDICO
+          </h3>
+          <span class="w-2.5 h-2.5 bg-magenta border border-ink"></span>
+        </div>
+
+        <ul id="categories-list" class="space-y-1.5">
+          <!-- Categorias geradas via JS -->
+        </ul>
+
+        <!-- Box Informativo de Curadoria -->
+        <div class="mt-6 pt-4 border-t-2 border-ink">
+          <div class="bg-ink text-paper p-3.5 border border-ink">
+            <p class="font-mono text-[11px] uppercase text-magenta font-bold mb-1" id="sidebar-box-title">
+              CURADORIA & LICENÇAS
+            </p>
+            <p class="text-xs text-paper/85 leading-relaxed" id="sidebar-box-text">
+              Cada entrada identifica explicitamente sua procedência: produção autoral inédita ou catalogação referenciada de textos de terceiros em domínio público / uso acadêmico.
+            </p>
+            <button onclick="openContributeModal()"
+              class="mt-3 w-full py-2 px-3 bg-magenta text-ink font-mono text-xs font-bold uppercase hover:bg-paper transition-colors cursor-pointer">
+              + Enviar Registro
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- COLUNA DIREITA: RESULTADOS DO ACERVO -->
+      <div class="lg:col-span-9">
+        <!-- Barra de Status dos Resultados -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b-2 border-ink">
+          <div>
+            <h2 id="active-category-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+              Todas as Entradas
+            </h2>
+            <p id="results-counter" class="font-mono text-xs text-ink/75 mt-0.5">
+              Exibindo 15 registros catalogados
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 font-mono text-xs">
+            <label for="sort-select" class="text-ink/75">ORDENAR:</label>
+            <select id="sort-select" onchange="renderArchive()"
+              class="bg-white border-2 border-ink px-2.5 py-1.5 font-mono text-xs font-semibold text-ink focus:outline-none">
+              <option value="recent">Mais recentes</option>
+              <option value="alpha">Ordem Alfabética (A–Z)</option>
+              <option value="year">Ano de Publicação</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grade de Cartões do Acervo -->
+        <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Cards renderizados via JS -->
+        </div>
+
+        <!-- Estado Vazio -->
+        <div id="empty-state" class="hidden bg-paper border-2 border-ink p-10 text-center shadow-woodcut">
+          <p class="font-serif text-2xl font-bold text-ink mb-2" id="empty-title">
+            Nenhum registro encontrado para este filtro.
+          </p>
+          <p class="text-sm text-ink/75 mb-5" id="empty-desc">
+            Tente remover algumas palavras-chave, trocar o idioma da seção (PT/EN/ES) ou submeter um novo verbete colaborativo.
+          </p>
+          <button onclick="clearAllFilters()"
+            class="px-5 py-2.5 bg-magenta border-2 border-ink font-mono text-xs font-bold uppercase shadow-woodcut-sm hover:bg-ink hover:text-magenta transition-colors cursor-pointer">
+            Restaurar todos os filtros
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- RODAPÉ EDITORIAL & FLUXO GITHUB / VERCEL -->
+  <footer class="bg-ink text-paper border-t-4 border-magenta mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-paper/20">
+        <div>
+          <span class="font-mono text-xs uppercase bg-magenta text-ink px-2 py-0.5 font-bold">ACERVO FEMINISTA</span>
+          <h3 class="font-serif text-2xl font-bold mt-2 text-paper">Memória, Crítica & Arquivo Aberto</h3>
+          <p class="text-xs text-paper/75 mt-2 leading-relaxed">
+            Arquitetura inspirada em repositórios documentais independentes e na estética gráfica da xilogravura política latino-americana.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-magenta font-bold mb-2">ESTRUTURA DO REPOSITÓRIO</h4>
+          <ul class="font-mono text-xs space-y-1.5 text-paper/80">
+            <li>• <code>data/acervo.json</code> — Índice estruturado trilíngue</li>
+            <li>• <code>textos/*.md</code> — Artigos & verbetes com frontmatter YAML</li>
+            <li>• <code>acervo/gravuras/</code> — Acervo iconográfico e xilogravuras</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-magenta font-bold mb-2">CONTRIBUIÇÃO COLABORATIVA</h4>
+          <p class="text-xs text-paper/75 mb-3">
+            Qualquer pesquisadora, tradutora ou coletivo pode gerar arquivos Markdown + JSON validados e abrir um Pull Request ou Issue.
+          </p>
+          <button onclick="openContributeModal()"
+            class="px-4 py-2 bg-magenta text-ink font-mono text-xs font-bold uppercase hover:bg-paper transition-colors cursor-pointer">
+            Abrir Fluxo GitHub + Vercel →
+          </button>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-paper/60">
+        <span>ACERVO FEMINISTA • LICENÇA CREATIVE COMMONS & DOMÍNIO PÚBLICO DOCUMENTAL</span>
+        <span>PT / EN / ES • STATIC JAMSTACK ARCHIVE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: VISÃO DE LEITURA ENCICLOPÉDICA (TEXTO INTEGRAL / IMAGEM)     -->
+  <!-- ===================================================================== -->
+  <div id="reader-modal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="max-w-4xl mx-auto bg-paper border-4 border-ink shadow-woodcut-lg my-4 overflow-hidden">
+      <!-- Barra Superior do Leitor -->
+      <div class="bg-ink text-paper px-5 py-3.5 flex items-center justify-between border-b-2 border-ink">
+        <div class="flex items-center gap-2.5 font-mono text-xs">
+          <span id="reader-origin-badge" class="px-2 py-0.5 bg-magenta text-ink font-bold uppercase">TEXTO AUTORAL</span>
+          <span id="reader-id-code" class="text-paper/75">REF #AF-001</span>
+        </div>
+        <button onclick="closeReaderModal()"
+          class="px-3 py-1 bg-paper text-ink font-mono text-xs font-bold uppercase hover:bg-magenta transition-colors cursor-pointer">
+          ✕ FECHAR [ESC]
+        </button>
+      </div>
+
+      <!-- Conteúdo do Leitor -->
+      <div class="p-6 sm:p-10">
+        <!-- Metadados Superiores -->
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-ink/80 mb-3">
+          <span id="reader-category" class="uppercase font-bold text-magentaDeep">TRADUÇÕES</span>
+          <span>•</span>
+          <span id="reader-lang-badge" class="uppercase border border-ink px-1.5 py-0.5 bg-paperDark">PT</span>
+          <span>•</span>
+          <span id="reader-year">2025</span>
+        </div>
+
+        <h2 id="reader-title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight">
+          Título do Verbete
+        </h2>
+
+        <div class="mt-4 pb-5 border-b-2 border-ink flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-mono text-xs uppercase text-ink/60">AUTORIA / ORGANIZAÇÃO</p>
+            <p id="reader-author" class="font-sans text-base font-bold text-ink">Autora</p>
+          </div>
+          <div class="sm:text-right">
+            <p class="font-mono text-xs uppercase text-ink/60">PROCEDÊNCIA & LICENÇA</p>
+            <p id="reader-source" class="font-mono text-xs font-medium text-ink">Acervo Colaborativo • CC BY-SA 4.0</p>
+          </div>
+        </div>
+
+        <!-- Visualização de Xilogravura / Imagem caso o item tenha arte -->
+        <div id="reader-artwork-container" class="hidden my-6 border-2 border-ink bg-ink p-4">
+          <div id="reader-artwork-render" class="max-w-lg mx-auto"></div>
+          <p id="reader-artwork-caption" class="font-mono text-xs text-paper/80 text-center mt-3"></p>
+        </div>
+
+        <!-- Resumo Destacado -->
+        <div class="my-6 bg-magentaSoft border-l-4 border-magenta p-4">
+          <p class="font-mono text-[11px] font-bold uppercase text-ink mb-1">RESUMO / EMENTA ARQUIVÍSTICA</p>
+          <p id="reader-summary" class="text-sm sm:text-base text-ink/90 leading-relaxed"></p>
+        </div>
+
+        <!-- Texto Integral Formatado -->
+        <article id="reader-body" class="prose-archive text-base sm:text-lg text-ink mt-6">
+          <!-- Corpo inserido via JS -->
+        </article>
+
+        <!-- Palavras-chave do Item -->
+        <div class="mt-8 pt-5 border-t-2 border-ink">
+          <p class="font-mono text-xs font-bold uppercase mb-2.5">PALAVRAS-CHAVE INDEXADAS:</p>
+          <div id="reader-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Box de Citação Bibliográfica (ABNT / APA) -->
+        <div class="mt-8 bg-paperDark border-2 border-ink p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-mono text-xs font-bold uppercase text-ink">COMO CITAR ESTE REGISTRO (REFERÊNCIA ARQUIVÍSTICA)</span>
+            <button onclick="copyCitation()" id="copy-citation-btn"
+              class="px-3 py-1 bg-ink text-paper font-mono text-xs font-bold uppercase hover:bg-magenta hover:text-ink transition-colors cursor-pointer">
+              Copiar Citação
+            </button>
+          </div>
+          <p id="reader-citation-text" class="font-mono text-xs text-ink/85 bg-white p-3 border border-ink select-all leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: MÓDULO DE INDEXAÇÃO COLABORATIVA (GITHUB + VERCEL WORKFLOW)  -->
+  <!-- ===================================================================== -->
+  <div id="contribute-modal" class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-xs overflow-y-auto p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="max-w-5xl mx-auto bg-paper border-4 border-ink shadow-woodcut-lg my-4 overflow-hidden">
+      
+      <!-- Cabeçalho do Modal Colaborativo -->
+      <div class="bg-magenta text-ink px-5 py-4 flex items-center justify-between border-b-4 border-ink">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase bg-ink text-paper px-2 py-0.5">FLUXO EDITORIAL ABERTO</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1 leading-none">
+            Indexação Colaborativa — GitHub & Vercel
+          </h2>
+        </div>
+        <button onclick="closeContributeModal()"
+          class="px-3.5 py-1.5 bg-ink text-paper font-mono text-xs font-bold uppercase hover:bg-paper hover:text-ink border-2 border-ink transition-colors cursor-pointer">
+          ✕ FECHAR
+        </button>
+      </div>
+
+      <!-- Indicador Visual das 3 Etapas Solicitadas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 border-b-2 border-ink bg-paperDark">
+        <div class="p-4 border-b md:border-b-0 md:border-r-2 border-ink">
+          <div class="flex items-center gap-2 font-mono text-xs font-bold text-magentaDeep">
+            <span class="w-6 h-6 bg-ink text-magenta flex items-center justify-center">1</span>
+            <span>SUBMISSÃO OU UPLOAD</span>
+          </div>
+          <p class="text-xs text-ink/80 mt-1.5">
+            Preencha o formulário ou importe um arquivo <code>.md</code> / <code>.txt</code> para gerar o objeto JSON e o arquivo Markdown com frontmatter.
+          </p>
+        </div>
+        <div class="p-4 border-b md:border-b-0 md:border-r-2 border-ink">
+          <div class="flex items-center gap-2 font-mono text-xs font-bold text-magentaDeep">
+            <span class="w-6 h-6 bg-ink text-magenta flex items-center justify-center">2</span>
+            <span>PULL REQUEST OU ISSUE NO GITHUB</span>
+          </div>
+          <p class="text-xs text-ink/80 mt-1.5">
+            Envie o registro ao repositório (<code>data/acervo.json</code> e <code>textos/</code>) ou abra uma Issue pré-preenchida com um clique.
+          </p>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center gap-2 font-mono text-xs font-bold text-magentaDeep">
+            <span class="w-6 h-6 bg-ink text-magenta flex items-center justify-center">3</span>
+            <span>DEPLOY NA VERCEL</span>
+          </div>
+          <p class="text-xs text-ink/80 mt-1.5">
+            Após a fusão (merge) na branch principal, a Vercel atualiza o site estático automaticamente via CI/CD.
+          </p>
+        </div>
+      </div>
+
+      <!-- Corpo Interativo: Formulário + Upload + Preview JSON/Markdown -->
+      <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- ETAPA 1: FORMULÁRIO & IMPORTAÇÃO .MD / .TXT -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex items-center justify-between border-b-2 border-ink pb-2">
+            <h3 class="font-mono text-sm font-bold uppercase">1. Dados da Entrada & Upload</h3>
+            <label class="px-3 py-1 bg-ink text-magenta font-mono text-xs font-bold uppercase cursor-pointer hover:bg-magenta hover:text-ink border border-ink transition-colors">
+              ↑ Importar .MD / .TXT
+              <input type="file" id="md-file-input" accept=".md,.txt,.markdown" onchange="handleFileUpload(event)" class="hidden" />
+            </label>
+          </div>
+
+          <p id="upload-feedback" class="hidden font-mono text-xs bg-magentaSoft border border-ink px-3 py-2 text-ink"></p>
+
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-1">Título do Texto ou Obra *</label>
+            <input type="text" id="form-title" oninput="updateGeneratedArtifacts()" placeholder="Ex.: Feminismo Decolonial e Memória Insurgente"
+              class="w-full px-3 py-2 bg-white border-2 border-ink text-sm focus:outline-none focus:ring-2 focus:ring-magenta" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">Autoria / Tradução *</label>
+              <input type="text" id="form-author" oninput="updateGeneratedArtifacts()" placeholder="Ex.: Lélia Gonzalez / Coletivo"
+                class="w-full px-3 py-2 bg-white border-2 border-ink text-sm focus:outline-none focus:ring-2 focus:ring-magenta" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">Ano / Data</label>
+              <input type="text" id="form-year" oninput="updateGeneratedArtifacts()" value="2026"
+                class="w-full px-3 py-2 bg-white border-2 border-ink text-sm focus:outline-none focus:ring-2 focus:ring-magenta" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">Tipo de Indexação</label>
+              <select id="form-origin" onchange="updateGeneratedArtifacts()"
+                class="w-full px-2.5 py-2 bg-white border-2 border-ink font-mono text-xs font-semibold">
+                <option value="autoral">Texto Autoral</option>
+                <option value="terceiros">Texto de Terceiros</option>
+                <option value="imagem">Imagem / Xilogravura</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">Seção / Idioma</label>
+              <select id="form-lang" onchange="updateGeneratedArtifacts()"
+                class="w-full px-2.5 py-2 bg-white border-2 border-ink font-mono text-xs font-semibold">
+                <option value="pt">Português (PT)</option>
+                <option value="en">English (EN)</option>
+                <option value="es">Español (ES)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">Categoria</label>
+              <select id="form-category" onchange="updateGeneratedArtifacts()"
+                class="w-full px-2.5 py-2 bg-white border-2 border-ink font-mono text-xs font-semibold">
+                <option value="Artigos & Ensaios">Artigos & Ensaios</option>
+                <option value="Glossário">Glossário</option>
+                <option value="Bibliografias">Bibliografias</option>
+                <option value="Tradição Teórica e Vertentes">Tradição Teórica e Vertentes</option>
+                <option value="Traduções">Traduções</option>
+                <option value="Autoras(es)">Autoras(es)</option>
+                <option value="História">História</option>
+                <option value="Teorias Feministas">Teorias Feministas</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-1">Fonte / Referência Original (se Texto de Terceiros)</label>
+            <input type="text" id="form-source" oninput="updateGeneratedArtifacts()" placeholder="Ex.: Revista Estudos Feministas, v. 28 / Domínio Público"
+              class="w-full px-3 py-2 bg-white border-2 border-ink text-sm focus:outline-none focus:ring-2 focus:ring-magenta" />
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-1">Palavras-chave (clique para selecionar)</label>
+            <div id="form-keywords-selector" class="flex flex-wrap gap-1.5 p-2.5 bg-white border-2 border-ink max-h-28 overflow-y-auto">
+              <!-- Chips clicáveis gerados via JS -->
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-1">Resumo / Ementa</label>
+            <textarea id="form-summary" rows="2" oninput="updateGeneratedArtifacts()" placeholder="Breve descrição enciclopédica do texto..."
+              class="w-full px-3 py-2 bg-white border-2 border-ink text-sm focus:outline-none focus:ring-2 focus:ring-magenta"></textarea>
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-1">Conteúdo Integral (Markdown suportado)</label>
+            <textarea id="form-content" rows="5" oninput="updateGeneratedArtifacts()" placeholder="Escreva ou cole o texto completo aqui (ou importe um arquivo .md/.txt acima)..."
+              class="w-full px-3 py-2 bg-white border-2 border-ink font-mono text-xs focus:outline-none focus:ring-2 focus:ring-magenta"></textarea>
+          </div>
+
+          <!-- Botão de Publicação Imediata na Sessão Local -->
+          <button onclick="publishToLocalArchive()"
+            class="w-full py-3 px-4 bg-magenta text-ink border-2 border-ink font-mono text-xs sm:text-sm font-bold uppercase shadow-woodcut hover:bg-ink hover:text-magenta transition-colors cursor-pointer">
+            ★ Publicar imediatamente na visualização do Acervo
+          </button>
+        </div>
+
+        <!-- ETAPAS 2 & 3: SAÍDAS GERADAS (JSON + MARKDOWN) & AÇÕES GITHUB / VERCEL -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <h3 class="font-mono text-sm font-bold uppercase border-b-2 border-ink pb-2">
+              2. Artefatos Gerados para GitHub
+            </h3>
+
+            <!-- Bloco Markdown com Frontmatter YAML -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono text-xs font-bold text-ink">📄 textos/<span id="slug-preview">novo-verbete</span>.md</span>
+                <div class="flex gap-1.5">
+                  <button onclick="copyArtifact('md')" class="px-2.5 py-0.5 bg-ink text-paper font-mono text-[11px] uppercase hover:bg-magenta hover:text-ink cursor-pointer">Copiar .MD</button>
+                  <button onclick="downloadArtifact('md')" class="px-2.5 py-0.5 bg-magenta text-ink border border-ink font-mono text-[11px] font-bold uppercase hover:bg-ink hover:text-magenta cursor-pointer">Baixar .MD</button>
+                </div>
+              </div>
+              <pre id="generated-md-output" class="bg-ink text-paper p-3 font-mono text-[11px] overflow-x-auto max-h-44 border-2 border-ink leading-relaxed"></pre>
+            </div>
+
+            <!-- Bloco Objeto JSON para data/acervo.json -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono text-xs font-bold text-ink">🗂️ data/acervo.json (Objeto de Índice)</span>
+                <div class="flex gap-1.5">
+                  <button onclick="copyArtifact('json')" class="px-2.5 py-0.5 bg-ink text-paper font-mono text-[11px] uppercase hover:bg-magenta hover:text-ink cursor-pointer">Copiar JSON</button>
+                  <button onclick="downloadArtifact('json')" class="px-2.5 py-0.5 bg-magenta text-ink border border-ink font-mono text-[11px] font-bold uppercase hover:bg-ink hover:text-magenta cursor-pointer">Baixar JSON</button>
+                </div>
+              </div>
+              <pre id="generated-json-output" class="bg-ink text-magenta p-3 font-mono text-[11px] overflow-x-auto max-h-44 border-2 border-ink leading-relaxed"></pre>
+            </div>
+          </div>
+
+          <!-- Ações GitHub Issue / PR + Status Pipeline Vercel -->
+          <div class="bg-paperDark border-2 border-ink p-4 space-y-3">
+            <p class="font-mono text-xs font-bold uppercase text-ink">
+              Envio ao Repositório & Pipeline Vercel:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a id="github-issue-link" href="#" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-2.5 bg-ink text-paper font-mono text-xs font-bold uppercase text-center border-2 border-ink hover:bg-magenta hover:text-ink transition-colors">
+                ↗ Abrir Issue Pré-Preenchida no GitHub
+              </a>
+              <button onclick="simulatePullRequestWorkflow()"
+                class="px-3 py-2.5 bg-white text-ink font-mono text-xs font-bold uppercase border-2 border-ink hover:bg-magentaSoft transition-colors cursor-pointer">
+                ⚡ Simular PR + Deploy Vercel
+              </button>
+            </div>
+
+            <!-- Feedback visual do Pipeline CI/CD -->
+            <div id="cicd-pipeline-status" class="hidden bg-ink text-paper p-3 font-mono text-xs border border-magenta space-y-1">
+              <p class="text-magenta font-bold">✓ PIPELINE GIT → VERCEL SIMULADO COM SUCESSO:</p>
+              <p>1. Commit validado em <code>data/acervo.json</code> e <code>textos/<span id="cicd-slug">verbete</span>.md</code></p>
+              <p>2. Merge na branch <code>main</code> detectado pelo webhook da Vercel</p>
+              <p>3. Build estático concluído em 1.8s → Acervo atualizado em produção.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÃO TOAST (Substitui alert()) -->
+  <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 bg-ink text-paper border-2 border-magenta shadow-woodcut px-4 py-3 font-mono text-xs max-w-sm">
+    <span id="toast-message">Ação concluída!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURAÇÃO DE IDIOMAS, CATEGORIAS E PALAVRAS-CHAVE OBRIGATÓRIAS
+    // =========================================================================
+    const KEYWORDS_BY_LANG = {
+      pt: [
+        "feminismo(s) negro(s)",
+        "feminismo radical",
+        "feminismo(s) liber(ais)",
+        "feminismo(s) socialista(s)",
+        "feminismo(s) marxista(s)",
+        "feminismo(s) anarquista(s)",
+        "interseccionalidade",
+        "feminismo(s) decoloni(ais)",
+        "trs",
+        "heteronormatividade",
+        "direitos reprodutivos",
+        "cultura do estupro"
+      ],
+      en: [
+        "black feminism(s)",
+        "radical feminism",
+        "liberal feminism(s)",
+        "socialist feminism(s)",
+        "marxist feminism(s)",
+        "anarchist feminism(s)",
+        "intersectionality",
+        "decolonial feminism(s)",
+        "trs",
+        "heteronormativity",
+        "reproductive rights",
+        "rape culture"
+      ],
+      es: [
+        "feminismo(s) negro(s)",
+        "feminismo radical",
+        "feminismo(s) liber(ales)",
+        "feminismo(s) socialista(s)",
+        "feminismo(s) marxista(s)",
+        "feminismo(s) anarquista(s)",
+        "interseccionalidad",
+        "feminismo(s) decoloni(ales)",
+        "trs",
+        "heteronormatividad",
+        "derechos reproductivos",
+        "cultura de la violación"
+      ]
+    };
+
+    // Mapeamento canônico entre idiomas para cruzamento de busca se necessário
+    const CATEGORIES_BY_LANG = {
+      pt: [
+        { id: "Todas", label: "Todas as Categorias" },
+        { id: "Glossário", label: "Glossário" },
+        { id: "Bibliografias", label: "Bibliografias" },
+        { id: "Artigos & Ensaios", label: "Artigos & Ensaios" },
+        { id: "Tradição Teórica e Vertentes", label: "Tradição Teórica e Vertentes" },
+        { id: "Traduções", label: "Traduções" },
+        { id: "Autoras(es)", label: "Autoras(es)" },
+        { id: "História", label: "História" },
+        { id: "Teorias Feministas", label: "Teorias Feministas" },
+        { id: "Galeria de Imagens & Gravuras", label: "Galeria de Imagens & Gravuras" }
+      ],
+      en: [
+        { id: "Todas", label: "All Categories" },
+        { id: "Glossário", label: "Glossary" },
+        { id: "Bibliografias", label: "Bibliographies" },
+        { id: "Artigos & Ensaios", label: "Articles & Essays" },
+        { id: "Tradição Teórica e Vertentes", label: "Theoretical Tradition & Currents" },
+        { id: "Traduções", label: "Translations" },
+        { id: "Autoras(es)", label: "Authors" },
+        { id: "História", label: "History" },
+        { id: "Teorias Feministas", label: "Feminist Theories" },
+        { id: "Galeria de Imagens & Gravuras", label: "Image & Woodcut Gallery" }
+      ],
+      es: [
+        { id: "Todas", label: "Todas las Categorías" },
+        { id: "Glossário", label: "Glosario" },
+        { id: "Bibliografias", label: "Bibliografías" },
+        { id: "Artigos & Ensaios", label: "Artículos y Ensayos" },
+        { id: "Tradição Teórica e Vertentes", label: "Tradición Teórica y Vertientes" },
+        { id: "Traduções", label: "Traducciones" },
+        { id: "Autoras(es)", label: "Autoras(es)" },
+        { id: "História", label: "Historia" },
+        { id: "Teorias Feministas", label: "Teorías Feministas" },
+        { id: "Galeria de Imagens & Gravuras", label: "Galería de Imágenes y Grabados" }
+      ]
+    };
+
+    const UI_STRINGS = {
+      pt: {
+        kicker: "ENCICLOPÉDIA & ARQUIVO VIVO",
+        subtitle: "Repositório enciclopédico, bibliográfico e iconográfico dedicado à memória, teoria crítica e circulação livre de textos autorais, traduções e obras históricas dos feminismos.",
+        stampTag: "★ SELO ABERTO • GIT + VERCEL",
+        stampTitle: "INDEXAÇÃO COLABORATIVA DE TEXTOS AUTORAIS E TEXTOS DE TERCEIROS",
+        stampCta: "→ SUBMETER .MD / GERAR JSON",
+        tabArchive: "01. Acervo Enciclopédico",
+        tabGallery: "02. Galeria & Xilogravuras",
+        tabContribute: "03. Indexar / Contribuir (GitHub + Vercel)",
+        searchTitle: "Indexador & Busca Enciclopédica",
+        searchDesc: "Pesquise por título, autoria, conceito teórico, textos autorais ou textos de terceiros.",
+        searchPlaceholder: "Buscar por título, autora(or), resumo ou palavra-chave...",
+        keywordsLabel: "PALAVRAS-CHAVE & VERTENTES INDEXADAS:",
+        categoriesHeading: "ÍNDICE ENCICLOPÉDICO",
+        originAll: "Todos",
+        originAutoral: "Texto Autoral",
+        originTerceiros: "Texto de Terceiros",
+        originImagem: "Imagem / Gravura",
+        readMore: "Ler verbete completo →",
+        viewArt: "Ampliar gravura & ficha →",
+        showingPrefix: "Exibindo",
+        showingSuffix: "registros na seção Português (PT)"
+      },
+      en: {
+        kicker: "ENCYCLOPEDIA & LIVING ARCHIVE",
+        subtitle: "Encyclopedic, bibliographic, and iconographic repository dedicated to critical theory, historical memory, and open circulation of original essays, translations, and feminist archives.",
+        stampTag: "★ OPEN STAMP • GIT + VERCEL",
+        stampTitle: "COLLABORATIVE INDEXING OF ORIGINAL TEXTS AND THIRD-PARTY WORKS",
+        stampCta: "→ SUBMIT .MD / GENERATE JSON",
+        tabArchive: "01. Encyclopedic Archive",
+        tabGallery: "02. Woodcuts & Visual Gallery",
+        tabContribute: "03. Index / Contribute (GitHub + Vercel)",
+        searchTitle: "Encyclopedic Indexer & Search",
+        searchDesc: "Search by title, authorship, theoretical current, original essays, or third-party cataloged texts.",
+        searchPlaceholder: "Search by title, author, abstract, or keyword...",
+        keywordsLabel: "INDEXED KEYWORDS & THEORETICAL CURRENTS:",
+        categoriesHeading: "ENCYCLOPEDIC INDEX",
+        originAll: "All",
+        originAutoral: "Original Text",
+        originTerceiros: "Third-Party Text",
+        originImagem: "Image / Engraving",
+        readMore: "Read full entry →",
+        viewArt: "Inspect engraving & record →",
+        showingPrefix: "Showing",
+        showingSuffix: "records in English (EN) section"
+      },
+      es: {
+        kicker: "ENCICLOPEDIA Y ARCHIVO VIVO",
+        subtitle: "Repositorio enciclopédico, bibliográfico e iconográfico dedicado a la memoria, la teoría crítica y la circulación libre de textos autorales, traducciones y obras históricas de los feminismos.",
+        stampTag: "★ SELLO ABIERTO • GIT + VERCEL",
+        stampTitle: "INDEXACIÓN COLABORATIVA DE TEXTOS AUTORALES Y TEXTOS DE TERCEROS",
+        stampCta: "→ ENVIAR .MD / GENERAR JSON",
+        tabArchive: "01. Acervo Enciclopédico",
+        tabGallery: "02. Galería y Xilografías",
+        tabContribute: "03. Indexar / Contribuir (GitHub + Vercel)",
+        searchTitle: "Indexador y Búsqueda Enciclopédica",
+        searchDesc: "Busque por título, autoría, corriente teórica, textos autorales o textos de terceros catalogados.",
+        searchPlaceholder: "Buscar por título, autora(or), resumen o palabra clave...",
+        keywordsLabel: "PALABRAS CLAVE Y VERTIENTES INDEXADAS:",
+        categoriesHeading: "ÍNDICE ENCICLOPÉDICO",
+        originAll: "Todos",
+        originAutoral: "Texto Autoral",
+        originTerceiros: "Texto de Terceros",
+        originImagem: "Imagen / Grabado",
+        readMore: "Leer entrada completa →",
+        viewArt: "Ver grabado y ficha →",
+        showingPrefix: "Mostrando",
+        showingSuffix: "registros en la sección Español (ES)"
+      }
+    };
+
+    // =========================================================================
+    // 2. ILUSTRAÇÕES XILOGRÁFICAS SVG EMBUTIDAS PARA A GALERIA E VERBETES
+    // =========================================================================
+    const WOODCUT_ARTWORKS = {
+      leitura_insurgente: `
+        <svg viewBox="0 0 400 320" class="w-full h-auto border-2 border-ink bg-ink">
+          <rect width="400" height="320" fill="#0A0A0A"/>
+          <rect x="135" y="12" width="250" height="175" fill="#F24484"/>
+          <rect x="20" y="95" width="230" height="210" fill="#F24484"/>
+          <!-- Hachuras de xilogravura -->
+          <g stroke="#0A0A0A" stroke-width="3.5">
+            <line x1="150" y1="32" x2="370" y2="32"/>
+            <line x1="150" y1="48" x2="370" y2="48"/>
+            <line x1="150" y1="64" x2="350" y2="64"/>
+            <line x1="35" y1="115" x2="115" y2="115"/>
+            <line x1="35" y1="130" x2="115" y2="130"/>
+            <line x1="35" y1="145" x2="115" y2="145"/>
+          </g>
+          <!-- Figura leitora em primeiro plano -->
+          <circle cx="115" cy="155" r="26" fill="#0A0A0A"/>
+          <path d="M58,305 C58,230 75,192 115,192 C155,192 172,230 172,305 Z" fill="#0A0A0A"/>
+          <!-- Livro aberto -->
+          <polygon points="58,205 115,222 115,278 58,262" fill="#F24484" stroke="#0A0A0A" stroke-width="4"/>
+          <polygon points="172,205 115,222 115,278 172,262" fill="#F24484" stroke="#0A0A0A" stroke-width="4"/>
+          <text x="86" y="242" fill="#0A0A0A" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="bold" text-anchor="middle">ACERVO</text>
+          <text x="143" y="242" fill="#0A0A0A" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="bold" text-anchor="middle">FEMINISTA</text>
+          <!-- Elementos arquivísticos -->
+          <polygon points="245,250 325,240 335,275 255,285" fill="#F24484"/>
+          <polygon points="285,278 365,268 375,302 295,312" fill="#F24484"/>
+        </svg>`,
+      imprensa_anarquista: `
+        <svg viewBox="0 0 400 320" class="w-full h-auto border-2 border-ink bg-ink">
+          <rect width="400" height="320" fill="#0A0A0A"/>
+          <circle cx="200" cy="160" r="132" fill="#F24484"/>
+          <circle cx="200" cy="160" r="118" fill="none" stroke="#0A0A0A" stroke-width="4" stroke-dasharray="10 6"/>
+          <!-- Prelo tipográfico estilizado -->
+          <rect x="115" y="190" width="170" height="24" fill="#0A0A0A"/>
+          <rect x="135" y="95" width="18" height="105" fill="#0A0A0A"/>
+          <rect x="247" y="95" width="18" height="105" fill="#0A0A0A"/>
+          <rect x="120" y="85" width="160" height="18" fill="#0A0A0A"/>
+          <rect x="192" y="55" width="16" height="90" fill="#0A0A0A"/>
+          <rect x="155" y="142" width="90" height="16" fill="#0A0A0A"/>
+          <!-- Folhas voando -->
+          <polygon points="85,125 125,115 130,145 90,155" fill="#0A0A0A"/>
+          <polygon points="275,118 318,128 312,158 268,148" fill="#0A0A0A"/>
+          <text x="200" y="245" fill="#0A0A0A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="bold" text-anchor="middle">IMPRENSA & MEMÓRIA</text>
+        </svg>`,
+      roda_decolonial: `
+        <svg viewBox="0 0 400 320" class="w-full h-auto border-2 border-ink bg-ink">
+          <rect width="400" height="320" fill="#F24484"/>
+          <rect x="16" y="16" width="368" height="288" fill="none" stroke="#0A0A0A" stroke-width="6"/>
+          <!-- Três silhuetas coletivas em xilogravura -->
+          <circle cx="120" cy="115" r="24" fill="#0A0A0A"/>
+          <path d="M75,270 C75,195 92,155 120,155 C148,155 165,195 165,270 Z" fill="#0A0A0A"/>
+          <circle cx="200" cy="100" r="26" fill="#0A0A0A"/>
+          <path d="M150,270 C150,185 168,142 200,142 C232,142 250,185 250,270 Z" fill="#0A0A0A"/>
+          <circle cx="280" cy="115" r="24" fill="#0A0A0A"/>
+          <path d="M235,270 C235,195 252,155 280,155 C308,155 325,195 325,270 Z" fill="#0A0A0A"/>
+          <!-- Faixa horizontal -->
+          <rect x="40" y="215" width="320" height="32" fill="#F24484" stroke="#0A0A0A" stroke-width="4"/>
+          <text x="200" y="236" fill="#0A0A0A" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="bold" text-anchor="middle">AMEFRICANIDADE • DECOLONIAL</text>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 3. BASE ENCICLOPÉDICA INICIAL (PORTUGUÊS, ENGLISH, ESPAÑOL)
+    // =========================================================================
+    let ARCHIVE_DATA = [
+      // --- SEÇÃO PORTUGUÊS (PT) ---
+      {
+        id: "AF-PT-001",
+        lang: "pt",
+        origin: "terceiros",
+        category: "Tradição Teórica e Vertentes",
+        title: "Amefricanidade e a Crítica ao Racismo e Sexismo na Cultura Brasileira",
+        author: "Lélia Gonzalez (Catalogação comentada)",
+        year: "1988 / Ed. 2024",
+        source: "Texto de Terceiros • Revista Tempo Brasileiro, nº 92/93 (Indexação Acadêmica)",
+        keywords: ["feminismo(s) negro(s)", "interseccionalidade", "feminismo(s) decoloni(ais)"],
+        summary: "Análise fundamental sobre a categoria político-cultural da amefricanidade, articulando gênero, raça e classe antes mesmo da formalização anglófona do conceito de interseccionalidade.",
+        body: `
+          <p>A categoria político-cultural de <strong>amefricanidade</strong>, formulada por Lélia Gonzalez nos anos 1980, desloca o eixo eurocêntrico das teorias feministas hegemônicas ao situar a experiência histórica das mulheres negras e indígenas nas Américas como centro epistemológico.</p>
+          <blockquote>"O racismo, como articulação ideológica e conjunto de práticas, denota sua eficácia estrutural na medida em que remete a uma divisão racial do trabalho e estabelece lugares hierárquicos para a mulher negra."</blockquote>
+          <h3>Articulação entre Raça, Classe e Gênero</h3>
+          <p>Ao analisar o mito da democracia racial e o papel do <em>pretuguês</em> na formação cultural, Gonzalez demonstra que o feminismo brasileiro só alcança radicalidade emancipatória quando enfrenta o racismo estrutural e a colonialidade do poder.</p>
+        `
+      },
+      {
+        id: "AF-PT-002",
+        lang: "pt",
+        origin: "autoral",
+        category: "Glossário",
+        title: "Heteronormatividade e Regime Político da Sexualidade",
+        author: "Coletivo Editorial Acervo Feminista",
+        year: "2026",
+        source: "Texto Autoral • Verbete Enciclopédico Original (CC BY-SA 4.0)",
+        keywords: ["heteronormatividade", "feminismo radical", "teorias feministas"],
+        summary: "Verbete enciclopédico sobre a gênese crítica do conceito de heteronormatividade, desde a 'heterossexualidade compulsória' de Adrienne Rich até as leituras materialistas e dissidentes.",
+        body: `
+          <p>O conceito de <strong>heteronormatividade</strong> designa o conjunto de instituições, estruturas jurídicas, discursos médicos e práticas cotidianas que instituem a heterossexualidade como norma naturalizada, compulsória e modelo único de inteligibilidade social.</p>
+          <h3>Genealogia Teórica</h3>
+          <p>Embora popularizado nos anos 1990 por Michael Warner, o conceito ancora-se diretamente nos ensaios feministas dos anos 1970 e 1980 — especialmente em <em>Heterossexualidade Compulsória e Existência Lésbica</em> (Adrienne Rich, 1980) e em <em>O Pensamento Heterossexual</em> (Monique Wittig, 1980).</p>
+          <p>Para as teorias feministas críticas, a heteronormatividade não regula apenas o desejo individual, mas organiza a divisão sexual do trabalho, o parentesco e a apropriação do trabalho reprodutivo.</p>
+        `
+      },
+      {
+        id: "AF-PT-003",
+        lang: "pt",
+        origin: "imagem",
+        category: "Galeria de Imagens & Gravuras",
+        title: "Série Xilogravura: A Leitora Insurgente e o Arquivo Clandestino",
+        author: "Ateliê Gráfico Antípoda / Acervo Iconográfico",
+        year: "2025",
+        source: "Imagem / Gravura Original • Matriz em Preto #0A0A0A e Magenta #F24484",
+        artworkKey: "leitura_insurgente",
+        keywords: ["feminismo(s) anarquista(s)", "história", "feminismo(s) socialista(s)"],
+        summary: "Xilogravura digitalizada em alto contraste que retrata a circulação clandestina de panfletos, periódicos feministas e cadernos de formação política.",
+        body: `
+          <p>Esta matriz gráfica integra a coleção visual do <strong>Acervo Feminista</strong>, inspirada nas oficinas tipográficas e na xilogravura popular de denúncia social na América Latina.</p>
+          <p>O contraste radical entre o preto intenso (<code>#0A0A0A</code>) e o magenta vibrante (<code>#F24484</code>) evoca as impressões mimeografadas e os cartazes de rua produzidos por organizações de mulheres trabalhadoras durante os períodos de censura.</p>
+        `
+      },
+      {
+        id: "AF-PT-004",
+        lang: "pt",
+        origin: "autoral",
+        category: "Artigos & Ensaios",
+        title: "Reprodução Social, Trabalho Doméstico e Acumulação Capitalista",
+        author: "Marina Vasconcelos & Helena Prado",
+        year: "2025",
+        source: "Texto Autoral • Dossiê Economia Política Feminista",
+        keywords: ["feminismo(s) marxista(s)", "feminismo(s) socialista(s)", "direitos reprodutivos"],
+        summary: "Ensaio analítico sobre a Teoria da Reprodução Social (TRS) e o debate histórico acerca da remuneração e socialização do trabalho de cuidados.",
+        body: `
+          <p>A <strong>Teoria da Reprodução Social (TRS)</strong> parte de uma questão deixada em aberto por <em>O Capital</em>: quem produz a mercadoria mais essencial ao capitalismo, a própria força de trabalho?</p>
+          <h3>Do Debate sobre o Trabalho Doméstico à TRS Contemporânea</h3>
+          <p>Retomando autoras como Mariarosa Dalla Costa, Selma James, Silvia Federici e Lise Vogel, este ensaio examina como o trabalho não remunerado realizado majoritariamente por mulheres sustenta a taxa de lucro e condiciona o acesso aos <strong>direitos reprodutivos</strong> e à autonomia corporal.</p>
+        `
+      },
+      {
+        id: "AF-PT-005",
+        lang: "pt",
+        origin: "terceiros",
+        category: "Bibliografias",
+        title: "Bibliografia Comentada: Feminismo Radical, Violência Patriarcal e Cultura do Estupro",
+        author: "Org. Núcleo de Documentação Feminista",
+        year: "2024",
+        source: "Texto de Terceiros • Compilação Bibliográfica de Referência",
+        keywords: ["feminismo radical", "cultura do estupro", "direitos reprodutivos"],
+        summary: "Levantamento bibliográfico de obras clássicas e contemporâneas que estruturaram a crítica à violência sexual sistemática e à naturalização da cultura do estupro.",
+        body: `
+          <p>A expressão <strong>cultura do estupro</strong> emergiu nos grupos de conscientização (<em>consciousness-raising</em>) do feminismo radical na década de 1970 para evidenciar que a violência sexual não constitui desvio patológico isolado, mas mecanismo político de controle sobre os corpos das mulheres.</p>
+          <h3>Obras Fundamentais Indexadas</h3>
+          <p>1. BROWNMILLER, Susan. <em>Against Our Will: Men, Women and Rape</em> (1975).<br/>
+          2. FIRESTONE, Shulamith. <em>A Dialética do Sexo</em> (1970).<br/>
+          3. SEGATO, Rita Laura. <em>Las estructuras elementales de la violencia</em> (2003).</p>
+        `
+      },
+      {
+        id: "AF-PT-006",
+        lang: "pt",
+        origin: "terceiros",
+        category: "História",
+        title: "A Imprensa Feminista Anarquista e Operária no Início do Século XX",
+        author: "Maria Lacerda de Moura (Excerto Histórico)",
+        year: "1923 / Ed. 2025",
+        source: "Texto de Terceiros • Revista Renascença (Domínio Público)",
+        artworkKey: "imprensa_anarquista",
+        keywords: ["feminismo(s) anarquista(s)", "história", "direitos reprodutivos"],
+        summary: "Documento histórico sobre o antimilitarismo, a educação racionalista e a emancipação integral das mulheres defendida pelas anarcofeministas.",
+        body: `
+          <p>Nos periódicos libertários e operários do início do século XX, o <strong>feminismo anarquista</strong> recusava tanto a tutela estatal quanto a submissão doméstica, reivindicando a maternidade consciente, a liberdade amorosa e a igualdade salarial.</p>
+          <blockquote>"Não basta conquistar o direito de votar nos mesmos senhores; é preciso abolir toda forma de autoridade sobre o corpo e a consciência da mulher."</blockquote>
+        `
+      },
+      {
+        id: "AF-PT-007",
+        lang: "pt",
+        origin: "autoral",
+        category: "Teorias Feministas",
+        title: "Limites e Contrapontos entre o Feminismo Liberal e as Vertentes Emancipatórias",
+        author: "Camila Nogueira",
+        year: "2026",
+        source: "Texto Autoral • Cadernos de Teoria Crítica",
+        keywords: ["feminismo(s) liber(ais)", "feminismo(s) marxista(s)", "interseccionalidade"],
+        summary: "Estudo comparativo entre as pautas de representatividade institucional do feminismo liberal e as críticas estruturais formuladas pelos feminismos negro, marxista e decolonial.",
+        body: `
+          <p>O <strong>feminismo liberal</strong> concentra-se historicamente na igualdade formal perante a lei, no acesso ao mercado de trabalho assalariado e na ocupação de cargos de representação política e corporativa.</p>
+          <p>Embora decisivo para conquistas civis nos séculos XIX e XX, suas vertentes contemporâneas orientadas ao mercado são questionadas por preservar intactas as estruturas de exploração de classe e racialização.</p>
+        `
+      },
+      {
+        id: "AF-PT-008",
+        lang: "pt",
+        origin: "terceiros",
+        category: "Traduções",
+        title: "Tradução Integral: O Que é a Teoria da Reprodução Social (TRS)?",
+        author: "Tithi Bhattacharya (Trad. Coletivo Acervo)",
+        year: "2017 / Trad. 2025",
+        source: "Texto de Terceiros • Tradução Colaborativa para Língua Portuguesa",
+        keywords: ["trs", "feminismo(s) marxista(s)", "feminismo(s) socialista(s)"],
+        summary: "Tradução comentada do ensaio introdutório sobre a Teoria da Reprodução Social (TRS), examinando a unidade contraditória entre produção de mercadorias e reprodução da vida.",
+        body: `
+          <p>A <strong>Teoria da Reprodução Social (TRS)</strong> investiga os processos cotidianos e intergeracionais — alimentação, habitação, cuidado infantil, saúde, educação e afetos — indispensáveis para que a classe trabalhadora retorne ao trabalho a cada dia.</p>
+          <p>Ao integrar opressão de gênero, racialização e exploração econômica numa mesma totalidade histórica, a TRS supera análises fragmentadas da desigualdade.</p>
+        `
+      },
+
+      // --- SEÇÃO ENGLISH (EN) ---
+      {
+        id: "AF-EN-001",
+        lang: "en",
+        origin: "terceiros",
+        category: "Tradição Teórica e Vertentes",
+        title: "Mapping the Margins: Intersectionality, Identity Politics, and Violence Against Women of Color",
+        author: "Kimberlé Crenshaw (Annotated Archival Entry)",
+        year: "1991 / Ed. 2024",
+        source: "Third-Party Text • Stanford Law Review, Vol. 43 (Academic Index)",
+        keywords: ["black feminism(s)", "intersectionality", "rape culture"],
+        summary: "Foundational legal and feminist essay introducing intersectionality to analyze how race and gender compound structural vulnerability to violence.",
+        body: `
+          <p>Coined by legal scholar Kimberlé Crenshaw, <strong>intersectionality</strong> illuminates how single-axis frameworks in antidiscrimination law and mainstream feminist politics erase the lived realities of Black women and women of color.</p>
+          <blockquote>"Because the intersectional experience is greater than the sum of racism and sexism, any analysis that does not take intersectionality into account cannot sufficiently address the particular manner in which Black women are subordinated."</blockquote>
+        `
+      },
+      {
+        id: "AF-EN-002",
+        lang: "en",
+        origin: "autoral",
+        category: "Teorias Feministas",
+        title: "Social Reproduction Theory (TRS) and the Crisis of Care",
+        author: "Eleanor Vance & Clara Mendes",
+        year: "2026",
+        source: "Original Text • Acervo Feminista English Section",
+        keywords: ["trs", "marxist feminism(s)", "socialist feminism(s)", "reproductive rights"],
+        summary: "An original synthesis examining how Social Reproduction Theory (TRS) connects unpaid domestic labor, state austerity, and struggles over reproductive rights.",
+        body: `
+          <p><strong>Social Reproduction Theory (TRS)</strong> insists that capitalist accumulation relies systematically on non-monetized and underpaid life-making labor performed predominantly by women and racialized workers.</p>
+          <h3>Reproductive Justice Beyond Formal Choice</h3>
+          <p>Connecting TRS to <strong>reproductive rights</strong> requires defending not only bodily autonomy and abortion access, but also housing, healthcare, and public care infrastructure.</p>
+        `
+      },
+      {
+        id: "AF-EN-003",
+        lang: "en",
+        origin: "terceiros",
+        category: "Autoras(es)",
+        title: "Emma Goldman: Anarchism, Reproductive Autonomy, and the Traffic in Women",
+        author: "Emma Goldman (Archival Excerpt & Bio)",
+        year: "1910 / Ed. 2025",
+        source: "Third-Party Text • Anarchism and Other Essays (Public Domain)",
+        artworkKey: "imprensa_anarquista",
+        keywords: ["anarchist feminism(s)", "reproductive rights", "liberal feminism(s)"],
+        summary: "Historical entry examining Emma Goldman's critique of bourgeois suffrage and her militant defense of birth control and women's bodily liberation.",
+        body: `
+          <p>Within early twentieth-century <strong>anarchist feminism(s)</strong>, Emma Goldman argued that formal legal equality within a capitalist and patriarchal state could never deliver genuine emancipation.</p>
+          <p>Her lectures on contraception and free motherhood faced state censorship while laying groundwork for radical reproductive liberation.</p>
+        `
+      },
+      {
+        id: "AF-EN-004",
+        lang: "en",
+        origin: "autoral",
+        category: "Glossário",
+        title: "Glossary Entry: Heteronormativity and Compulsory Heterosexuality",
+        author: "Acervo Feminista Editorial Collective",
+        year: "2026",
+        source: "Original Text • Encyclopedic Glossary (CC BY-SA 4.0)",
+        keywords: ["heteronormativity", "radical feminism", "decolonial feminism(s)"],
+        summary: "Encyclopedic definition tracing how heteronormativity operates as both an epistemic regime and a colonial-patriarchal institution.",
+        body: `
+          <p><strong>Heteronormativity</strong> refers to the institutional, cultural, and legal alignment of biological sex, gender identity, and heterosexual desire as the presumed natural norm.</p>
+          <p>Decolonial and radical feminist thinkers further demonstrate how binary heteronormativity was imposed globally through colonial legal codes and missionizing projects.</p>
+        `
+      },
+
+      // --- SEÇÃO ESPAÑOL (ES) ---
+      {
+        id: "AF-ES-001",
+        lang: "es",
+        origin: "terceiros",
+        category: "Tradição Teórica e Vertentes",
+        title: "Colonialidad y Género: Hacia un Feminismo Decolonial desde Abya Yala",
+        author: "María Lugones (Ficha Comentada)",
+        year: "2008 / Ed. 2024",
+        source: "Texto de Terceros • Tabula Rasa, nº 9 (Indexación Académica)",
+        artworkKey: "roda_decolonial",
+        keywords: ["feminismo(s) decoloni(ales)", "interseccionalidad", "heteronormatividad"],
+        summary: "Análisis crítico del sistema moderno/colonial de género y la imposición de la heteronormatividad binaria en las sociedades colonizadas.",
+        body: `
+          <p>En diálogo crítico con la teoría de la colonialidad del poder, María Lugones propone el concepto de <strong>sistema moderno/colonial de género</strong> para demostrar que el género mismo, tal como se concibe en la modernidad occidental, es una construcción colonial.</p>
+          <blockquote>"La interseccionalidad revela lo que no se ve cuando categorías como género y raza se conceptualizan como separadas entre sí."</blockquote>
+        `
+      },
+      {
+        id: "AF-ES-002",
+        lang: "es",
+        origin: "autoral",
+        category: "Artigos & Ensaios",
+        title: "Derechos Reproductivos, Marea Verde y Autonomía Corporal en América Latina",
+        author: "Valeria Mendoza & Sofía Ríos",
+        year: "2026",
+        source: "Texto Autoral • Cuadernos del Acervo Feminista",
+        keywords: ["derechos reproductivos", "feminismo(s) socialista(s)", "cultura de la violación"],
+        summary: "Ensayo sobre las genealogías de lucha por el aborto legal, seguro y gratuito y la articulación popular contra la violencia patriarcal.",
+        body: `
+          <p>Las movilizaciones de la Marea Verde en América Latina resignificaron los <strong>derechos reproductivos</strong> desde una perspectiva popular, territorial y comunitaria, desbordando los límites del <strong>feminismo liberal</strong> meramente institucional.</p>
+          <h3>Contra la Cultura de la Violación y la Criminalización</h3>
+          <p>El ensayo examina cómo la penalización del aborto y la impunidad frente a la violencia sexual forman parte de un mismo régimen de disciplinamiento sobre los cuerpos gestantes.</p>
+        `
+      },
+      {
+        id: "AF-ES-003",
+        lang: "es",
+        origin: "terceiros",
+        category: "História",
+        title: "La Voz de la Mujer (1896): Periódico Comunista-Anárquico Femenino",
+        author: "Virginia Bolten y Redactoras (Archivo Histórico)",
+        year: "1896 / Ed. 2025",
+        source: "Texto de Terceros • Hemeroteca Anarquista Rioplatense (Dominio Público)",
+        artworkKey: "imprensa_anarquista",
+        keywords: ["feminismo(s) anarquista(s)", "feminismo(s) marxista(s)", "historia"],
+        summary: "Registro histórico del primer periódico anarcofeminista de América Latina, publicado bajo el lema 'Ni dios, ni patrón, ni marido'.",
+        body: `
+          <p>Publicado en Buenos Aires en 1896, <em>La Voz de la Mujer</em> inauguró una tradición combativa de <strong>feminismo anarquista</strong> en lengua española, denunciando simultáneamente la explotación patronal, el clericalismo y la opresión doméstica.</p>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 4. ESTADO GLOBAL DA APLICAÇÃO
+    // =========================================================================
+    let state = {
+      lang: 'pt',
+      category: 'Todas',
+      origin: 'all',
+      keyword: null,
+      searchQuery: '',
+      selectedFormKeywords: ['feminismo(s) decoloni(ais)']
+    };
+
+    // =========================================================================
+    // 5. FUNÇÕES DE RENDERIZAÇÃO E INTERATIVIDADE
+    // =========================================================================
+    function init() {
+      renderLanguageUI();
+      renderKeywordChips();
+      renderCategories();
+      renderArchive();
+      renderFormKeywordsSelector();
+      updateGeneratedArtifacts();
+    }
+
+    // Troca de Seção / Idioma (PT / EN / ES)
+    function setLanguage(lang) {
+      state.lang = lang;
+      state.keyword = null; // Reseta palavra-chave ao trocar de seção idiomática
+      
+      // Atualiza estilo dos botões de idioma
+      ['pt', 'en', 'es'].forEach(code => {
+        const btn = document.getElementById(`btn-lang-${code}`);
+        if (code === lang) {
+          btn.className = "px-2.5 py-1 font-mono text-xs font-bold uppercase border border-magenta transition-colors cursor-pointer bg-magenta text-ink";
+        } else {
+          btn.className = "px-2.5 py-1 font-mono text-xs font-bold uppercase border border-paper/40 text-paper hover:border-magenta hover:text-magenta transition-colors cursor-pointer";
+        }
+      });
+
+      renderLanguageUI();
+      renderKeywordChips();
+      renderCategories();
+      renderArchive();
+    }
+
+    function renderLanguageUI() {
+      const t = UI_STRINGS[state.lang];
+      document.getElementById('header-kicker').textContent = t.kicker;
+      document.getElementById('header-subtitle').textContent = t.subtitle;
+      document.getElementById('stamp-tag').textContent = t.stampTag;
+      document.getElementById('stamp-title').textContent = t.stampTitle;
+      document.getElementById('stamp-cta').textContent = t.stampCta;
+      document.getElementById('tab-label-archive').textContent = t.tabArchive;
+      document.getElementById('tab-label-gallery').textContent = t.tabGallery;
+      document.getElementById('tab-label-contribute').textContent = t.tabContribute;
+      document.getElementById('search-section-title').textContent = t.searchTitle;
+      document.getElementById('search-section-desc').textContent = t.searchDesc;
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('keywords-label').textContent = t.keywordsLabel;
+      document.getElementById('categories-heading').textContent = t.categoriesHeading;
+
+      document.getElementById('origin-all').textContent = t.originAll;
+      document.getElementById('origin-autoral').textContent = t.originAutoral;
+      document.getElementById('origin-terceiros').textContent = t.originTerceiros;
+      document.getElementById('origin-imagem').textContent = t.originImagem;
+    }
+
+    // Renderiza os chips das palavras-chave solicitadas
+    function renderKeywordChips() {
+      const container = document.getElementById('keyword-chips-container');
+      const keywords = KEYWORDS_BY_LANG[state.lang];
+      const resetBtn = document.getElementById('reset-tag-btn');
+
+      if (state.keyword) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      container.innerHTML = keywords.map(kw => {
+        const isActive = state.keyword === kw;
+        const baseClasses = "px-3 py-1.5 font-mono text-xs border-2 border-ink transition-all cursor-pointer select-none";
+        const activeClasses = isActive
+          ? "bg-magenta text-ink font-bold shadow-woodcut-sm -translate-y-0.5"
+          : "bg-white text-ink hover:bg-magentaSoft";
+        return `
+          <button onclick="toggleKeyword('${kw.replace(/'/g, "\\'")}')" class="${baseClasses} ${activeClasses}">
+            #${kw}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleKeyword(kw) {
+      state.keyword = (state.keyword === kw) ? null : kw;
+      renderKeywordChips();
+      renderArchive();
+    }
+
+    function clearTagFilter() {
+      state.keyword = null;
+      renderKeywordChips();
+      renderArchive();
+    }
+
+    // Renderiza menu lateral de categorias enciclopédicas
+    function renderCategories() {
+      const list = document.getElementById('categories-list');
+      const cats = CATEGORIES_BY_LANG[state.lang];
+      const itemsInLang = ARCHIVE_DATA.filter(item => item.lang === state.lang);
+
+      list.innerHTML = cats.map(cat => {
+        const count = cat.id === 'Todas'
+          ? itemsInLang.length
+          : itemsInLang.filter(i => i.category === cat.id).length;
+
+        const isActive = state.category === cat.id;
+        return `
+          <li>
+            <button onclick="selectCategory('${cat.id}')"
+              class="w-full text-left px-3 py-2 font-mono text-xs flex items-center justify-between border-2 transition-all cursor-pointer ${
+                isActive
+                  ? 'border-ink bg-ink text-magenta font-bold shadow-woodcut-sm'
+                  : 'border-transparent hover:border-ink hover:bg-paperDark text-ink'
+              }">
+              <span class="truncate pr-2">${cat.label}</span>
+              <span class="px-1.5 py-0.5 text-[10px] ${isActive ? 'bg-magenta text-ink' : 'bg-paperDark text-ink border border-ink/30'}">
+                ${count}
+              </span>
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      // Atualiza título da categoria ativa
+      const activeCatObj = cats.find(c => c.id === state.category) || cats[0];
+      document.getElementById('active-category-title').textContent = activeCatObj.label;
+    }
+
+    function selectCategory(catId) {
+      state.category = catId;
+      // Atualiza abas superiores se selecionar Galeria
+      const tabArchive = document.getElementById('nav-tab-archive');
+      const tabGallery = document.getElementById('nav-tab-gallery');
+      if (catId === 'Galeria de Imagens & Gravuras') {
+        tabGallery.className = "px-4 py-2 font-mono text-xs sm:text-sm font-bold uppercase border-2 border-ink bg-ink text-paper shadow-woodcut-sm cursor-pointer transition-all";
+        tabArchive.className = "px-4 py-2 font-mono text-xs sm:text-sm font-bold uppercase border-2 border-ink bg-paper text-ink hover:bg-magenta transition-all cursor-pointer";
+      } else {
+        tabArchive.className = "px-4 py-2 font-mono text-xs sm:text-sm font-bold uppercase border-2 border-ink bg-ink text-paper shadow-woodcut-sm cursor-pointer transition-all";
+        tabGallery.className = "px-4 py-2 font-mono text-xs sm:text-sm font-bold uppercase border-2 border-ink bg-paper text-ink hover:bg-magenta transition-all cursor-pointer";
+      }
+      renderCategories();
+      renderArchive();
+    }
+
+    function switchMainTab(tab) {
+      if (tab === 'gallery') {
+        selectCategory('Galeria de Imagens & Gravuras');
+      } else {
+        selectCategory('Todas');
+      }
+    }
+
+    function setOriginFilter(origin) {
+      state.origin = origin;
+      ['all', 'autoral', 'terceiros', 'imagem'].forEach(o => {
+        const btn = document.getElementById(`origin-${o}`);
+        if (o === origin) {
+          btn.className = "px-3 py-1.5 border-2 border-ink bg-ink text-paper font-bold uppercase cursor-pointer";
+        } else {
+          btn.className = "px-3 py-1.5 border-2 border-ink bg-paper text-ink hover:bg-magentaSoft font-semibold uppercase cursor-pointer";
+        }
+      });
+      renderArchive();
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (state.searchQuery || state.keyword || state.origin !== 'all' || state.category !== 'Todas') {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderArchive();
+    }
+
+    function clearAllFilters() {
+      state.category = 'Todas';
+      state.origin = 'all';
+      state.keyword = null;
+      state.searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      setOriginFilter('all');
+      renderKeywordChips();
+      renderCategories();
+      renderArchive();
+    }
+
+    // =========================================================================
+    // 6. RENDERIZAÇÃO DOS CARDS DO ACERVO ENCICLOPÉDICO
+    // =========================================================================
+    function renderArchive() {
+      const grid = document.getElementById('archive-grid');
+      const emptyState = document.getElementById('empty-state');
+      const t = UI_STRINGS[state.lang];
+      const sortMode = document.getElementById('sort-select').value;
+
+      // Filtra pelo idioma da seção selecionada (PT / EN / ES)
+      let filtered = ARCHIVE_DATA.filter(item => item.lang === state.lang);
+
+      // Filtro por categoria
+      if (state.category !== 'Todas') {
+        filtered = filtered.filter(item => item.category === state.category);
+      }
+
+      // Filtro por tipo de origem (autoral / terceiros / imagem)
+      if (state.origin !== 'all') {
+        filtered = filtered.filter(item => item.origin === state.origin);
+      }
+
+      // Filtro por palavra-chave selecionada
+      if (state.keyword) {
+        filtered = filtered.filter(item =>
+          item.keywords.some(k => k.toLowerCase() === state.keyword.toLowerCase())
+        );
+      }
+
+      // Busca textual livre
+      if (state.searchQuery) {
+        filtered = filtered.filter(item => {
+          const haystack = `${item.title} ${item.author} ${item.summary} ${item.category} ${item.keywords.join(' ')}`.toLowerCase();
+          return haystack.includes(state.searchQuery);
+        });
+      }
+
+      // Ordenação
+      if (sortMode === 'alpha') {
+        filtered.sort((a, b) => a.title.localeCompare(b.title));
+      } else if (sortMode === 'year') {
+        filtered.sort((a, b) => b.year.localeCompare(a.year));
+      }
+
+      // Atualiza contadores
+      document.getElementById('results-counter').textContent = `${t.showingPrefix} ${filtered.length} ${t.showingSuffix}`;
+      document.getElementById('top-archive-stats').textContent = `${ARCHIVE_DATA.length} VERBETES & GRAVURAS INDEXADAS`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        // Selo visual de procedência (Texto Autoral vs Texto de Terceiros vs Imagem)
+        let originBadge = '';
+        if (item.origin === 'autoral') {
+          originBadge = `<span class="px-2 py-0.5 bg-magenta text-ink border border-ink font-mono text-[10px] font-bold uppercase">${t.originAutoral}</span>`;
+        } else if (item.origin === 'terceiros') {
+          originBadge = `<span class="px-2 py-0.5 bg-ink text-paper font-mono text-[10px] font-bold uppercase">${t.originTerceiros}</span>`;
+        } else {
+          originBadge = `<span class="px-2 py-0.5 bg-ink text-magenta border border-magenta font-mono text-[10px] font-bold uppercase">${t.originImagem}</span>`;
+        }
+
+        // Miniatura de xilogravura caso o item possua arte associada
+        const artworkPreview = item.artworkKey && WOODCUT_ARTWORKS[item.artworkKey]
+          ? `<div class="mb-4 overflow-hidden bg-ink p-2 border border-ink">${WOODCUT_ARTWORKS[item.artworkKey]}</div>`
+          : '';
+
+        const actionText = item.origin === 'imagem' ? t.viewArt : t.readMore;
+
+        return `
+          <article onclick="openReaderModal('${item.id}')"
+            class="bg-paper border-2 border-ink shadow-woodcut hover:shadow-woodcut-magenta hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between p-5 cursor-pointer group">
+            <div>
+              <!-- Cabeçalho do Card -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-ink/25">
+                <div class="flex items-center gap-1.5">
+                  ${originBadge}
+                  <span class="font-mono text-[10px] text-ink/70 uppercase">${item.id}</span>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-magentaDeep uppercase">${item.category}</span>
+              </div>
+
+              ${artworkPreview}
+
+              <h3 class="font-serif text-2xl font-bold text-ink group-hover:text-magentaDeep transition-colors leading-snug">
+                ${item.title}
+              </h3>
+
+              <p class="font-mono text-xs text-ink/75 mt-1.5">
+                <strong>${item.author}</strong> • ${item.year}
+              </p>
+
+              <p class="text-sm text-ink/85 mt-3 leading-relaxed line-clamp-3">
+                ${item.summary}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-ink/20">
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                ${item.keywords.map(k => `
+                  <span class="px-2 py-0.5 bg-paperDark border border-ink/40 font-mono text-[10px] text-ink">
+                    #${k}
+                  </span>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-ink group-hover:text-magentaDeep">
+                <span>${actionText}</span>
+                <span>↗</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. LEITOR ENCICLOPÉDICO INTEGRAL (MODAL)
+    // =========================================================================
+    function openReaderModal(itemId) {
+      const item = ARCHIVE_DATA.find(i => i.id === itemId);
+      if (!item) return;
+
+      const t = UI_STRINGS[item.lang] || UI_STRINGS.pt;
+      const badge = document.getElementById('reader-origin-badge');
+
+      if (item.origin === 'autoral') {
+        badge.textContent = t.originAutoral;
+        badge.className = "px-2 py-0.5 bg-magenta text-ink font-bold uppercase";
+      } else if (item.origin === 'terceiros') {
+        badge.textContent = t.originTerceiros;
+        badge.className = "px-2 py-0.5 bg-paper text-ink font-bold uppercase";
+      } else {
+        badge.textContent = t.originImagem;
+        badge.className = "px-2 py-0.5 bg-magenta text-ink font-bold uppercase";
+      }
+
+      document.getElementById('reader-id-code').textContent = `REF #${item.id}`;
+      document.getElementById('reader-category').textContent = item.category;
+      document.getElementById('reader-lang-badge').textContent = item.lang.toUpperCase();
+      document.getElementById('reader-year').textContent = item.year;
+      document.getElementById('reader-title').textContent = item.title;
+      document.getElementById('reader-author').textContent = item.author;
+      document.getElementById('reader-source').textContent = item.source;
+      document.getElementById('reader-summary').textContent = item.summary;
+      document.getElementById('reader-body').innerHTML = item.body;
+
+      // Renderiza arte xilogravura caso exista
+      const artContainer = document.getElementById('reader-artwork-container');
+      if (item.artworkKey && WOODCUT_ARTWORKS[item.artworkKey]) {
+        artContainer.classList.remove('hidden');
+        document.getElementById('reader-artwork-render').innerHTML = WOODCUT_ARTWORKS[item.artworkKey];
+        document.getElementById('reader-artwork-caption').textContent = `${item.title} — ${item.source}`;
+      } else {
+        artContainer.classList.add('hidden');
+      }
+
+      // Tags
+      document.getElementById('reader-tags').innerHTML = item.keywords.map(k => `
+        <span class="px-2.5 py-1 bg-magentaSoft border border-ink font-mono text-xs font-semibold text-ink">#${k}</span>
+      `).join('');
+
+      // Citação bibliográfica automática
+      const citation = `${item.author.toUpperCase()}. "${item.title}". In: ACERVO FEMINISTA — Repositório Enciclopédico Colaborativo (${item.category}), ${item.year}. Ref: ${item.id}.`;
+      document.getElementById('reader-citation-text').textContent = citation;
+
+      document.getElementById('reader-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReaderModal() {
+      document.getElementById('reader-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function copyCitation() {
+      const text = document.getElementById('reader-citation-text').textContent;
+      copyTextToClipboard(text, "Citação bibliográfica copiada para a área de transferência!");
+    }
+
+    // =========================================================================
+    // 8. MÓDULO DE INDEXAÇÃO COLABORATIVA (GITHUB + VERCEL WORKFLOW)
+    // =========================================================================
+    function openContributeModal() {
+      document.getElementById('contribute-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      updateGeneratedArtifacts();
+    }
+
+    function closeContributeModal() {
+      document.getElementById('contribute-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderFormKeywordsSelector() {
+      const container = document.getElementById('form-keywords-selector');
+      const allKeywords = KEYWORDS_BY_LANG.pt;
+      container.innerHTML = allKeywords.map(kw => {
+        const selected = state.selectedFormKeywords.includes(kw);
+        return `
+          <button type="button" onclick="toggleFormKeyword('${kw.replace(/'/g, "\\'")}')"
+            class="px-2 py-1 font-mono text-[11px] border border-ink cursor-pointer transition-colors ${
+              selected ? 'bg-magenta text-ink font-bold' : 'bg-paper text-ink hover:bg-paperDark'
+            }">
+            ${selected ? '✓ ' : '+ '}${kw}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleFormKeyword(kw) {
+      if (state.selectedFormKeywords.includes(kw)) {
+        state.selectedFormKeywords = state.selectedFormKeywords.filter(k => k !== kw);
+      } else {
+        state.selectedFormKeywords.push(kw);
+      }
+      renderFormKeywordsSelector();
+      updateGeneratedArtifacts();
+    }
+
+    // Leitura real de arquivo .md ou .txt via FileReader
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const rawText = e.target.result;
+        const feedback = document.getElementById('upload-feedback');
+        feedback.classList.remove('hidden');
+        feedback.textContent = `✓ Arquivo "${file.name}" importado com sucesso! Frontmatter e corpo processados.`;
+
+        // Extração simples de frontmatter YAML caso exista
+        const fmMatch = rawText.match(/^---\s*[\r\n]+([\s\S]*?)[\r\n]+---\s*[\r\n]*([\s\S]*)$/);
+        if (fmMatch) {
+          const yamlBlock = fmMatch[1];
+          const bodyContent = fmMatch[2];
+          const titleMatch = yamlBlock.match(/title:\s*["']?(.+?)["']?$/m);
+          const authorMatch = yamlBlock.match(/author:\s*["']?(.+?)["']?$/m);
+          if (titleMatch) document.getElementById('form-title').value = titleMatch[1];
+          if (authorMatch) document.getElementById('form-author').value = authorMatch[1];
+          document.getElementById('form-content').value = bodyContent.trim();
+        } else {
+          if (!document.getElementById('form-title').value) {
+            document.getElementById('form-title').value = file.name.replace(/\.(md|txt|markdown)$/i, '');
+          }
+          document.getElementById('form-content').value = rawText.trim();
+        }
+        updateGeneratedArtifacts();
+      };
+      reader.readAsText(file);
+    }
+
+    function slugify(str) {
+      return (str || 'novo-verbete')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '') || 'novo-verbete';
+    }
+
+    function getFormDataObject() {
+      const title = document.getElementById('form-title').value.trim() || 'Feminismo Decolonial e Memória Insurgente';
+      const author = document.getElementById('form-author').value.trim() || 'Autora Colaboradora';
+      const year = document.getElementById('form-year').value.trim() || '2026';
+      const origin = document.getElementById('form-origin').value;
+      const lang = document.getElementById('form-lang').value;
+      const category = document.getElementById('form-category').value;
+      const source = document.getElementById('form-source').value.trim() || (origin === 'autoral' ? 'Texto Autoral • Submissão Colaborativa (CC BY-SA 4.0)' : 'Texto de Terceiros • Referência Catalogada');
+      const summary = document.getElementById('form-summary').value.trim() || 'Verbete submetido colaborativamente ao Acervo Feminista.';
+      const rawBody = document.getElementById('form-content').value.trim() || 'Texto integral formatado em Markdown para publicação estática via GitHub + Vercel.';
+      const slug = slugify(title);
+      const id = `AF-${lang.toUpperCase()}-${String(ARCHIVE_DATA.length + 1).padStart(3, '0')}`;
+
+      return { id, slug, title, author, year, origin, lang, category, source, summary, rawBody, keywords: state.selectedFormKeywords };
+    }
+
+    // Gera em tempo real o Markdown com Frontmatter YAML e o Objeto JSON
+    function updateGeneratedArtifacts() {
+      const data = getFormDataObject();
+      document.getElementById('slug-preview').textContent = data.slug;
+      document.getElementById('cicd-slug').textContent = data.slug;
+
+      const mdContent = `---
+id: "${data.id}"
+title: "${data.title.replace(/"/g, '\\"')}"
+author: "${data.author.replace(/"/g, '\\"')}"
+year: "${data.year}"
+origin: "${data.origin}"
+lang: "${data.lang}"
+category: "${data.category}"
+source: "${data.source.replace(/"/g, '\\"')}"
+keywords: [${data.keywords.map(k => `"${k}"`).join(', ')}]
+---
+
+> **Resumo:** ${data.summary}
+
+${data.rawBody}`;
+
+      const jsonObj = {
+        id: data.id,
+        slug: data.slug,
+        file: `textos/${data.slug}.md`,
+        lang: data.lang,
+        origin: data.origin,
+        category: data.category,
+        title: data.title,
+        author: data.author,
+        year: data.year,
+        source: data.source,
+        keywords: data.keywords,
+        summary: data.summary
+      };
+
+      const jsonString = JSON.stringify(jsonObj, null, 2);
+
+      document.getElementById('generated-md-output').textContent = mdContent;
+      document.getElementById('generated-json-output').textContent = jsonString;
+
+      // Atualiza link de Issue pré-preenchida no GitHub
+      const issueTitle = encodeURIComponent(`[Indexação Acervo] ${data.title} (${data.lang.toUpperCase()})`);
+      const issueBody = encodeURIComponent(
+        `### Nova Submissão Colaborativa — Acervo Feminista\n\n` +
+        `**1. Arquivo Markdown (\`textos/${data.slug}.md\`):**\n\`\`\`markdown\n${mdContent}\n\`\`\`\n\n` +
+        `**2. Objeto JSON (\`data/acervo.json\`):**\n\`\`\`json\n${jsonString}\n\`\`\``
+      );
+      document.getElementById('github-issue-link').href = `https://github.com/acervo-feminista/repositorio/issues/new?title=${issueTitle}&body=${issueBody}`;
+    }
+
+    function copyArtifact(type) {
+      const text = type === 'md'
+        ? document.getElementById('generated-md-output').textContent
+        : document.getElementById('generated-json-output').textContent;
+      copyTextToClipboard(text, type === 'md' ? "Markdown com frontmatter copiado!" : "Objeto JSON copiado!");
+    }
+
+    function downloadArtifact(type) {
+      const data = getFormDataObject();
+      const content = type === 'md'
+        ? document.getElementById('generated-md-output').textContent
+        : document.getElementById('generated-json-output').textContent;
+      const filename = type === 'md' ? `${data.slug}.md` : `${data.slug}.json`;
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Arquivo "${filename}" baixado!`);
+    }
+
+    function simulatePullRequestWorkflow() {
+      const box = document.getElementById('cicd-pipeline-status');
+      box.classList.remove('hidden');
+      showToast("Fluxo PR → Merge → Deploy Vercel validado!");
+    }
+
+    // Adiciona imediatamente o registro submetido ao acervo interativo
+    function publishToLocalArchive() {
+      const data = getFormDataObject();
+      const formattedBody = data.rawBody
+        .split(/\n\n+/)
+        .map(p => `<p>${p.replace(/\n/g, '<br/>')}</p>`)
+        .join('');
+
+      const newEntry = {
+        id: data.id,
+        lang: data.lang,
+        origin: data.origin,
+        category: data.category,
+        title: data.title,
+        author: data.author,
+        year: data.year,
+        source: data.source,
+        keywords: data.keywords.length ? data.keywords : ["teorias feministas"],
+        summary: data.summary,
+        body: formattedBody
+      };
+
+      ARCHIVE_DATA.unshift(newEntry);
+      setLanguage(data.lang);
+      closeContributeModal();
+      showToast(`"${data.title}" indexado e publicado no Acervo (${data.lang.toUpperCase()})!`);
+    }
+
+    // Utilitário de cópia compatível com iFrame
+    function copyTextToClipboard(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3400);
+    }
+
+    // Atalho ESC para fechar modais
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeReaderModal();
+        closeContributeModal();
+      }
+    });
+
+    // Inicializa aplicação
+    window.onload = init;
+  </script>
+</body>
+</html>
