@@ -972,6 +972,17 @@
             renderAll();
         }
 
+        function applyFilters() {
+            renderAll();
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+            closeReaderModal();
+            closeSubmitModal();
+            closeGithubGuideModal();
+        });
+
         function resetAllFilters() {
             state.category = 'all';
             state.axis = 'all';
