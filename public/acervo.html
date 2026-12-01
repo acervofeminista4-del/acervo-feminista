@@ -71,6 +71,23 @@
             padding-bottom: 0.5rem;
             margin: 1rem 0;
         }
+        .selo-acervo {
+            border-radius: 9999px;
+            background: #FF2A85;
+            border: 3px solid #090507;
+            box-shadow: 4px 4px 0 #090507;
+            transform: rotate(-10deg);
+            transition: transform .3s ease;
+            animation: selo-wobble 4s ease-in-out infinite;
+        }
+        .selo-acervo:hover, .selo-acervo:focus-visible { animation: none; transform: rotate(0deg) scale(1.08); }
+        .selo-acervo:focus-visible { outline: 3px solid #FF2A85; outline-offset: 4px; }
+        .selo-ring { position: absolute; inset: 0; animation: selo-spin 18s linear infinite; }
+        .selo-ring text { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; fill: #090507; }
+        .selo-img { position: absolute; inset: 18%; width: 64%; height: 64%; border-radius: 9999px; object-fit: cover; border: 2px solid #090507; }
+        @keyframes selo-spin { to { transform: rotate(360deg); } }
+        @keyframes selo-wobble { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(-4deg) scale(1.04); } }
+        @media (prefers-reduced-motion: reduce) { .selo-acervo, .selo-ring { animation: none; } }
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #FFF4F9; }
         ::-webkit-scrollbar-thumb { background: #FF7EB6; border-radius: 9999px; }
@@ -106,7 +123,8 @@
             <!-- Main masthead & primary navigation -->
             <div class="py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <div class="flex items-center justify-between">
-                    <a href="#topo" class="group flex items-baseline gap-3">
+                    <a href="#topo" class="group flex items-center gap-3">
+                        <img src="/images/selo-acervo.png" alt="" width="44" height="44" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-crimson object-cover group-hover:rotate-12 transition-transform">
                         <span class="font-serif text-2xl sm:text-3xl font-extrabold tracking-tight text-paper group-hover:text-goldLight transition">
                             Acervo Feminista
                         </span>
@@ -151,9 +169,18 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
                 <!-- Left Column: Featured Lead Entry + Repository Mission -->
-                <div class="lg:col-span-8 flex flex-col justify-between bg-paper border-2 border-plum rounded-2xl p-6 sm:p-8 shadow-[5px_5px_0px_#090507]">
+                <div class="relative lg:col-span-8 flex flex-col justify-between bg-paper border-2 border-plum rounded-2xl p-6 sm:p-8 shadow-[5px_5px_0px_#090507]">
+                    <a href="#catalogo-principal" class="selo-acervo absolute -top-6 -right-2 sm:-top-9 sm:-right-7 z-10 block w-24 h-24 sm:w-36 sm:h-36" aria-label="Selo Acervo Feminista — explorar o índice">
+                        <span class="selo-ring" aria-hidden="true">
+                            <svg viewBox="0 0 200 200" class="w-full h-full">
+                                <defs><path id="selo-circle" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"></path></defs>
+                                <text><textPath href="#selo-circle">ACERVO FEMINISTA · TRADIÇÃO MARXISTA · INDEXAÇÃO ABERTA ·</textPath></text>
+                            </svg>
+                        </span>
+                        <img src="/images/selo-acervo.png" alt="Ilustração em rosa e preto de uma mulher lendo um livro com os dizeres Acervo Feminista" width="144" height="144" class="selo-img">
+                    </a>
                     <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-plum/20">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-plum/20 pr-20 sm:pr-28">
                             <span class="text-xs font-mono uppercase tracking-widest text-crimson font-bold">
                                 <i class="fa-solid fa-bookmark mr-1.5"></i>Entrada em Destaque · Repositório Enciclopédico
                             </span>
