@@ -255,7 +255,7 @@
       '.acervo-lang::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2710%27/%3E%3Cpath d=%27M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2710%27/%3E%3Cpath d=%27M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20%27/%3E%3C/svg%3E") center/contain no-repeat}' +
       '.acervo-lang select{background:#090507;color:#fff4f9;border:0;border-radius:999px;padding:6px 8px;font:inherit;font-size:15px!important;cursor:pointer}' +
       '.acervo-lang select:focus-visible{outline:2px solid #ff2a85;outline-offset:2px}' +
-      '@media (max-width:640px){.acervo-lang{bottom:128px}}';
+      '@media (max-width:640px){.acervo-lang{bottom:150px}}';
     document.head.append(style);
     document.body.append(wrap);
     wrap.querySelector('select').addEventListener('change', (e) => {
