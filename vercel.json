@@ -54,6 +54,15 @@
       ]
     },
     {
+      "source": "/(admin|admin.html|senha|senha.html|api/(.*))",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/assets/media/(.*)",
       "headers": [
         {

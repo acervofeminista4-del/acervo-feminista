@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /senha
+Disallow: /senha.html
+Disallow: /api/
+
+Sitemap: https://www.acervofeminista.site/sitemap.xml
