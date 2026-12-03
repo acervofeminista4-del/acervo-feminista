@@ -58,6 +58,7 @@
     ['Nenhuma entrada encontrada', 'No entries found', 'No se encontraron entradas', 'Aucune entrée trouvée'],
     ['Restaurar Todos os Registros', 'Restore All Records', 'Restaurar todos los registros', 'Restaurer tous les enregistrements'],
     ['Textos Traduzidos', 'Translated Texts', 'Textos traducidos', 'Textes traduits'],
+    ['Síntese:', 'Summary:', 'Síntesis:', 'Synthèse :'],
     ['+ Tradução', '+ Translation', '+ Traducción', '+ Traduction'],
     ['Debate & Confronto', 'Debate & Dispute', 'Debate y confrontación', 'Débat et confrontation'],
     ['Ver todas →', 'See all →', 'Ver todas →', 'Tout voir →'],
@@ -134,11 +135,51 @@
   const ATTRS = ['placeholder', 'aria-label', 'title'];
   let current = 'pt';
 
+  const content = new Map();
+  const sourceOf = new Map();
+  let contentPromise = null;
+  function loadContent() {
+    contentPromise ||= fetch('/assets/i18n-content.json')
+      .then((r) => (r.ok ? r.json() : { strings: {} }))
+      .then(({ strings }) => {
+        for (const [src, tr] of Object.entries(strings || {})) {
+          const record = { pt: src, ...tr };
+          content.set(src, record);
+          for (const v of Object.values(record)) if (v) sourceOf.set(norm(v), record);
+        }
+      })
+      .catch(() => {});
+    return contentPromise;
+  }
+
+  function localize(value, lang) {
+    if (!value || lang === 'pt') return value;
+    const record = content.get(value) || sourceOf.get(norm(value));
+    return (record && record[lang]) || value;
+  }
+
+  window.acervoLocalizeEntry = (entry) => {
+    if (!entry || current === 'pt') return entry;
+    return {
+      ...entry,
+      title: localize(entry.title, current),
+      summary: localize(entry.summary, current),
+      category: localize(entry.category, current),
+      body: localize(entry.body, current),
+      axes: (entry.axes || []).map((a) => localize(a, current)),
+    };
+  };
+
   function translateText(value, lang) {
     const key = norm(value);
     if (!key) return null;
     const row = lookup.get(key);
-    if (!row) return null;
+    if (!row) {
+      const record = sourceOf.get(key);
+      const next = record && record[lang];
+      if (!next || next === key) return null;
+      return value.match(/^\s*/)[0] + next + value.match(/\s*$/)[0];
+    }
     const next = row[IDX[lang]];
     if (next === key) return null;
     const lead = value.match(/^\s*/)[0];
@@ -183,6 +224,16 @@
     try { localStorage.setItem(KEY, lang); } catch {}
     const sel = document.getElementById('acervo-lang-select');
     if (sel) sel.value = lang;
+    window.dispatchEvent(new CustomEvent('acervo:lang', { detail: lang }));
+    if (lang !== 'pt') {
+      loadContent().then(() => {
+        if (current !== lang) return;
+        observer?.disconnect();
+        translateTree(document.body, lang);
+        observer?.observe(document.body, { childList: true, subtree: true, characterData: true });
+        window.dispatchEvent(new CustomEvent('acervo:lang', { detail: lang }));
+      });
+    }
   }
 
   function buildSwitcher() {
