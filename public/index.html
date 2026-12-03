@@ -1309,7 +1309,11 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
 .nf-btn-primary{background:#FFF4F9;color:#090507}.nf-btn-primary:hover{background:#FF7EB6}
 .nf-btn-ghost{background:rgba(255,244,249,.18);color:#FFF4F9}.nf-btn-ghost:hover{background:rgba(255,244,249,.3)}
 .nf-player{margin:0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
-.nf-player[hidden]{display:none}
+ .nf-player[hidden]{display:none}
+ .nf-player video::cue{font-family:"Helvetica Neue",Arial,"Liberation Sans",sans-serif;font-size:clamp(15px,2.3vw,26px);font-weight:500;line-height:1.35;color:#fff;background-color:rgba(8,4,6,.62);text-shadow:0 0 2px #000,0 1px 3px rgba(0,0,0,.9);letter-spacing:.01em}
+ .nf-player video::cue(i){font-style:italic}
+ .nf-player video::-webkit-media-text-track-display{padding:.15em .45em;border-radius:4px}
+ .nf-player video::-webkit-media-text-track-container{bottom:6%}
 .nf-player-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .nf-caption{font-size:.85rem;color:rgba(255,244,249,.75);line-height:1.5}
 .nf-icon-btn{width:2.25rem;height:2.25rem;flex:none;border-radius:999px;border:1px solid rgba(255,244,249,.35);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
@@ -2977,8 +2981,12 @@ document.addEventListener('DOMContentLoaded',function(){
  const a=document.createElement('a');a.id='acervo-admin-shortcut';a.href='/admin.html';a.textContent='Entrar / Modo de edição';
  a.style.cssText='position:fixed;right:18px;bottom:18px;z-index:99999;background:#090507;color:#fff4f9;border:1px solid #ff2a85;border-radius:999px;padding:11px 17px;font:600 13px Georgia,serif;box-shadow:0 6px 24px #09050755;text-decoration:none';
  document.body.appendChild(a);
+ if(!document.getElementById('acervo-password-link')){const p=document.createElement('a');p.id='acervo-password-link';p.href='/senha';p.textContent='Alterar senha';
+ p.style.cssText='position:fixed;right:18px;bottom:66px;z-index:99999;background:#fff4f9;color:#090507;border:1px solid #ff2a85;border-radius:999px;padding:8px 14px;font:600 13px Georgia,serif;box-shadow:0 6px 24px #09050733;text-decoration:none';
+ document.body.appendChild(p);}
 });
 </script>
+<script src="/assets/i18n.js" defer></script>
 <script id="acervo-cloud-content-sync">
 document.addEventListener('DOMContentLoaded',async function(){
  try{

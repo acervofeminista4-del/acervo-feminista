@@ -17,6 +17,10 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/senha",
+      "destination": "/senha.html"
     }
   ],
   "headers": [
@@ -45,7 +49,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "upgrade-insecure-requests; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline'; form-action 'self'"
+          "value": "upgrade-insecure-requests; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://esm.sh; form-action 'self'"
         }
       ]
     },
