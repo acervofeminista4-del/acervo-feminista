@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       locale: OG_LOCALE[entry.language],
       type: 'article',
     }),
-    keywords: [entry.category, ...entry.axes, entry.author, 'feminismo marxista'],
+    keywords: [entry.category, ...entry.axes, entry.author, 'tradição marxista'],
   }
 }
 

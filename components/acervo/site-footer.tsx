@@ -18,7 +18,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2">
           <span className="font-serif text-xl font-bold">Acervo Feminista</span>
           <p className="leading-relaxed text-background/70">
-            Repositório enciclopédico aberto na tradição feminista marxista.
+            Repositório enciclopédico aberto na tradição marxista.
           </p>
           <Link href="/" className="text-accent underline underline-offset-4 hover:text-background">
             Abrir o catálogo interativo

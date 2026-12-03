@@ -15,7 +15,7 @@ import {
 import { pageMetadata } from '@/lib/seo'
 
 const DESCRIPTION =
-  'Índice completo do Acervo Feminista: todas as categorias, eixos temáticos, seções por idioma e entradas do repositório enciclopédico feminista marxista.'
+  'Índice completo do Acervo Feminista: todas as categorias, eixos temáticos, seções por idioma e entradas do repositório enciclopédico.'
 
 export const metadata = pageMetadata({ title: 'Índice do acervo', description: DESCRIPTION, path: '/indice' })
 

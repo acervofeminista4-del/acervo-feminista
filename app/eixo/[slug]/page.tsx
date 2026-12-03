@@ -13,7 +13,7 @@ export function generateStaticParams() {
 }
 
 function describeAxis(axis: string) {
-  return `Textos, traduções, verbetes e críticas internas do Acervo Feminista sobre o eixo temático ${axis}, na tradição feminista marxista.`
+  return `Textos, traduções, verbetes e críticas internas do Acervo Feminista sobre o eixo temático ${axis}, na tradição marxista.`
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Acervo Feminista — Repositório Enciclopédico & Indexação Colaborativa</title>
-    <meta name="description" content="Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição feminista marxista." />
+    <meta name="description" content="Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição marxista." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#090507" />
     <link rel="canonical" href="/" />
@@ -16,7 +16,7 @@
     <meta property="og:site_name" content="Acervo Feminista" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="Acervo Feminista — Repositório Enciclopédico & Indexação Colaborativa" />
-    <meta property="og:description" content="Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição feminista marxista." />
+    <meta property="og:description" content="Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição marxista." />
     <meta property="og:image" content="/images/selo-acervo.png" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -173,9 +173,14 @@
                     <a href="/categoria/autoras-es" onclick="event.preventDefault(); jumpToCategory('Autoras(es)')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Autoras(es)
                     </a>
-                    <a href="/categoria/tradicoes-teoricas-e-vertentes" onclick="event.preventDefault(); jumpToCategory('Tradições Teóricas e Vertentes')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
-                        Vertentes
-                    </a>
+                    <div class="inline-flex flex-col items-stretch gap-1">
+                        <a href="/categoria/vertente-e-tradicao-teorica" onclick="event.preventDefault(); jumpToCategory('Vertente e Tradição Teórica')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                            Vertente e Tradição Teórica
+                        </a>
+                        <a href="/eixo/tradicao-marxista" onclick="event.preventDefault(); jumpToAxis('Tradição Marxista')" class="ml-3 px-2.5 py-1 rounded-md border border-crimson/60 text-goldLight hover:bg-crimson hover:text-paper text-[11px] transition cursor-pointer">
+                            <span aria-hidden="true">&#8627;</span> Tradição Marxista
+                        </a>
+                    </div>
                     <a href="/categoria/literatura-feminista" onclick="event.preventDefault(); jumpToCategory('Literatura Feminista')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Literatura
                     </a>
@@ -222,7 +227,7 @@
 
                     <div class="mt-6 pt-5 border-t border-plum/20 flex flex-wrap items-center justify-between gap-4">
                         <p class="text-xs sm:text-sm text-muted max-w-xl leading-relaxed">
-                            Repositório enciclopédico voltado à preservação conceitual, traduções, textos autorais, glossário, literatura e críticas internas na tradição feminista marxista, com manutenção aberta via <strong class="text-charcoal">GitHub</strong> e publicação contínua na <strong class="text-charcoal">Vercel</strong>.
+                            Repositório enciclopédico voltado à preservação conceitual, traduções, textos autorais, glossário, literatura e críticas internas na tradição marxista, com manutenção aberta via <strong class="text-charcoal">GitHub</strong> e publicação contínua na <strong class="text-charcoal">Vercel</strong>.
                         </p>
                         <div class="flex flex-wrap items-center gap-2.5">
                             <button onclick="openSubmitModal('pt')" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-plum text-paper text-xs sm:text-sm font-semibold transition cursor-pointer">
@@ -575,14 +580,14 @@
                     <li><a href="/categoria/criticas-internas" class="hover:text-goldLight">Críticas Internas</a></li>
                     <li><a href="/categoria/glossario" class="hover:text-goldLight">Glossário</a></li>
                     <li><a href="/categoria/autoras-es" class="hover:text-goldLight">Autoras(es)</a></li>
-                    <li><a href="/categoria/tradicoes-teoricas-e-vertentes" class="hover:text-goldLight">Tradições Teóricas e Vertentes</a></li>
+                    <li><a href="/categoria/vertente-e-tradicao-teorica" class="hover:text-goldLight">Vertente e Tradição Teórica</a></li>
                     <li><a href="/categoria/literatura-feminista" class="hover:text-goldLight">Literatura Feminista</a></li>
                 </ul>
             </div>
             <div>
                 <h2 class="font-mono uppercase tracking-widest text-goldLight mb-2">Eixos temáticos</h2>
                 <ul class="flex flex-col gap-1.5 text-paper/80">
-                    <li><a href="/eixo/feminismos-marxistas" class="hover:text-goldLight">Feminismos Marxistas</a></li>
+                    <li><a href="/eixo/tradicao-marxista" class="hover:text-goldLight">Tradição Marxista</a></li>
                     <li><a href="/eixo/trs" class="hover:text-goldLight">TRS</a></li>
                     <li><a href="/eixo/feminismo-negro" class="hover:text-goldLight">Feminismo Negro</a></li>
                     <li><a href="/eixo/historia-do-feminismo" class="hover:text-goldLight">História do Feminismo</a></li>
@@ -603,7 +608,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div>
                 <span class="font-serif text-lg font-bold text-paper">Acervo Feminista</span>
-                <span class="text-paper/60 ml-2">· Repositório Enciclopédico Aberto · Tradição Feminista Marxista</span>
+                <span class="text-paper/60 ml-2">· Repositório Enciclopédico Aberto · Tradição Marxista</span>
             </div>
             <div class="flex flex-wrap items-center gap-4 font-mono text-paper/80">
                 <button onclick="openGithubGuideModal()" class="hover:text-goldLight transition cursor-pointer">GitHub + Vercel</button>
@@ -666,7 +671,7 @@
                             <select id="form-category" onchange="updateGeneratedArtifacts()" class="w-full px-3.5 py-2 rounded-xl bg-paperDark/60 border border-plum/30 text-sm focus:border-crimson focus:outline-none">
                                 <option value="Autoras(es)">Autoras(es)</option>
                                 <option value="Glossário">Glossário</option>
-                                <option value="Tradições Teóricas e Vertentes">Tradições Teóricas e Vertentes</option>
+                                <option value="Vertente e Tradição Teórica">Vertente e Tradição Teórica</option>
                                 <option value="Literatura Feminista">Literatura Feminista</option>
                                 <option value="Traduções">Traduções</option>
                                 <option value="Ensaios & Artigos">Ensaios & Artigos</option>
@@ -796,7 +801,7 @@
         const CATEGORIES = [
             'Autoras(es)',
             'Glossário',
-            'Tradições Teóricas e Vertentes',
+            'Vertente e Tradição Teórica',
             'Literatura Feminista',
             'Traduções',
             'Ensaios & Artigos',
@@ -805,7 +810,7 @@
 
         const THEMATIC_AXES = [
             'Interseccionalidade',
-            'Vertentes',
+            'Vertente',
             'Tradição Teórica',
             'Literatura Feminista',
             'Crítica Literária Feminista',
@@ -813,7 +818,7 @@
             'Transfeminismos',
             'Feminismos Liberais',
             'TRS',
-            'Feminismos Marxistas',
+            'Tradição Marxista',
             'História do Feminismo',
             'Feminismo(s) Anarquista(s)',
             'Feminismo(s) Decoloni(ais)'
@@ -829,9 +834,9 @@
                 language: 'pt',
                 translator: '',
                 featured: true,
-                axes: ['Feminismos Marxistas', 'TRS', 'Tradição Teórica'],
+                axes: ['Tradição Marxista', 'TRS', 'Tradição Teórica'],
                 summary: 'Análise materialista do trabalho não assalariado de reprodução da força de trabalho como pilar estrutural da acumulação capitalista e da subordinação das mulheres.',
-                body: '## A centralidade da reprodução social\n\nNa tradição do feminismo marxista e da Teoria da Reprodução Social (TRS), o trabalho doméstico e de cuidado não é um apêndice afetivo alheio à produção de valor, mas componente decisivo na produção e reposição cotidiana e geracional da força de trabalho.\n\n> Compreender a divisão sexual do trabalho exige examinar como o capital organiza a separação histórica entre produção assalariada e reprodução não remunerada.'
+                body: '## A centralidade da reprodução social\n\nNa tradição marxista e da Teoria da Reprodução Social (TRS), o trabalho doméstico e de cuidado não é um apêndice afetivo alheio à produção de valor, mas componente decisivo na produção e reposição cotidiana e geracional da força de trabalho.\n\n> Compreender a divisão sexual do trabalho exige examinar como o capital organiza a separação histórica entre produção assalariada e reprodução não remunerada.'
             },
             {
                 id: 'tradu-kollontai-mulher-trabalhadora',
@@ -842,7 +847,7 @@
                 language: 'pt',
                 translator: 'Tradução colaborativa para o Acervo Feminista (a partir do original russo/alemão)',
                 featured: false,
-                axes: ['Feminismos Marxistas', 'História do Feminismo', 'TRS'],
+                axes: ['Tradição Marxista', 'História do Feminismo', 'TRS'],
                 summary: 'Texto histórico traduzido sobre a entrada das mulheres trabalhadoras na grande indústria, os limites da igualdade jurídica burguesa e a socialização das tarefas domésticas.',
                 body: '## Trabalho assalariado e transformação das relações\n\nA inserção massiva das mulheres no trabalho assalariado alterou os fundamentos da família patriarcal burguesa, colocando em evidência a contradição entre a jornada produtiva e o encargo doméstico.'
             },
@@ -855,8 +860,8 @@
                 language: 'pt',
                 translator: '',
                 featured: false,
-                axes: ['Feminismos Liberais', 'Feminismos Marxistas', 'TRS', 'Vertentes'],
-                summary: 'Exame crítico das disputas internas entre o feminismo liberal de mercado — focado em representação corporativa e igualdade meritocrática — e o feminismo marxista anti-capitalista.',
+                axes: ['Feminismos Liberais', 'Tradição Marxista', 'TRS', 'Vertente'],
+                summary: 'Exame crítico das disputas internas entre o feminismo liberal de mercado — focado em representação corporativa e igualdade meritocrática — e a tradição marxista anticapitalista.',
                 body: '## Disputas de programa e horizonte político\n\nAs críticas internas no campo feminista evidenciam que a promoção de executivas ou a paridade formal sob o capitalismo não suprimem a exploração de classe nem a precarização da reprodução social.'
             },
             {
@@ -868,7 +873,7 @@
                 language: 'pt',
                 translator: '',
                 featured: false,
-                axes: ['TRS', 'Feminismos Marxistas', 'Tradição Teórica'],
+                axes: ['TRS', 'Tradição Marxista', 'Tradição Teórica'],
                 summary: 'Abordagem teórico-metodológica que investiga as relações entre a produção de mercadorias e a reprodução da vida e da força de trabalho no modo de produção capitalista.',
                 body: '## Definição conceitual\n\nA **TRS** desloca o olhar de uma soma isolada de opressões para a unidade contraditória das relações sociais capitalistas, articulando classe, gênero, raça e trabalho reprodutivo.'
             },
@@ -890,11 +895,11 @@
                 title: 'Feminismo(s) Anarquista(s) e Antiautoritarismo',
                 author: 'Emma Goldman & Voltairine de Cleyre',
                 year: 1910,
-                category: 'Tradições Teóricas e Vertentes',
+                category: 'Vertente e Tradição Teórica',
                 language: 'pt',
                 translator: '',
                 featured: false,
-                axes: ['Feminismo(s) Anarquista(s)', 'Vertentes', 'História do Feminismo'],
+                axes: ['Feminismo(s) Anarquista(s)', 'Vertente', 'História do Feminismo'],
                 summary: 'Vertente histórica que vincula a emancipação das mulheres à crítica do Estado, da moralidade coercitiva, do casamento institucional e da propriedade privada.',
                 body: '## Crítica ao Estado e à tutela moral\n\nOs feminismos anarquistas enfatizaram a autonomia individual e coletiva frente às instituições estatais, religiosas e patriarcais, debatendo também os pontos de fricção com o reformismo eleitoral.'
             },
@@ -907,7 +912,7 @@
                 language: 'pt',
                 translator: '',
                 featured: false,
-                axes: ['Literatura Feminista', 'Crítica Literária Feminista', 'Feminismo Negro', 'Feminismos Marxistas'],
+                axes: ['Literatura Feminista', 'Crítica Literária Feminista', 'Feminismo Negro', 'Tradição Marxista'],
                 summary: 'Registro literário e testemunhal da fome, do trabalho catador e da luta cotidiana pela sobrevivência na periferia urbana.',
                 body: '## Escrita como testemunho material\n\nA obra de Carolina Maria de Jesus confronta o cânone literário ao transformar o diário da escassez e do trabalho precário em literatura de alta potência crítica.'
             },
@@ -916,11 +921,11 @@
                 title: 'Social Reproduction Theory: Remapping Class, Recentering Oppression',
                 author: 'Tithi Bhattacharya (Ed.)',
                 year: 2017,
-                category: 'Tradições Teóricas e Vertentes',
+                category: 'Vertente e Tradição Teórica',
                 language: 'en',
                 translator: '',
                 featured: false,
-                axes: ['TRS', 'Feminismos Marxistas', 'Tradição Teórica', 'Interseccionalidade'],
+                axes: ['TRS', 'Tradição Marxista', 'Tradição Teórica', 'Interseccionalidade'],
                 summary: 'Foundational collection examining how labor-power is produced and reproduced outside wage-labor markets and how oppression relates to class.',
                 body: '## Core Thesis\n\nSocial Reproduction Theory asks how the working class is reproduced socially and biologically, linking domestic labor, public services, and racialized gender relations to capitalist accumulation.'
             },
@@ -933,7 +938,7 @@
                 language: 'en',
                 translator: 'Archived English Source Edition',
                 featured: false,
-                axes: ['TRS', 'Feminismos Marxistas', 'História do Feminismo'],
+                axes: ['TRS', 'Tradição Marxista', 'História do Feminismo'],
                 summary: 'Classic intervention challenging the naturalization of unpaid domestic labor as a personal duty rather than a demand of capital.',
                 body: '## Demanding visibility for unwaged labor\n\nBy framing housework as waged or unwaged work within the capitalist division of labor, the text exposes how unpaid care subsidizes accumulation.'
             },
@@ -946,7 +951,7 @@
                 language: 'en',
                 translator: '',
                 featured: false,
-                axes: ['Transfeminismos', 'Feminismos Marxistas', 'Vertentes'],
+                axes: ['Transfeminismos', 'Tradição Marxista', 'Vertente'],
                 summary: 'Internal critique addressing biological essentialism and exclusionary tendencies within certain feminist currents from a materialist and transfeminist perspective.',
                 body: '## Materialist and Transfeminist Alignment\n\nReducing sex and gender to rigid biological determinism obscures historical social relations and weakens working-class solidarity.'
             },
@@ -959,7 +964,7 @@
                 language: 'es',
                 translator: '',
                 featured: false,
-                axes: ['Feminismos Marxistas', 'TRS', 'Feminismo(s) Decoloni(ais)', 'História do Feminismo'],
+                axes: ['Tradição Marxista', 'TRS', 'Feminismo(s) Decoloni(ais)', 'História do Feminismo'],
                 summary: 'Estudio sobre la transición del feudalismo al capitalismo, la caza de brujas, la colonización y la subordinación histórica de los cuerpos y el trabajo de las mujeres.',
                 body: '## Acumulación originaria y control reproductivo\n\nLa persecución a las mujeres y la expropiación comunal formaron parte de un mismo proceso histórico de disciplinamiento del trabajo y de la reproducción.'
             },
@@ -972,7 +977,7 @@
                 language: 'es',
                 translator: 'Edición y revisión colaborativa en español',
                 featured: false,
-                axes: ['Feminismo(s) Decoloni(ais)', 'Feminismo Negro', 'Vertentes', 'Críticas Internas'],
+                axes: ['Feminismo(s) Decoloni(ais)', 'Feminismo Negro', 'Vertente', 'Críticas Internas'],
                 summary: 'Compilación y debate sobre colonialidad del género, eurocentrismo teórico y críticas internas dirigidas a feminismos hegemónicos.',
                 body: '## Colonialidad y genealogías críticas\n\nEl texto discute cómo las categorías eurocéntricas operan en la producción teórica y plantea la necesidad de situar históricamente las luchas y críticas internas.'
             },
@@ -985,7 +990,7 @@
                 language: 'en',
                 translator: '',
                 featured: false,
-                axes: ['Feminismo Negro', 'Interseccionalidade', 'Feminismos Marxistas', 'História do Feminismo'],
+                axes: ['Feminismo Negro', 'Interseccionalidade', 'Tradição Marxista', 'História do Feminismo'],
                 summary: 'Historical materialist study of slavery, abolitionism, suffrage and domestic labor, showing how race and class shaped the U.S. women\'s movement.',
                 body: '## Race, class and the history of struggle\n\nDavis traces how enslaved Black women\'s labor, the racism of sectors of the suffrage movement and the industrialization of housework reveal the limits of a feminism detached from class and race.\n\n> The chapter on housework argues for the socialization of domestic labor as a concrete horizon of liberation.'
             },
@@ -994,11 +999,11 @@
                 title: 'Marxism and the Oppression of Women: Toward a Unitary Theory',
                 author: 'Lise Vogel',
                 year: 1983,
-                category: 'Tradições Teóricas e Vertentes',
+                category: 'Vertente e Tradição Teórica',
                 language: 'en',
                 translator: '',
                 featured: false,
-                axes: ['TRS', 'Feminismos Marxistas', 'Tradição Teórica'],
+                axes: ['TRS', 'Tradição Marxista', 'Tradição Teórica'],
                 summary: 'Landmark rereading of Marx and Engels that grounds women\'s oppression in the social reproduction of labor-power, laying the foundations of Social Reproduction Theory.',
                 body: '## Beyond dual-systems theory\n\nVogel rejects the idea of capitalism and patriarchy as two separate systems, proposing instead a unitary account in which the generational reproduction of labor-power is structurally necessary to capital.'
             },
@@ -1037,7 +1042,7 @@
                 language: 'es',
                 translator: '',
                 featured: false,
-                axes: ['História do Feminismo', 'Feminismos Marxistas'],
+                axes: ['História do Feminismo', 'Tradição Marxista'],
                 summary: 'Escritora y militante franco-peruana, autora de "La Unión Obrera", que propuso la organización internacional de la clase trabajadora antes del Manifiesto Comunista.',
                 body: '## Pionera del internacionalismo obrero\n\nTristán vinculó la emancipación de las mujeres con la de la clase obrera, afirmando que la mujer es "la proletaria del proletario". Sus viajes por Perú y Francia nutrieron una crítica temprana a la explotación y al matrimonio burgués.'
             },
@@ -1050,7 +1055,7 @@
                 language: 'es',
                 translator: '',
                 featured: false,
-                axes: ['TRS', 'Feminismos Marxistas', 'Tradição Teórica'],
+                axes: ['TRS', 'Tradição Marxista', 'Tradição Teórica'],
                 summary: 'Distribución social e histórica de las tareas productivas y reproductivas según el género, que jerarquiza y desvaloriza el trabajo asignado a las mujeres.',
                 body: '## Definición\n\nLa **división sexual del trabajo** no es natural sino histórica: organiza la separación entre trabajo asalariado y trabajo doméstico no remunerado, y sostiene la acumulación capitalista mediante el trabajo de cuidado gratuito.'
             },
@@ -1076,7 +1081,7 @@
                 language: 'es',
                 translator: '',
                 featured: false,
-                axes: ['Feminismo(s) Decoloni(ais)', 'Vertentes', 'Interseccionalidade'],
+                axes: ['Feminismo(s) Decoloni(ais)', 'Vertente', 'Interseccionalidade'],
                 summary: 'Ensayo sobre las nuevas formas de violencia contra los cuerpos feminizados en América Latina y su relación con el capital, el Estado y la colonialidad.',
                 body: '## Pedagogía de la crueldad\n\nSegato analiza la violencia feminicida como lenguaje de poder en escenarios de expropiación territorial, y discute los límites de las respuestas punitivistas dentro de los propios feminismos.'
             }
@@ -1102,7 +1107,7 @@
                 categories: {
                     'Autoras(es)': 'Authors',
                     'Glossário': 'Glossary',
-                    'Tradições Teóricas e Vertentes': 'Theoretical Traditions',
+                    'Vertente e Tradição Teórica': 'Theoretical Strand & Tradition',
                     'Literatura Feminista': 'Feminist Literature',
                     'Traduções': 'Translations',
                     'Ensaios & Artigos': 'Essays & Articles',
@@ -1123,7 +1128,7 @@
                 categories: {
                     'Autoras(es)': 'Autoras',
                     'Glossário': 'Glosario',
-                    'Tradições Teóricas e Vertentes': 'Tradiciones Teóricas',
+                    'Vertente e Tradição Teórica': 'Vertiente y Tradición Teórica',
                     'Literatura Feminista': 'Literatura Feminista',
                     'Traduções': 'Traducciones',
                     'Ensaios & Artigos': 'Ensayos y Artículos',
@@ -1151,7 +1156,7 @@
             search: '',
             sort: 'recent',
             onlyReadingList: false,
-            selectedFormAxes: ['Feminismos Marxistas', 'TRS']
+            selectedFormAxes: ['Tradição Marxista', 'TRS']
         };
 
         function loadState() {
@@ -1289,6 +1294,14 @@
 
         function jumpToCategory(category) {
             state.category = category;
+            renderFilters();
+            renderAll();
+            document.getElementById('catalogo-principal')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function jumpToAxis(axis) {
+            state.category = 'all';
+            state.axis = axis;
             renderFilters();
             renderAll();
             document.getElementById('catalogo-principal')?.scrollIntoView({ behavior: 'smooth' });

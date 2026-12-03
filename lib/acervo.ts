@@ -18,7 +18,7 @@ export type Entry = {
 
 export const SITE_NAME = 'Acervo Feminista'
 export const SITE_DESCRIPTION =
-  'Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição feminista marxista.'
+  'Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição marxista.'
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -51,13 +51,13 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Ensaios & Artigos',
     shortName: 'Ensaios & Artigos',
     description:
-      'Ensaios e artigos de teoria feminista marxista sobre reprodução social, trabalho doméstico, acumulação capitalista e divisão sexual do trabalho.',
+      'Ensaios e artigos de teoria marxista sobre reprodução social, trabalho doméstico, acumulação capitalista e divisão sexual do trabalho.',
   },
   {
     name: 'Traduções',
     shortName: 'Traduções',
     description:
-      'Traduções colaborativas de textos clássicos e contemporâneos do feminismo marxista, com notas de tradução e indicação da obra original.',
+      'Traduções colaborativas de textos clássicos e contemporâneos da tradição marxista, com notas de tradução e indicação da obra original.',
   },
   {
     name: 'Críticas Internas',
@@ -69,7 +69,7 @@ export const CATEGORIES: CategoryInfo[] = [
     name: 'Glossário',
     shortName: 'Glossário',
     description:
-      'Glossário enciclopédico de conceitos do feminismo marxista, como Teoria da Reprodução Social (TRS), divisão sexual do trabalho e interseccionalidade.',
+      'Glossário enciclopédico de conceitos da tradição marxista, como Teoria da Reprodução Social (TRS), divisão sexual do trabalho e interseccionalidade.',
   },
   {
     name: 'Autoras(es)',
@@ -78,8 +78,8 @@ export const CATEGORIES: CategoryInfo[] = [
       'Perfis enciclopédicos de autoras e autores fundamentais do feminismo, do feminismo negro e da tradição marxista.',
   },
   {
-    name: 'Tradições Teóricas e Vertentes',
-    shortName: 'Vertentes',
+    name: 'Vertente e Tradição Teórica',
+    shortName: 'Vertente e Tradição Teórica',
     description:
       'Tradições teóricas e vertentes do feminismo: marxista, anarquista, negro, decolonial, liberal, transfeminista e Teoria da Reprodução Social.',
   },
@@ -93,7 +93,7 @@ export const CATEGORIES: CategoryInfo[] = [
 
 export const THEMATIC_AXES = [
   'Interseccionalidade',
-  'Vertentes',
+  'Vertente',
   'Tradição Teórica',
   'Literatura Feminista',
   'Crítica Literária Feminista',
@@ -101,7 +101,7 @@ export const THEMATIC_AXES = [
   'Transfeminismos',
   'Feminismos Liberais',
   'TRS',
-  'Feminismos Marxistas',
+  'Tradição Marxista',
   'História do Feminismo',
   'Feminismo(s) Anarquista(s)',
   'Feminismo(s) Decoloni(ais)',
@@ -125,7 +125,7 @@ export const SECTIONS: SectionInfo[] = [
     title: 'Acervo em Português',
     eyebrow: 'Seção por idioma · PT',
     description:
-      'Textos autorais, traduções, verbetes teóricos e críticas internas do feminismo marxista indexados em português.',
+      'Textos autorais, traduções, verbetes teóricos e críticas internas da tradição marxista indexados em português.',
     entriesLabel: (n) => `${n} ${n === 1 ? 'entrada' : 'entradas'}`,
   },
   {
@@ -135,7 +135,7 @@ export const SECTIONS: SectionInfo[] = [
     title: 'English Archive',
     eyebrow: 'Dedicated language section · EN',
     description:
-      'Original texts, translations, theoretical entries, and internal critiques of Marxist feminism indexed in English.',
+      'Original texts, translations, theoretical entries, and internal critiques of the Marxist tradition indexed in English.',
     entriesLabel: (n) => `${n} ${n === 1 ? 'entry' : 'entries'}`,
   },
   {
@@ -145,7 +145,7 @@ export const SECTIONS: SectionInfo[] = [
     title: 'Sección en Español',
     eyebrow: 'Sección dedicada por idioma · ES',
     description:
-      'Textos autorales, traducciones, entradas teóricas y críticas internas del feminismo marxista indexadas en español.',
+      'Textos autorales, traducciones, entradas teóricas y críticas internas de la tradición marxista indexadas en español.',
     entriesLabel: (n) => `${n} ${n === 1 ? 'entrada' : 'entradas'}`,
   },
 ]
@@ -160,10 +160,10 @@ export const ENTRIES: Entry[] = [
     language: 'pt',
     translator: '',
     featured: true,
-    axes: ['Feminismos Marxistas', 'TRS', 'Tradição Teórica'],
+    axes: ['Tradição Marxista', 'TRS', 'Tradição Teórica'],
     summary:
       'Análise materialista do trabalho não assalariado de reprodução da força de trabalho como pilar estrutural da acumulação capitalista e da subordinação das mulheres.',
-    body: '## A centralidade da reprodução social\n\nNa tradição do feminismo marxista e da Teoria da Reprodução Social (TRS), o trabalho doméstico e de cuidado não é um apêndice afetivo alheio à produção de valor, mas componente decisivo na produção e reposição cotidiana e geracional da força de trabalho.\n\n> Compreender a divisão sexual do trabalho exige examinar como o capital organiza a separação histórica entre produção assalariada e reprodução não remunerada.',
+    body: '## A centralidade da reprodução social\n\nNa tradição marxista e da Teoria da Reprodução Social (TRS), o trabalho doméstico e de cuidado não é um apêndice afetivo alheio à produção de valor, mas componente decisivo na produção e reposição cotidiana e geracional da força de trabalho.\n\n> Compreender a divisão sexual do trabalho exige examinar como o capital organiza a separação histórica entre produção assalariada e reprodução não remunerada.',
   },
   {
     id: 'tradu-kollontai-mulher-trabalhadora',
@@ -174,7 +174,7 @@ export const ENTRIES: Entry[] = [
     language: 'pt',
     translator: 'Tradução colaborativa para o Acervo Feminista (a partir do original russo/alemão)',
     featured: false,
-    axes: ['Feminismos Marxistas', 'História do Feminismo', 'TRS'],
+    axes: ['Tradição Marxista', 'História do Feminismo', 'TRS'],
     summary:
       'Texto histórico traduzido sobre a entrada das mulheres trabalhadoras na grande indústria, os limites da igualdade jurídica burguesa e a socialização das tarefas domésticas.',
     body: '## Trabalho assalariado e transformação das relações\n\nA inserção massiva das mulheres no trabalho assalariado alterou os fundamentos da família patriarcal burguesa, colocando em evidência a contradição entre a jornada produtiva e o encargo doméstico.',
@@ -188,9 +188,9 @@ export const ENTRIES: Entry[] = [
     language: 'pt',
     translator: '',
     featured: false,
-    axes: ['Feminismos Liberais', 'Feminismos Marxistas', 'TRS', 'Vertentes'],
+    axes: ['Feminismos Liberais', 'Tradição Marxista', 'TRS', 'Vertente'],
     summary:
-      'Exame crítico das disputas internas entre o feminismo liberal de mercado — focado em representação corporativa e igualdade meritocrática — e o feminismo marxista anti-capitalista.',
+      'Exame crítico das disputas internas entre o feminismo liberal de mercado — focado em representação corporativa e igualdade meritocrática — e a tradição marxista anticapitalista.',
     body: '## Disputas de programa e horizonte político\n\nAs críticas internas no campo feminista evidenciam que a promoção de executivas ou a paridade formal sob o capitalismo não suprimem a exploração de classe nem a precarização da reprodução social.',
   },
   {
@@ -202,7 +202,7 @@ export const ENTRIES: Entry[] = [
     language: 'pt',
     translator: '',
     featured: false,
-    axes: ['TRS', 'Feminismos Marxistas', 'Tradição Teórica'],
+    axes: ['TRS', 'Tradição Marxista', 'Tradição Teórica'],
     summary:
       'Abordagem teórico-metodológica que investiga as relações entre a produção de mercadorias e a reprodução da vida e da força de trabalho no modo de produção capitalista.',
     body: '## Definição conceitual\n\nA **TRS** desloca o olhar de uma soma isolada de opressões para a unidade contraditória das relações sociais capitalistas, articulando classe, gênero, raça e trabalho reprodutivo.',
@@ -226,11 +226,11 @@ export const ENTRIES: Entry[] = [
     title: 'Feminismo(s) Anarquista(s) e Antiautoritarismo',
     author: 'Emma Goldman & Voltairine de Cleyre',
     year: 1910,
-    category: 'Tradições Teóricas e Vertentes',
+    category: 'Vertente e Tradição Teórica',
     language: 'pt',
     translator: '',
     featured: false,
-    axes: ['Feminismo(s) Anarquista(s)', 'Vertentes', 'História do Feminismo'],
+    axes: ['Feminismo(s) Anarquista(s)', 'Vertente', 'História do Feminismo'],
     summary:
       'Vertente histórica que vincula a emancipação das mulheres à crítica do Estado, da moralidade coercitiva, do casamento institucional e da propriedade privada.',
     body: '## Crítica ao Estado e à tutela moral\n\nOs feminismos anarquistas enfatizaram a autonomia individual e coletiva frente às instituições estatais, religiosas e patriarcais, debatendo também os pontos de fricção com o reformismo eleitoral.',
@@ -244,7 +244,7 @@ export const ENTRIES: Entry[] = [
     language: 'pt',
     translator: '',
     featured: false,
-    axes: ['Literatura Feminista', 'Crítica Literária Feminista', 'Feminismo Negro', 'Feminismos Marxistas'],
+    axes: ['Literatura Feminista', 'Crítica Literária Feminista', 'Feminismo Negro', 'Tradição Marxista'],
     summary:
       'Registro literário e testemunhal da fome, do trabalho catador e da luta cotidiana pela sobrevivência na periferia urbana.',
     body: '## Escrita como testemunho material\n\nA obra de Carolina Maria de Jesus confronta o cânone literário ao transformar o diário da escassez e do trabalho precário em literatura de alta potência crítica.',
@@ -254,11 +254,11 @@ export const ENTRIES: Entry[] = [
     title: 'Social Reproduction Theory: Remapping Class, Recentering Oppression',
     author: 'Tithi Bhattacharya (Ed.)',
     year: 2017,
-    category: 'Tradições Teóricas e Vertentes',
+    category: 'Vertente e Tradição Teórica',
     language: 'en',
     translator: '',
     featured: false,
-    axes: ['TRS', 'Feminismos Marxistas', 'Tradição Teórica', 'Interseccionalidade'],
+    axes: ['TRS', 'Tradição Marxista', 'Tradição Teórica', 'Interseccionalidade'],
     summary:
       'Foundational collection examining how labor-power is produced and reproduced outside wage-labor markets and how oppression relates to class.',
     body: '## Core Thesis\n\nSocial Reproduction Theory asks how the working class is reproduced socially and biologically, linking domestic labor, public services, and racialized gender relations to capitalist accumulation.',
@@ -272,7 +272,7 @@ export const ENTRIES: Entry[] = [
     language: 'en',
     translator: 'Archived English Source Edition',
     featured: false,
-    axes: ['TRS', 'Feminismos Marxistas', 'História do Feminismo'],
+    axes: ['TRS', 'Tradição Marxista', 'História do Feminismo'],
     summary:
       'Classic intervention challenging the naturalization of unpaid domestic labor as a personal duty rather than a demand of capital.',
     body: '## Demanding visibility for unwaged labor\n\nBy framing housework as waged or unwaged work within the capitalist division of labor, the text exposes how unpaid care subsidizes accumulation.',
@@ -286,7 +286,7 @@ export const ENTRIES: Entry[] = [
     language: 'en',
     translator: '',
     featured: false,
-    axes: ['Transfeminismos', 'Feminismos Marxistas', 'Vertentes'],
+    axes: ['Transfeminismos', 'Tradição Marxista', 'Vertente'],
     summary:
       'Internal critique addressing biological essentialism and exclusionary tendencies within certain feminist currents from a materialist and transfeminist perspective.',
     body: '## Materialist and Transfeminist Alignment\n\nReducing sex and gender to rigid biological determinism obscures historical social relations and weakens working-class solidarity.',
@@ -300,7 +300,7 @@ export const ENTRIES: Entry[] = [
     language: 'es',
     translator: '',
     featured: false,
-    axes: ['Feminismos Marxistas', 'TRS', 'Feminismo(s) Decoloni(ais)', 'História do Feminismo'],
+    axes: ['Tradição Marxista', 'TRS', 'Feminismo(s) Decoloni(ais)', 'História do Feminismo'],
     summary:
       'Estudio sobre la transición del feudalismo al capitalismo, la caza de brujas, la colonización y la subordinación histórica de los cuerpos y el trabajo de las mujeres.',
     body: '## Acumulación originaria y control reproductivo\n\nLa persecución a las mujeres y la expropiación comunal formaron parte de un mismo proceso histórico de disciplinamiento del trabajo y de la reproducción.',
@@ -314,7 +314,7 @@ export const ENTRIES: Entry[] = [
     language: 'es',
     translator: 'Edición y revisión colaborativa en español',
     featured: false,
-    axes: ['Feminismo(s) Decoloni(ais)', 'Feminismo Negro', 'Vertentes', 'Críticas Internas'],
+    axes: ['Feminismo(s) Decoloni(ais)', 'Feminismo Negro', 'Vertente', 'Críticas Internas'],
     summary:
       'Compilación y debate sobre colonialidad del género, eurocentrismo teórico y críticas internas dirigidas a feminismos hegemónicos.',
     body: '## Colonialidad y genealogías críticas\n\nEl texto discute cómo las categorías eurocéntricas operan en la producción teórica y plantea la necesidad de situar históricamente las luchas y críticas internas.',
@@ -331,7 +331,7 @@ export const ENTRIES: Entry[] = [
     "axes": [
       "Feminismo Negro",
       "Interseccionalidade",
-      "Feminismos Marxistas",
+      "Tradição Marxista",
       "História do Feminismo"
     ],
     "summary": "Historical materialist study of slavery, abolitionism, suffrage and domestic labor, showing how race and class shaped the U.S. women's movement.",
@@ -342,13 +342,13 @@ export const ENTRIES: Entry[] = [
     "title": "Marxism and the Oppression of Women: Toward a Unitary Theory",
     "author": "Lise Vogel",
     "year": 1983,
-    "category": "Tradições Teóricas e Vertentes",
+    "category": "Vertente e Tradição Teórica",
     "language": "en",
     "translator": "",
     "featured": false,
     "axes": [
       "TRS",
-      "Feminismos Marxistas",
+      "Tradição Marxista",
       "Tradição Teórica"
     ],
     "summary": "Landmark rereading of Marx and Engels that grounds women's oppression in the social reproduction of labor-power, laying the foundations of Social Reproduction Theory.",
@@ -398,7 +398,7 @@ export const ENTRIES: Entry[] = [
     "featured": false,
     "axes": [
       "História do Feminismo",
-      "Feminismos Marxistas"
+      "Tradição Marxista"
     ],
     "summary": "Escritora y militante franco-peruana, autora de \"La Unión Obrera\", que propuso la organización internacional de la clase trabajadora antes del Manifiesto Comunista.",
     "body": "## Pionera del internacionalismo obrero\n\nTristán vinculó la emancipación de las mujeres con la de la clase obrera, afirmando que la mujer es \"la proletaria del proletario\". Sus viajes por Perú y Francia nutrieron una crítica temprana a la explotación y al matrimonio burgués."
@@ -414,7 +414,7 @@ export const ENTRIES: Entry[] = [
     "featured": false,
     "axes": [
       "TRS",
-      "Feminismos Marxistas",
+      "Tradição Marxista",
       "Tradição Teórica"
     ],
     "summary": "Distribución social e histórica de las tareas productivas y reproductivas según el género, que jerarquiza y desvaloriza el trabajo asignado a las mujeres.",
@@ -447,7 +447,7 @@ export const ENTRIES: Entry[] = [
     "featured": false,
     "axes": [
       "Feminismo(s) Decoloni(ais)",
-      "Vertentes",
+      "Vertente",
       "Interseccionalidade"
     ],
     "summary": "Ensayo sobre las nuevas formas de violencia contra los cuerpos feminizados en América Latina y su relación con el capital, el Estado y la colonialidad.",
