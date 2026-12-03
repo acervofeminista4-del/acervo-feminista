@@ -1,12 +1,15 @@
 import { head, del } from '@vercel/blob';
 import { sql, requireAdmin } from '../lib/auth.js';
+import { saveAudiovisual, saveLibraryItem, deleteTyped, mapAudiovisual, mapLibrary } from '../lib/catalog.js';
 const send=(res,status,data)=>res.status(status).json(data);
 export default async function handler(req,res){
  if(req.method==='OPTIONS')return res.status(204).end();const user=await requireAdmin(req);if(!user)return send(res,401,{error:'Acesso administrativo não autorizado.'});
  try{
   if(req.method==='GET'){
-   if(req.query.kind==='entries')return send(res,200,{entries:await sql`SELECT id,entry_key,title,body,section,metadata,updated_at FROM public.content_entries WHERE COALESCE(metadata->>'type','entry') NOT IN ('discussion-topic','discussion-comment','audiovisual') ORDER BY updated_at DESC`});
+   if(req.query.kind==='entries')return send(res,200,{entries:await sql`SELECT id,entry_key,title,body,section,metadata,updated_at FROM public.content_entries WHERE COALESCE(metadata->>'type','entry') NOT IN ('discussion-topic','discussion-comment','audiovisual','library') ORDER BY updated_at DESC`});
    if(req.query.kind==='articles')return send(res,200,{articles:await sql`SELECT * FROM public.articles ORDER BY updated_at DESC`});
+   if(req.query.kind==='audiovisual')return send(res,200,{items:(await sql`SELECT entry_key,title,body,section,metadata FROM public.content_entries WHERE metadata->>'type'='audiovisual' ORDER BY updated_at DESC`).map(mapAudiovisual)});
+   if(req.query.kind==='library')return send(res,200,{items:(await sql`SELECT entry_key,title,body,section,metadata FROM public.content_entries WHERE metadata->>'type'='library' ORDER BY updated_at DESC`).map(mapLibrary)});
    if(req.query.kind==='files')return send(res,200,{files:await sql`SELECT * FROM public.media_assets ORDER BY uploaded_at DESC`});
    return send(res,400,{error:'Tipo de consulta inválido.'});
   }
@@ -23,25 +26,10 @@ export default async function handler(req,res){
    await sql`DELETE FROM public.media_assets WHERE storage_key=${pathname}`;
    return send(res,200,{ok:true});
   }
-  if(b.action==='saveAudiovisual'){
-   const it=b.item||{};const title=String(it.title||'').trim().slice(0,300);const url=String(it.url||'').trim().slice(0,2000);
-   const okUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'}catch{return false}};
-   const okAsset=v=>!v||v.startsWith('/')&&!v.startsWith('//')||okUrl(v);
-   const poster=String(it.poster||'').trim().slice(0,2000);const subtitle=String(it.subtitle||'').trim().slice(0,2000);
-   if(!title||!okUrl(url))return send(res,400,{error:'Informe um título e um link de vídeo válido.'});
-   if(!okAsset(poster)||!okAsset(subtitle))return send(res,400,{error:'Link de pôster ou legenda inválido.'});
-   const CATS=['Filme / Curta','Documentário','Entrevista / Debate','Aula / Conferência','Memória / Registro histórico'];
-   const category=CATS.includes(it.category)?it.category:'Filme / Curta';
-   const key=typeof it.key==='string'&&/^av-[a-f0-9-]{36}$/.test(it.key)?it.key:'av-'+crypto.randomUUID();
-   const metadata={type:'audiovisual',url,poster,subtitle};
-   await sql`INSERT INTO public.content_entries(entry_key,title,body,section,metadata,updated_at) VALUES(${key},${title},${String(it.description||'').slice(0,4000)},${category},${JSON.stringify(metadata)}::jsonb,now()) ON CONFLICT(entry_key) DO UPDATE SET title=EXCLUDED.title,body=EXCLUDED.body,section=EXCLUDED.section,metadata=EXCLUDED.metadata,updated_at=now()`;
-   return send(res,200,{ok:true,key});
-  }
-  if(b.action==='deleteAudiovisual'){
-   const key=String(b.key||'');if(!/^av-[a-f0-9-]{36}$/.test(key))return send(res,400,{error:'Item inválido.'});
-   await sql`DELETE FROM public.content_entries WHERE entry_key=${key} AND metadata->>'type'='audiovisual'`;
-   return send(res,200,{ok:true});
-  }
+  if(b.action==='saveAudiovisual'){const r=await saveAudiovisual(b.item);return send(res,r.error?400:200,r);}
+  if(b.action==='deleteAudiovisual'){const r=await deleteTyped(b.key,'av','audiovisual');return send(res,r.error?400:200,r);}
+  if(b.action==='saveLibrary'){const r=await saveLibraryItem(b.item);return send(res,r.error?400:200,r);}
+  if(b.action==='deleteLibrary'){const r=await deleteTyped(b.key,'lib','library');return send(res,r.error?400:200,r);}
   if(b.action==='importEntries'){
    if(!Array.isArray(b.entries))return send(res,400,{error:'Lista inválida.'});let imported=0;
    for(const e of b.entries){if(!e?.id||!e?.title)continue;const metadata={...e,type:'entry'};const old=await sql`SELECT id FROM public.content_entries WHERE entry_key=${String(e.id)} LIMIT 1`;
