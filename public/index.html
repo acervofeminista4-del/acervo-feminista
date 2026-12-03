@@ -2771,7 +2771,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  function buildMedia(item,src,isAudio){const wrap=$('av-player-wrap');
   wrap.className='w-full bg-plum rounded-xl overflow-hidden flex flex-col items-stretch text-paper';wrap.style.aspectRatio='auto';wrap.style.height='auto';wrap.style.padding='0';
   const stage=el('div',isAudio?'w-full bg-plum p-5 flex flex-col gap-4':'w-full aspect-video bg-plum overflow-hidden');
-  const m=document.createElement(isAudio?'video':'video');m.src=src;m.controls=true;m.playsInline=true;m.preload='metadata';m.crossOrigin='anonymous';m.setAttribute('aria-label',(isAudio?'Áudio: ':'Vídeo: ')+(item.title||''));
+  const m=document.createElement(isAudio?'video':'video');m.src=src;m.controls=true;m.playsInline=true;m.preload='metadata';try{if(new URL(src,location.href).origin===location.origin)m.crossOrigin='anonymous';}catch(e){}m.setAttribute('aria-label',(isAudio?'Áudio: ':'Vídeo: ')+(item.title||''));
   if(isAudio){m.className='w-full rounded-lg';m.style.maxHeight='12rem';if(item.poster)m.poster=item.poster;const t=el('p','text-sm text-paper/80',item.author?item.author+(item.year?' · '+item.year:''):'');stage.append(t)}else{m.className='w-full h-full object-contain';if(item.poster)m.poster=item.poster}
   const subs=subsOf(item);const want=preferredLang();
   subs.forEach(s=>{const lang=SUB_LANGS.find(l=>l[0]===s.lang);const tr=document.createElement('track');tr.kind='subtitles';tr.srclang=s.lang;tr.label=lang?lang[1]:s.lang;tr.src=s.src;if(s.lang===want)tr.default=true;m.appendChild(tr)});
