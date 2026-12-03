@@ -21,6 +21,15 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
+    <style>
+        :root { --plyr-color-main: #FF2A85; }
+        #av-modal[hidden], #av-vlc[hidden], #av-copy[hidden] { display: none !important; }
+        .av-track { scrollbar-width: none; }
+        .av-track::-webkit-scrollbar { display: none; }
+        #av-stage .plyr { border-radius: 0; }
+        #av-stage .plyr--audio .plyr__controls { background: rgba(9, 5, 7, 0.85); color: #fff; border-radius: 0.75rem; }
+    </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         if (typeof window.tailwind !== 'undefined') {
@@ -169,6 +178,9 @@
                     </a>
                     <a href="/categoria/literatura-feminista" onclick="event.preventDefault(); jumpToCategory('Literatura Feminista')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Literatura
+                    </a>
+                    <a href="#audiovisual" class="px-2.5 py-1.5 rounded-lg bg-crimson hover:bg-goldLight hover:text-plum text-paper font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-clapperboard mr-1" aria-hidden="true"></i>Audiovisual
                     </a>
                     <button onclick="openGithubGuideModal()" class="px-2.5 py-1.5 rounded-lg border border-goldLight/50 text-goldLight hover:bg-goldLight hover:text-plum transition cursor-pointer">
                         <i class="fa-brands fa-github mr-1"></i>GitHub & Vercel
@@ -478,6 +490,79 @@
             </div>
         </section>
     </main>
+
+    <!-- Seção Audiovisual (estilo streaming) -->
+    <section id="audiovisual" aria-labelledby="av-title" class="mt-12 bg-plum text-paper border-y-2 border-crimson scroll-mt-24 overflow-hidden">
+        <div class="relative">
+            <img src="/images/audiovisual-hero.png" alt="" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-r from-plum via-plum/80 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-plum to-transparent"></div>
+            <div class="relative max-w-3xl px-4 sm:px-6 lg:px-10 pt-14 pb-20 sm:pt-20 sm:pb-28 flex flex-col gap-5">
+                <span class="text-xs font-mono uppercase tracking-widest text-goldLight font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-clapperboard" aria-hidden="true"></i>Acervo Audiovisual · Em destaque
+                </span>
+                <h2 id="av-title" class="font-serif text-4xl sm:text-6xl font-extrabold leading-tight text-balance">The Black Power Mixtape 1967–1975</h2>
+                <p class="text-sm font-mono text-paper/70">Göran Olsson · 2011 · Documentário · com Angela Davis</p>
+                <p class="text-base sm:text-lg leading-relaxed text-paper/85 text-pretty max-w-xl">
+                    Filmes, palestras, aulas, áudios e fotografias históricas sobre as lutas das mulheres, a reprodução social e a crítica do capital — reproduzidos diretamente do Internet Archive.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="av-billboard-play" type="button" class="px-6 py-3 rounded-md bg-paper text-plum font-bold flex items-center gap-2 hover:bg-goldLight transition cursor-pointer">
+                        <i class="fa-solid fa-play" aria-hidden="true"></i>Assistir
+                    </button>
+                    <a id="av-billboard-info" href="https://archive.org/details/TheBlackPowerMixtape196719756bryh0IFMhg" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-md bg-paper/20 text-paper font-bold flex items-center gap-2 hover:bg-paper/30 transition">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>Mais informações
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative -mt-8 flex flex-col gap-4 px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-3 justify-between">
+                <div id="av-tabs" role="tablist" aria-label="Categorias do acervo audiovisual" class="flex gap-2 overflow-x-auto av-track pb-1"></div>
+                <label class="relative shrink-0 lg:w-72">
+                    <span class="sr-only">Buscar no acervo audiovisual</span>
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-paper/50 text-sm" aria-hidden="true"></i>
+                    <input id="av-search" type="search" placeholder="Títulos, autoras, temas…" class="w-full pl-9 pr-3 py-2 rounded-full bg-plumMid border border-paper/20 text-sm text-paper placeholder:text-paper/50 focus:outline-none focus:border-crimson">
+                </label>
+            </div>
+        </div>
+
+        <div id="av-rows" class="flex flex-col gap-8 py-8" aria-live="polite"></div>
+
+        <p class="px-4 sm:px-6 lg:px-10 pb-8 text-xs font-mono text-paper/50 leading-relaxed">
+            Conteúdos hospedados no <a href="https://archive.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-goldLight">Internet Archive</a>. Reprodução com Plyr; mídias diretas podem ser abertas no VLC.
+        </p>
+    </section>
+
+    <!-- Player modal -->
+    <div id="av-modal" hidden class="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-0 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="av-modal-title">
+        <div class="absolute inset-0 bg-plum/90" data-av-close></div>
+        <div class="relative w-full max-w-4xl bg-plumMid text-paper sm:rounded-xl overflow-hidden shadow-2xl border border-paper/10">
+            <button id="av-modal-close" type="button" data-av-close class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-plum/80 text-paper hover:bg-crimson transition cursor-pointer" aria-label="Fechar player">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <div id="av-stage" class="bg-plum"></div>
+            <div class="p-5 sm:p-7 flex flex-col gap-3">
+                <span id="av-modal-cat" class="text-[11px] font-mono uppercase tracking-widest text-goldLight font-bold"></span>
+                <h3 id="av-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-balance"></h3>
+                <p id="av-modal-meta" class="text-xs font-mono text-paper/60"></p>
+                <p id="av-modal-summary" class="text-sm leading-relaxed text-paper/85 text-pretty"></p>
+                <div class="flex flex-wrap items-center gap-2 pt-2">
+                    <a id="av-modal-source" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-md bg-paper text-plum text-sm font-semibold hover:bg-goldLight transition">
+                        <i class="fa-solid fa-building-columns mr-1.5" aria-hidden="true"></i>Ver no Internet Archive
+                    </a>
+                    <a id="av-vlc" hidden href="#" class="px-4 py-2 rounded-md border border-paper/25 text-sm font-semibold hover:border-crimson hover:text-goldLight transition">
+                        <i class="fa-solid fa-up-right-from-square mr-1.5" aria-hidden="true"></i>Abrir no VLC (.m3u)
+                    </a>
+                    <button id="av-copy" hidden type="button" class="px-4 py-2 rounded-md border border-paper/25 text-sm font-semibold hover:border-crimson hover:text-goldLight transition cursor-pointer">
+                        <i class="fa-solid fa-link mr-1.5" aria-hidden="true"></i>Copiar link
+                    </button>
+                </div>
+                <p id="av-vlc-hint" class="text-[11px] font-mono text-paper/50"></p>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="bg-plum text-paper border-t-2 border-crimson mt-12">
@@ -1809,5 +1894,7 @@
             }
         });
     </script>
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+    <script src="/audiovisual.js"></script>
 </body>
 </html>
