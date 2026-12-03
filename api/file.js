@@ -1,0 +1,4 @@
+import { get } from '@vercel/blob';
+import { Readable } from 'node:stream';
+import { requireAdmin } from '../lib/auth.js';
+export default async function handler(req,res){const user=await requireAdmin(req);if(!user)return res.status(401).send('Não autorizado.');const pathname=String(req.query.pathname||'');if(!pathname.startsWith('media/'))return res.status(400).send('Caminho inválido.');try{const blob=await get(pathname,{access:'private'});if(!blob)return res.status(404).send('Arquivo não encontrado.');res.setHeader('Content-Type',blob.blob.contentType||'application/octet-stream');res.setHeader('Content-Disposition','attachment');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','private, no-store');Readable.fromWeb(blob.stream).pipe(res);}catch(e){console.error(e);return res.status(404).send('Arquivo indisponível.');}}

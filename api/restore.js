@@ -1,0 +1,37 @@
+import { get,put } from '@vercel/blob';
+import { sql,requireAdmin } from '../lib/auth.js';
+
+const asArray=(v)=>Array.isArray(v)?v:[];
+
+export default async function handler(req,res){
+ if(req.method!=='POST')return res.status(405).end();
+ const user=await requireAdmin(req);if(!user)return res.status(401).json({error:'Não autorizado.'});
+ const pathname=String(req.body?.pathname||'');
+ if(!/^backups\/backup-\d{4}-\d{2}-\d{2}[\w.-]*\.json$/.test(pathname))return res.status(400).json({error:'Backup inválido.'});
+ try{
+  const file=await get(pathname,{access:'private'});if(!file)return res.status(404).json({error:'Backup não encontrado.'});
+  const data=await new Response(file.stream).json();
+  if(data?.format!=='acervo-feminista-cloud-backup'||data.version!==1)return res.status(400).json({error:'Formato incompatível.'});
+  const mediaAssets=asArray(data.mediaAssets),entries=asArray(data.entries),articles=asArray(data.articles),revisions=asArray(data.revisions);
+  const invalid=[...mediaAssets,...entries,...articles,...revisions].some(x=>!x||typeof x!=='object'||x.id==null);
+  if(invalid||mediaAssets.some(x=>typeof x.storage_key!=='string'||!x.storage_key.startsWith('media/')))return res.status(400).json({error:'Backup com dados inválidos.'});
+
+  const queries=[
+   sql`DELETE FROM public.revision_history`,sql`DELETE FROM public.articles`,sql`DELETE FROM public.content_entries`,sql`DELETE FROM public.media_assets`,
+   ...mediaAssets.map(x=>sql`INSERT INTO public.media_assets(id,storage_key,original_filename,content_type,size_bytes,alt_text,uploaded_at) VALUES(${x.id},${x.storage_key},${x.original_filename},${x.content_type},${x.size_bytes},${x.alt_text||''},${x.uploaded_at})`),
+   ...entries.map(x=>sql`INSERT INTO public.content_entries(id,entry_key,title,body,section,metadata,updated_at) VALUES(${x.id},${x.entry_key},${x.title},${x.body},${x.section},${JSON.stringify(x.metadata||{})}::jsonb,${x.updated_at})`),
+   ...articles.map(x=>sql`INSERT INTO public.articles(id,slug,title,excerpt,body,category,status,cover_asset_id,created_at,updated_at,published_at,author,year,language,translator,featured,axes) VALUES(${x.id},${x.slug},${x.title},${x.excerpt},${x.body},${x.category},${x.status},${x.cover_asset_id},${x.created_at},${x.updated_at},${x.published_at},${x.author},${x.year},${x.language},${x.translator},${x.featured},${JSON.stringify(x.axes||[])}::jsonb)`),
+   ...revisions.map(x=>sql`INSERT INTO public.revision_history(id,entity_type,entity_id,revision_number,snapshot,changed_by,change_note,created_at) VALUES(${x.id},${x.entity_type},${x.entity_id},${x.revision_number},${JSON.stringify(x.snapshot)}::jsonb,${x.changed_by},${x.change_note},${x.created_at})`),
+  ];
+  await sql.transaction(queries);
+
+  const stamp=pathname.split('/').pop().replace(/^backup-/,'').replace(/\.json$/,'');
+  let missing=0;
+  for(const x of mediaAssets){
+   const stored=await get('backups/'+stamp+'/media/'+x.storage_key,{access:'private'});
+   if(stored)await put(x.storage_key,stored.stream,{access:'private',addRandomSuffix:false,allowOverwrite:true,contentType:x.content_type||'application/octet-stream'});
+   else missing++;
+  }
+  return res.status(200).json({ok:true,missingFiles:missing});
+ }catch(e){console.error('restore_failed',e?.message);return res.status(500).json({error:'Não foi possível restaurar este backup. Nenhum dado foi apagado.'});}
+}

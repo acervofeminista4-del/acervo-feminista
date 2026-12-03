@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090507">
+<meta name="robots" content="noindex">
+<title>Alterar senha · Acervo Feminista</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--ink:#090507;--pink:#ff2a85;--paper:#fff4f9;--muted:#6f6168;--line:#ead7e0;--ok:#1d6b45;--err:#a3123f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff8fb;color:var(--ink);font:18px/1.5 "Times New Roman",Times,serif}
+header{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--pink);padding:18px 20px}
+header .in{max-width:520px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header strong{font-size:22px}
+header a{color:#ffc2dc}
+main{flex:1;display:flex;justify-content:center;padding:40px 16px}
+.card{width:100%;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 12px 30px rgba(9,5,7,.08)}
+h1{font-size:28px;margin:0 0 6px}
+p.muted{color:var(--muted);margin:0 0 20px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=email],input[type=password]{width:100%;padding:11px 12px;border:1px solid #d9bfcc;border-radius:9px;font:inherit;background:#fff}
+input:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:16px}
+.check input{margin-top:6px}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;margin-top:20px;padding:12px;border:0;border-radius:9px;background:var(--pink);color:var(--ink);font-weight:700}
+.btn:disabled{opacity:.6;cursor:wait}
+.link{background:none;border:0;color:var(--err);text-decoration:underline;padding:0}
+.hint{font-size:15px;color:var(--muted);margin-top:4px}
+.status{padding:12px 14px;border-radius:9px;margin-bottom:16px}
+.status.ok{background:#e6f4ec;color:var(--ok)}
+.status.error{background:#fde7ee;color:var(--err)}
+.signed{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--paper);border-radius:9px;margin-bottom:6px;font-size:16px}
+</style>
+</head>
+<body>
+<header><div class="in"><strong>Acervo Feminista</strong><a href="/">← Voltar ao site</a></div></header>
+<main>
+<div class="card">
+  <div id="status" class="status" role="status" tabindex="-1" hidden></div>
+
+  <section id="loading"><p class="muted">Carregando…</p></section>
+
+  <section id="change" hidden>
+    <h1>Alterar senha</h1>
+    <div class="signed"><span>Conectada como <strong id="signed-email"></strong></span><button type="button" id="signout" class="link">Sair</button></div>
+    <form id="change-form">
+      <label for="change-current">Senha atual</label>
+      <input id="change-current" type="password" autocomplete="current-password" required>
+      <label for="change-new">Nova senha</label>
+      <input id="change-new" type="password" minlength="10" autocomplete="new-password" required aria-describedby="change-hint">
+      <div id="change-hint" class="hint">Pelo menos 10 caracteres.</div>
+      <label for="change-confirm">Repita a nova senha</label>
+      <input id="change-confirm" type="password" minlength="10" autocomplete="new-password" required>
+      <label class="check"><input id="change-revoke" type="checkbox" checked> Desconectar outros aparelhos</label>
+      <button type="submit" class="btn">Salvar nova senha</button>
+    </form>
+  </section>
+
+  <section id="reset" hidden>
+    <h1>Criar nova senha</h1>
+    <p class="muted">Escolha a nova senha da sua conta.</p>
+    <form id="reset-form">
+      <label for="reset-new">Nova senha</label>
+      <input id="reset-new" type="password" minlength="10" autocomplete="new-password" required aria-describedby="reset-hint">
+      <div id="reset-hint" class="hint">Pelo menos 10 caracteres.</div>
+      <label for="reset-confirm">Repita a nova senha</label>
+      <input id="reset-confirm" type="password" minlength="10" autocomplete="new-password" required>
+      <button type="submit" class="btn">Definir nova senha</button>
+    </form>
+  </section>
+
+  <section id="request" hidden>
+    <h1>Esqueceu ou quer trocar a senha?</h1>
+    <p class="muted">Informe o e-mail da sua conta. Enviaremos um link seguro para criar uma nova senha.</p>
+    <form id="request-form">
+      <label for="request-email">E-mail</label>
+      <input id="request-email" type="email" autocomplete="email" required>
+      <button type="submit" class="btn">Enviar link</button>
+    </form>
+  </section>
+</div>
+</main>
+<script src="/assets/i18n.js" defer></script>
+<script type="module" src="/assets/senha.bundle.js"></script>
+</body>
+</html>
