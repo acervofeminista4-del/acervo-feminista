@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Acervo Feminista — Repositório Enciclopédico & Indexação Colaborativa</title>
     <meta name="description" content="Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição feminista marxista." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#090507" />
+    <link rel="canonical" href="/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" hreflang="pt-BR" href="/secao/portugues" />
+    <link rel="alternate" hreflang="en" href="/secao/english" />
+    <link rel="alternate" hreflang="es" href="/secao/espanol" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Acervo Feminista" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Acervo Feminista — Repositório Enciclopédico & Indexação Colaborativa" />
+    <meta property="og:description" content="Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição feminista marxista." />
+    <meta property="og:image" content="/images/selo-acervo.png" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -135,27 +149,27 @@
                 </div>
 
                 <nav aria-label="Navegação principal do acervo" class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-medium">
-                    <button onclick="jumpToCategory('Ensaios & Artigos')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                    <a href="/categoria/ensaios-artigos" onclick="event.preventDefault(); jumpToCategory('Ensaios & Artigos')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Ensaios & Artigos
-                    </button>
-                    <button onclick="jumpToCategory('Traduções')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                    </a>
+                    <a href="/categoria/traducoes" onclick="event.preventDefault(); jumpToCategory('Traduções')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Traduções
-                    </button>
-                    <button onclick="jumpToCategory('Críticas Internas')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                    </a>
+                    <a href="/categoria/criticas-internas" onclick="event.preventDefault(); jumpToCategory('Críticas Internas')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Críticas Internas
-                    </button>
-                    <button onclick="jumpToCategory('Glossário')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                    </a>
+                    <a href="/categoria/glossario" onclick="event.preventDefault(); jumpToCategory('Glossário')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Glossário
-                    </button>
-                    <button onclick="jumpToCategory('Autoras(es)')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                    </a>
+                    <a href="/categoria/autoras-es" onclick="event.preventDefault(); jumpToCategory('Autoras(es)')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Autoras(es)
-                    </button>
-                    <button onclick="jumpToCategory('Tradições Teóricas e Vertentes')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                    </a>
+                    <a href="/categoria/tradicoes-teoricas-e-vertentes" onclick="event.preventDefault(); jumpToCategory('Tradições Teóricas e Vertentes')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Vertentes
-                    </button>
-                    <button onclick="jumpToCategory('Literatura Feminista')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                    </a>
+                    <a href="/categoria/literatura-feminista" onclick="event.preventDefault(); jumpToCategory('Literatura Feminista')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Literatura
-                    </button>
+                    </a>
                     <button onclick="openGithubGuideModal()" class="px-2.5 py-1.5 rounded-lg border border-goldLight/50 text-goldLight hover:bg-goldLight hover:text-plum transition cursor-pointer">
                         <i class="fa-brands fa-github mr-1"></i>GitHub & Vercel
                     </button>
@@ -447,6 +461,40 @@
 
     <!-- Footer -->
     <footer class="bg-plum text-paper border-t-2 border-crimson mt-12">
+        <nav aria-label="Índice do acervo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs border-b border-paper/15 pb-8">
+            <div>
+                <h2 class="font-mono uppercase tracking-widest text-goldLight mb-2">Categorias</h2>
+                <ul class="flex flex-col gap-1.5 text-paper/80">
+                    <li><a href="/categoria/ensaios-artigos" class="hover:text-goldLight">Ensaios & Artigos</a></li>
+                    <li><a href="/categoria/traducoes" class="hover:text-goldLight">Traduções</a></li>
+                    <li><a href="/categoria/criticas-internas" class="hover:text-goldLight">Críticas Internas</a></li>
+                    <li><a href="/categoria/glossario" class="hover:text-goldLight">Glossário</a></li>
+                    <li><a href="/categoria/autoras-es" class="hover:text-goldLight">Autoras(es)</a></li>
+                    <li><a href="/categoria/tradicoes-teoricas-e-vertentes" class="hover:text-goldLight">Tradições Teóricas e Vertentes</a></li>
+                    <li><a href="/categoria/literatura-feminista" class="hover:text-goldLight">Literatura Feminista</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="font-mono uppercase tracking-widest text-goldLight mb-2">Eixos temáticos</h2>
+                <ul class="flex flex-col gap-1.5 text-paper/80">
+                    <li><a href="/eixo/feminismos-marxistas" class="hover:text-goldLight">Feminismos Marxistas</a></li>
+                    <li><a href="/eixo/trs" class="hover:text-goldLight">TRS</a></li>
+                    <li><a href="/eixo/feminismo-negro" class="hover:text-goldLight">Feminismo Negro</a></li>
+                    <li><a href="/eixo/historia-do-feminismo" class="hover:text-goldLight">História do Feminismo</a></li>
+                    <li><a href="/eixo/feminismo-s-decoloni-ais" class="hover:text-goldLight">Feminismo(s) Decoloni(ais)</a></li>
+                    <li><a href="/indice" class="text-goldLight underline underline-offset-4">Todos os eixos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="font-mono uppercase tracking-widest text-goldLight mb-2">Seções por idioma</h2>
+                <ul class="flex flex-col gap-1.5 text-paper/80">
+                    <li><a href="/secao/portugues" class="hover:text-goldLight">Acervo em Português</a></li>
+                    <li><a href="/secao/english" class="hover:text-goldLight">English Archive</a></li>
+                    <li><a href="/secao/espanol" class="hover:text-goldLight">Sección en Español</a></li>
+                    <li><a href="/indice" class="text-goldLight underline underline-offset-4">Índice completo do acervo</a></li>
+                </ul>
+            </div>
+        </nav>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div>
                 <span class="font-serif text-lg font-bold text-paper">Acervo Feminista</span>
@@ -1267,6 +1315,7 @@
             document.getElementById('reader-category-badge').textContent = `${entry.category} · ${entry.language.toUpperCase()} · ${entry.year || ''}`;
             document.getElementById('reader-content').innerHTML = `
                 <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-charcoal mb-2">${escapeHtml(entry.title)}</h2>
+                ${INITIAL_ENTRIES.some(e => e.id === entry.id) ? `<a href="/entrada/${encodeURIComponent(entry.id)}" class="inline-block mb-3 text-xs font-semibold text-charcoal underline decoration-crimson underline-offset-4 hover:text-crimson"><i class="fa-solid fa-link mr-1"></i>Página permanente desta entrada</a>` : ''}
                 <p class="text-xs sm:text-sm font-mono text-muted mb-4">
                     ${escapeHtml(entry.author)}${entry.translator ? ` · <span class="text-crimson font-semibold">${escapeHtml(entry.translator)}</span>` : ''}
                 </p>
@@ -1487,10 +1536,30 @@
             }, 3200);
         }
 
+        function applyUrlFilters() {
+            const params = new URLSearchParams(window.location.search);
+            const categoria = params.get('categoria');
+            const eixo = params.get('eixo');
+            const idioma = params.get('idioma');
+            const matchedCategory = categoria && CATEGORIES.find(c => slugify(c) === categoria);
+            const matchedAxis = eixo && THEMATIC_AXES.find(a => slugify(a) === eixo);
+            if (matchedCategory) state.category = matchedCategory;
+            if (matchedAxis) state.axis = matchedAxis;
+            if (idioma && ['pt', 'en', 'es'].includes(idioma)) {
+                const langSelect = document.getElementById('language-filter');
+                if (langSelect && [...langSelect.options].some(o => o.value === idioma)) langSelect.value = idioma;
+            }
+            return Boolean(matchedCategory || matchedAxis);
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             loadState();
+            const hasUrlFilter = applyUrlFilters();
             renderFilters();
             renderAll();
+            if (hasUrlFilter && !window.location.hash) {
+                document.getElementById('catalogo-principal')?.scrollIntoView();
+            }
         });
     </script>
 </body>
