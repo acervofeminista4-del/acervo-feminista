@@ -1266,6 +1266,82 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
             </div>
             </div>
         </section>
+<style id="acervo-netflix-style">
+.nf{background:#090507;color:#FFF4F9;border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;gap:1.75rem;padding-bottom:1.5rem}
+.nf-billboard{position:relative;min-height:26rem;display:flex;align-items:flex-end;overflow:hidden}
+.nf-billboard[hidden]{display:none}
+.nf-billboard-bg{position:absolute;inset:0;background-size:cover;background-position:center 25%;transform:scale(1.04)}
+.nf-billboard::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090507 8%,rgba(9,5,7,.82) 42%,rgba(9,5,7,.2) 75%,rgba(9,5,7,.55)),linear-gradient(0deg,#090507 0%,rgba(9,5,7,0) 45%)}
+.nf-billboard-poster{position:absolute;right:6%;top:50%;transform:translateY(-50%);height:82%;aspect-ratio:2/3;object-fit:cover;border-radius:.5rem;box-shadow:0 20px 50px rgba(0,0,0,.7);z-index:1;display:none}
+.nf-billboard-content{position:relative;z-index:2;padding:2rem 1.5rem;max-width:36rem;display:flex;flex-direction:column;gap:.9rem}
+.nf-kicker{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#FF7EB6;display:flex;align-items:center;gap:.5rem}
+.nf-kicker b{background:#FF2A85;color:#090507;padding:.1rem .4rem;border-radius:.2rem;letter-spacing:.05em;font-weight:800}
+.nf-title{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;text-wrap:balance}
+.nf-meta{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.8rem;color:rgba(255,244,249,.75)}
+.nf-meta span{border:1px solid rgba(255,244,249,.3);padding:.1rem .5rem;border-radius:.25rem}
+.nf-desc{font-size:.95rem;line-height:1.55;color:rgba(255,244,249,.85);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nf-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.25rem}
+.nf-btn{display:inline-flex;align-items:center;gap:.55rem;border-radius:.35rem;padding:.65rem 1.4rem;font-weight:800;font-size:.95rem;cursor:pointer;transition:background .15s}
+.nf-btn:focus-visible,.nf-card:focus-visible,.nf-icon-btn:focus-visible,.nf-arrow:focus-visible,.nf-remove:focus-visible,.nf-manage summary:focus-visible{outline:3px solid #FF7EB6;outline-offset:2px}
+.nf-btn-primary{background:#FFF4F9;color:#090507}.nf-btn-primary:hover{background:#FF7EB6}
+.nf-btn-ghost{background:rgba(255,244,249,.18);color:#FFF4F9}.nf-btn-ghost:hover{background:rgba(255,244,249,.3)}
+.nf-player{margin:0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.nf-player[hidden]{display:none}
+.nf-player-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nf-caption{font-size:.85rem;color:rgba(255,244,249,.75);line-height:1.5}
+.nf-icon-btn{width:2.25rem;height:2.25rem;flex:none;border-radius:999px;border:1px solid rgba(255,244,249,.35);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.nf-icon-btn:hover{background:#FF2A85;border-color:#FF2A85}
+.nf-rows{display:flex;flex-direction:column;gap:1.5rem}
+.nf-row{display:flex;flex-direction:column;gap:.2rem}
+.nf-row-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:0 1.5rem}
+.nf-row-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.3rem}
+.nf-row-count{font-size:.75rem;color:rgba(255,244,249,.55);font-family:"JetBrains Mono",monospace}
+.nf-row-viewport{position:relative}
+.nf-track{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.5rem;padding:.9rem 1.5rem;scrollbar-width:none}
+.nf-track::-webkit-scrollbar{display:none}
+.nf-card{position:relative;flex:none;width:9.5rem;aspect-ratio:2/3;border-radius:.4rem;overflow:hidden;background:#1E0B14;scroll-snap-align:start;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease;text-align:left;color:#FFF4F9}
+.nf-card:hover,.nf-card:focus-visible{transform:scale(1.06);z-index:3;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.nf-card img{width:100%;height:100%;object-fit:cover;display:block}
+.nf-card-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:.8rem;border:1px solid rgba(255,126,182,.25);border-radius:.4rem}
+.nf-card-fallback i{color:#FF2A85;font-size:1.2rem}
+.nf-card-fallback strong{font-family:"Playfair Display",Georgia,serif;font-size:1.05rem;line-height:1.2}
+.nf-card-overlay{position:absolute;inset:auto 0 0 0;padding:2.5rem .7rem .7rem;background:linear-gradient(0deg,rgba(9,5,7,.95),rgba(9,5,7,0));opacity:0;transition:opacity .2s;display:flex;flex-direction:column;gap:.35rem}
+.nf-card:hover .nf-card-overlay,.nf-card:focus-visible .nf-card-overlay{opacity:1}
+.nf-card-overlay strong{font-size:.82rem;line-height:1.3}
+.nf-card-overlay span{font-size:.72rem;color:#FF7EB6;display:flex;align-items:center;gap:.35rem}
+.nf-remove{position:absolute;top:.4rem;right:.4rem;z-index:4;width:1.8rem;height:1.8rem;border-radius:999px;background:rgba(9,5,7,.8);color:#FFF4F9;display:none;align-items:center;justify-content:center;font-size:.75rem;cursor:pointer}
+.nf-card:hover .nf-remove,.nf-card:focus-within .nf-remove{display:inline-flex}
+.nf-remove:hover{background:#FF2A85}
+.nf-card-add{border:1px dashed rgba(255,244,249,.3);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:.8rem;text-align:center;font-size:.78rem;line-height:1.4;color:rgba(255,244,249,.7)}
+.nf-card-add i{font-size:1.3rem;color:#FF7EB6}
+.nf-card-add:hover{border-color:#FF2A85;color:#FFF4F9;box-shadow:none}
+.nf-arrow{position:absolute;top:.9rem;bottom:.9rem;width:2.6rem;z-index:5;background:rgba(9,5,7,.7);color:#FFF4F9;display:none;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem}
+.nf-arrow:hover{background:rgba(9,5,7,.92);color:#FF7EB6}
+.nf-arrow-left{left:0}.nf-arrow-right{right:0}
+.nf-manage{margin:0 1.5rem;border:1px solid rgba(255,244,249,.18);border-radius:.75rem;background:#1E0B14}
+.nf-manage summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:.6rem;list-style:none}
+.nf-manage summary::-webkit-details-marker{display:none}
+.nf-manage summary i{color:#FF2A85}
+.nf-manage-body{background:#FFF4F9;color:#090507;border-radius:0 0 .7rem .7rem;padding:1.1rem;display:flex;flex-direction:column;gap:1rem}
+@media (min-width:768px){
+ .nf-billboard{min-height:32rem}
+ .nf-billboard-content{padding:3rem;max-width:min(36rem,55%)}
+ .nf-billboard-poster{display:block}
+ .nf-card{width:11rem}
+ .nf-arrow{display:flex}
+ .nf-row-head,.nf-track{padding-left:3rem;padding-right:3rem}
+ .nf-track{scroll-padding:0 3rem}
+ .nf-player,.nf-manage{margin:0 3rem}
+}
+@media (prefers-reduced-motion:reduce){.nf-card,.nf-card-overlay{transition:none}.nf-card:hover{transform:none}}
+#av-netflix .nf-title{font-size:clamp(2rem,4.5vw,3.25rem)!important;line-height:1.05!important}
+#av-netflix .nf-row-title{font-size:1.35rem!important}
+#av-netflix .nf-kicker,#av-netflix .nf-kicker b{font-size:.7rem!important}
+#av-netflix .nf-meta span,#av-netflix .nf-row-count,#av-netflix .nf-card-overlay span{font-size:.75rem!important}
+#av-netflix .nf-desc,#av-netflix .nf-caption,#av-netflix .nf-card-add,#av-netflix .nf-card-overlay strong{font-size:.85rem!important}
+#av-netflix .nf-btn{font-size:.95rem!important}
+#av-netflix .nf-card-fallback strong{font-size:1rem!important}
+</style>
     <!-- Seção Audiovisual Feminista -->
     <section id="section-audiovisual" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-8">
       <div class="rounded-2xl border-2 border-plum bg-paper shadow-[5px_5px_0px_#090507] overflow-hidden">
@@ -1280,26 +1356,22 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
           </div>
         </div>
         <div class="p-5 sm:p-8 space-y-8">
-          <div class="grid md:grid-cols-3 gap-4">
-            <article class="rounded-xl border border-plum/20 bg-paperDark/60 p-4"><i class="fa-solid fa-clapperboard text-crimson text-xl"></i><h3 class="font-serif font-bold text-lg mt-2" spellcheck="false">Cinema e curtas</h3><p class="text-sm text-muted mt-1" spellcheck="false">Narrativas, experimentações e produções dirigidas por mulheres.</p></article>
-            <article class="rounded-xl border border-plum/20 bg-paperDark/60 p-4"><i class="fa-solid fa-film text-crimson text-xl"></i><h3 class="font-serif font-bold text-lg mt-2" spellcheck="false">Documentários e memória</h3><p class="text-sm text-muted mt-1" spellcheck="false">História dos movimentos, trabalho, território, raça, classe e gênero.</p></article>
-            <article class="rounded-xl border border-plum/20 bg-paperDark/60 p-4"><i class="fa-solid fa-microphone-lines text-crimson text-xl"></i><h3 class="font-serif font-bold text-lg mt-2" spellcheck="false">Debates e entrevistas</h3><p class="text-sm text-muted mt-1" spellcheck="false">Aulas, conversas, conferências e registros de organização coletiva.</p></article>
-          </div>
+          <div id="av-netflix" class="nf">
+            <div id="av-billboard" class="nf-billboard" aria-label="Produção em destaque"></div>
 
-          <div class="grid lg:grid-cols-5 gap-6">
-            <div class="lg:col-span-3 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-plum/20 pb-3">
-                <div><span class="text-[11px] font-mono uppercase tracking-widest text-crimson">Exibição incorporada</span><h3 class="font-serif text-2xl font-bold text-charcoal" spellcheck="false">Assistir no Acervo</h3></div>
-                <span class="text-xs text-muted">YouTube · Vimeo · Internet Archive · vídeo direto</span>
+            <div id="av-player-panel" class="nf-player" hidden>
+              <div class="nf-player-head">
+                <p id="av-current-caption" class="nf-caption" aria-live="polite">Nenhum vídeo selecionado.</p>
+                <button type="button" id="av-player-close" class="nf-icon-btn" aria-label="Fechar player"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
               </div>
-              <div id="av-player-wrap" class="aspect-video bg-plum rounded-xl overflow-hidden flex items-center justify-center text-paper text-center p-6">
-                <div><i class="fa-solid fa-circle-play text-4xl text-goldLight"></i><p class="font-semibold mt-3" spellcheck="false">Selecione uma produção para assistir</p><p class="text-xs text-paper/60 mt-1" spellcheck="false">Adicione um link de vídeo no formulário ao lado.</p></div>
-              </div>
-              <div id="av-current-caption" class="text-sm text-muted" aria-live="polite">Nenhum vídeo selecionado.</div>
-              <div id="av-library" class="grid sm:grid-cols-2 gap-3"><article class="rounded-lg border border-plum/20 bg-paperDark/40 p-3"><h4 class="font-semibold text-sm text-charcoal">Moolaadé (2004) — Ousmane Sembène</h4><p class="text-[11px] text-muted mt-1" spellcheck="false">Filme / Curta</p><p class="text-xs text-charcoal/75 mt-2" spellcheck="false">Filme de Ousmane Sembène, 2004. Reprodução a partir do Internet Archive. Legenda em português disponível; outras faixas serão adicionadas quando revisadas.</p><div class="flex items-center gap-3 mt-3"><button type="button" class="text-xs font-bold text-crimson">Assistir</button><button type="button" class="text-xs text-muted underline">Excluir</button></div></article></div>
+              <div id="av-player-wrap" class="aspect-video bg-plum rounded-xl overflow-hidden flex items-center justify-center text-paper text-center"></div>
             </div>
 
-            <aside class="lg:col-span-2 rounded-xl border border-plum/20 bg-paperDark/50 p-4 sm:p-5 space-y-4">
+            <div id="av-library" class="nf-rows"></div>
+
+            <details id="av-manage" class="nf-manage">
+              <summary><i class="fa-solid fa-plus" aria-hidden="true"></i> Gerenciar catálogo · adicionar produção</summary>
+              <div class="nf-manage-body">
               <div><span class="text-[11px] font-mono uppercase tracking-widest text-crimson">Contribua com o acervo</span><h3 class="font-serif text-xl font-bold text-charcoal mt-1" spellcheck="false">Adicionar produção</h3><p class="text-xs text-muted mt-1" spellcheck="false">Inclua links públicos de vídeos ou selecione um arquivo para assistir neste dispositivo.</p></div>
               <form id="av-add-form" class="space-y-3">
                 <label class="block text-xs font-semibold text-charcoal">Título<input id="av-title" required="" maxlength="140" placeholder="Título do filme, aula ou entrevista" class="mt-1 w-full rounded-lg border border-plum/25 bg-paper px-3 py-2 text-sm"></label>
@@ -1312,7 +1384,8 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                 <label class="block text-xs font-semibold text-charcoal">Ou abrir arquivo de vídeo neste dispositivo<input id="av-file" type="file" accept="video/*,.mp4,.webm,.ogv,.mov,.mkv" class="mt-1 block w-full text-xs"></label>
                 <p class="text-[11px] text-muted" spellcheck="false">Arquivos locais não são enviados ao site. MP4/WebM podem tocar no navegador; MKV depende de suporte do navegador e geralmente deve ser aberto no VLC ou em um servidor Jellyfin com transcodificação.</p>
               </div>
-            </aside>
+              </div>
+            </details>
           </div>
 
           <div class="grid md:grid-cols-2 gap-5">
@@ -2634,7 +2707,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  const MOOLAadeItem={title:'Moolaadé (2004) — Ousmane Sembène',category:'Filme / Curta',url:'https://archive.org/download/moolaade-2004/Moolaad%C3%A9%20%282004%29%20USA%20New%20Yorker%20Video%20NTSC%20DVD.mp4',description:'Filme de Ousmane Sembène, 2004. Reprodução a partir do Internet Archive. Legenda em português disponível; outras faixas serão adicionadas quando revisadas.',subtitle:'/legendas/moolaade-pt.vtt',subtitleLang:'pt',poster:'/assets/media/63c3a390ba6b19b2.webp'};
  function read(){try{const stored=JSON.parse(localStorage.getItem(STORE)||'[]');const others=(Array.isArray(stored)?stored:[]).filter(item=>!(/moolaad[eé]/i.test((item.title||'')+' '+(item.url||''))));return [MOOLAadeItem,...others]}catch{return [MOOLAadeItem]}}
  function write(items){try{localStorage.setItem(STORE,JSON.stringify(items));return true}catch{return false}}
- function play(item){const source=videoSource(item.url);if(!source){$('av-player-wrap').innerHTML='<div class="text-center text-paper p-5"><i class="fa-solid fa-circle-exclamation text-3xl text-goldLight"></i><p class="mt-2 font-semibold">Formato de link não reconhecido</p><p class="text-xs text-paper/70">Use YouTube, Vimeo, Internet Archive ou um arquivo MP4/WebM/OGV público. MKV pode ser aberto externamente no VLC.</p></div>';return;}
+ function play(item){showPlayer();const source=videoSource(item.url);if(!source){$('av-player-wrap').innerHTML='<div class="text-center text-paper p-5"><i class="fa-solid fa-circle-exclamation text-3xl text-goldLight"></i><p class="mt-2 font-semibold">Formato de link não reconhecido</p><p class="text-xs text-paper/70">Use YouTube, Vimeo, Internet Archive ou um arquivo MP4/WebM/OGV público. MKV pode ser aberto externamente no VLC.</p></div>';return;}
   const wrap=$('av-player-wrap');wrap.innerHTML='';
   if(source.kind==='file'){
    // O player e a barra de legendas ficam em blocos separados: a seleção permanece
@@ -2663,10 +2736,42 @@ summary: "Entrada submetida ao repositório enciclopédico."
   else {const f=document.createElement('iframe');f.src=source.src;f.title=item.title||'Vídeo feminista';f.className='w-full h-full';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';wrap.appendChild(f);}
   $('av-current-caption').textContent=(item.title||'Vídeo')+' · '+(item.category||'Audiovisual')+(item.description?' — '+item.description:'')+(source.kind==='mkv'?' · abra no VLC para maior compatibilidade':'');
  }
- function render(){const list=$('av-library');if(!list)return;list.innerHTML='';const items=read();if(!items.length){list.innerHTML='<p class="sm:col-span-2 text-xs text-muted border border-dashed border-plum/25 rounded-lg p-4">Sua lista ainda está vazia. Adicione links de produções feministas para montar o catálogo neste navegador.</p>';return;}
-  items.forEach((item,index)=>{const card=document.createElement('article');card.className='rounded-lg border border-plum/20 bg-paperDark/40 overflow-hidden';const cover=document.createElement('div');cover.className='w-full aspect-[2/3] max-h-72 bg-plum/10 overflow-hidden flex items-center justify-center';if(item.poster){const img=document.createElement('img');img.src=item.poster;img.alt='Pôster de '+(item.title||'filme');img.className='w-full h-full object-contain';img.loading='lazy';cover.appendChild(img);}else{const placeholder=document.createElement('div');placeholder.className='text-center p-5 text-plum/60';placeholder.innerHTML='<i class="fa-solid fa-film text-4xl"></i><p class="text-xs font-semibold mt-2">Pôster não enviado</p>';cover.appendChild(placeholder);}const body=document.createElement('div');body.className='p-3';const title=document.createElement('h4');title.className='font-semibold text-sm text-charcoal';title.textContent=item.title;const meta=document.createElement('p');meta.className='text-[11px] text-muted mt-1';meta.textContent=item.category;const desc=document.createElement('p');desc.className='text-xs text-charcoal/75 mt-2';desc.textContent=item.description||'';const row=document.createElement('div');row.className='flex items-center gap-3 mt-3';const watch=document.createElement('button');watch.type='button';watch.className='text-xs font-bold text-crimson';watch.textContent='Assistir';watch.addEventListener('click',()=>play(item));const del=document.createElement('button');del.type='button';del.className='text-xs text-muted underline';del.textContent='Excluir';del.addEventListener('click',()=>{const next=read();next.splice(index,1);write(next);render();});row.append(watch,del);body.append(title,meta,desc,row);card.append(cover,body);list.appendChild(card);});
+ const CATEGORIES=['Filme / Curta','Documentário','Entrevista / Debate','Aula / Conferência','Memória / Registro histórico'];
+ const ROW_TITLES={'Filme / Curta':'Filmes e curtas','Documentário':'Documentários e memória','Entrevista / Debate':'Debates e entrevistas','Aula / Conferência':'Aulas e conferências','Memória / Registro histórico':'Registros históricos'};
+ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+ function icon(cls){const i=document.createElement('i');i.className=cls;i.setAttribute('aria-hidden','true');return i}
+ function showPlayer(){const panel=$('av-player-panel');if(panel)panel.hidden=false;const wrap=$('av-player-wrap');if(wrap){wrap.className='aspect-video bg-plum rounded-xl overflow-hidden flex items-center justify-center text-paper text-center';wrap.style.aspectRatio='';wrap.style.height='';wrap.style.padding=''}}
+ function playAndFocus(item){play(item);requestAnimationFrame(()=>$('av-player-panel')?.scrollIntoView({behavior:'smooth',block:'center'}))}
+ function openManage(category){const d=$('av-manage');if(!d)return;d.open=true;if(category&&$('av-category'))$('av-category').value=category;d.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('av-title')?.focus({preventScroll:true}),350)}
+ function renderBillboard(items){const box=$('av-billboard');if(!box)return;box.innerHTML='';const item=items.find(i=>i.poster)||items[0];if(!item){box.hidden=true;return}box.hidden=false;
+  if(item.poster){const bg=el('div','nf-billboard-bg');bg.style.backgroundImage='url("'+encodeURI(item.poster)+'")';bg.setAttribute('aria-hidden','true');const poster=el('img','nf-billboard-poster');poster.src=item.poster;poster.alt='Pôster de '+(item.title||'produção');box.append(bg,poster)}
+  const content=el('div','nf-billboard-content');const kicker=el('p','nf-kicker');kicker.append(el('b',null,'A'),document.createTextNode('Em destaque no Acervo'));
+  const title=el('h3','nf-title',item.title||'Produção em destaque');const meta=el('div','nf-meta');meta.append(el('span',null,item.category||'Audiovisual'));if(item.subtitle)meta.append(el('span',null,'Legendas PT'));
+  const actions=el('div','nf-actions');
+  const watch=el('button','nf-btn nf-btn-primary');watch.type='button';watch.append(icon('fa-solid fa-play'),document.createTextNode('Assistir'));watch.addEventListener('click',()=>playAndFocus(item));
+  const add=el('button','nf-btn nf-btn-ghost');add.type='button';add.append(icon('fa-solid fa-plus'),document.createTextNode('Adicionar produção'));add.addEventListener('click',()=>openManage());
+  actions.append(watch,add);content.append(kicker,title,meta);if(item.description)content.append(el('p','nf-desc',item.description));content.append(actions);box.append(content)}
+ function makeCard(item,storedIndex){const card=el('div','nf-card');card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Assistir '+(item.title||'produção'));
+  if(item.poster){const img=document.createElement('img');img.src=item.poster;img.alt='';img.loading='lazy';card.append(img)}else{const fb=el('div','nf-card-fallback');fb.append(icon('fa-solid fa-film'),el('strong',null,item.title||'Sem título'));card.append(fb)}
+  const ov=el('div','nf-card-overlay');const st=el('span');st.append(icon('fa-solid fa-circle-play'),document.createTextNode('Assistir'));ov.append(el('strong',null,item.title||''),st);card.append(ov);
+  const activate=()=>playAndFocus(item);card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activate()}});
+  if(storedIndex>0){const rm=el('button','nf-remove');rm.type='button';rm.setAttribute('aria-label','Remover '+(item.title||'produção')+' da lista');rm.append(icon('fa-solid fa-trash'));rm.addEventListener('click',e=>{e.stopPropagation();if(!confirm('Remover esta produção da lista?'))return;const next=read();next.splice(storedIndex,1);write(next);render()});card.append(rm)}
+  return card}
+ function makeRow(title,cards,category){const row=el('section','nf-row');row.setAttribute('aria-label',title);const head=el('div','nf-row-head');head.append(el('h4','nf-row-title',title),el('span','nf-row-count',cards.length+(cards.length===1?' título':' títulos')));
+  const vp=el('div','nf-row-viewport');const track=el('div','nf-track');cards.forEach(c=>track.append(c));
+  const addCard=el('button','nf-card nf-card-add');addCard.type='button';addCard.append(icon('fa-solid fa-plus'),document.createTextNode(cards.length?'Adicionar mais':'Ainda sem títulos. Adicione o primeiro'));addCard.addEventListener('click',()=>openManage(category));track.append(addCard);
+  const mk=dir=>{const b=el('button','nf-arrow nf-arrow-'+(dir<0?'left':'right'));b.type='button';b.setAttribute('aria-label',dir<0?'Rolar para a esquerda':'Rolar para a direita');b.append(icon('fa-solid fa-chevron-'+(dir<0?'left':'right')));b.addEventListener('click',()=>track.scrollBy({left:dir*track.clientWidth*.85,behavior:'smooth'}));return b};
+  const left=mk(-1),right=mk(1);const sync=()=>{const max=track.scrollWidth-track.clientWidth-2;left.style.visibility=track.scrollLeft>2?'visible':'hidden';right.style.visibility=track.scrollLeft<max?'visible':'hidden'};track.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync,{passive:true});requestAnimationFrame(sync);
+  vp.append(left,track,right);row.append(head,vp);return row}
+ function render(){const list=$('av-library');if(!list)return;list.innerHTML='';const items=read();renderBillboard(items);
+  const entries=items.map((item,index)=>({item,index}));
+  const recent=entries.filter(e=>e.index>0);if(recent.length)list.append(makeRow('Adicionados recentemente',recent.slice(0,12).map(e=>makeCard(e.item,e.index)),null));
+  CATEGORIES.forEach(cat=>{const inCat=entries.filter(e=>(e.item.category||'Filme / Curta')===cat);list.append(makeRow(ROW_TITLES[cat]||cat,inCat.map(e=>makeCard(e.item,e.index)),cat))});
+  const others=entries.filter(e=>!CATEGORIES.includes(e.item.category||'Filme / Curta'));if(others.length)list.append(makeRow('Outras produções',others.map(e=>makeCard(e.item,e.index)),null));
  }
  document.addEventListener('DOMContentLoaded',()=>{
+  $('av-player-close')?.addEventListener('click',()=>{const w=$('av-player-wrap');if(w)w.innerHTML='';const p=$('av-player-panel');if(p)p.hidden=true;$('av-current-caption').textContent='Nenhum vídeo selecionado.';});
+  $('av-file')?.addEventListener('change',()=>{showPlayer();},{capture:true});
   $('av-add-form')?.addEventListener('submit',e=>{e.preventDefault();const title=$('av-title').value.trim(),url=$('av-url').value.trim();if(!title||!url||!videoSource(url)){alert('Informe um título e um link válido de YouTube, Vimeo, Internet Archive ou arquivo de vídeo público (MP4/WebM/OGV/MKV).');return;}const items=read();items.unshift({title,category:$('av-category').value,url,description:$('av-description').value.trim()});if(!write(items)){alert('Não foi possível salvar a lista neste navegador.');return;}e.target.reset();render();play(items[0]);});
   $('av-file')?.addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const isMkv=/\.mkv$/i.test(file.name);if(!file.type.startsWith('video/')&&!isMkv){alert('Selecione um arquivo de vídeo.');return;}const old=window.__acervoLocalVideoUrl;if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(file);window.__acervoLocalVideoUrl=url;const wrap=$('av-player-wrap');wrap.innerHTML='';if(isMkv){const box=document.createElement('div');box.className='p-5 text-center space-y-3';const msg=document.createElement('p');msg.className='font-semibold';msg.textContent='Arquivo MKV selecionado: '+file.name;const note=document.createElement('p');note.className='text-xs text-paper/75';note.textContent='O navegador pode não decodificar MKV. Use o botão abaixo para abrir o arquivo em um player compatível ou no VLC.';const a=document.createElement('a');a.href=url;a.download=file.name;a.textContent='Baixar / salvar arquivo MKV';a.className='inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold';box.append(msg,note,a);wrap.appendChild(box);}else{const v=document.createElement('video');v.src=url;v.controls=true;v.autoplay=false;v.playsInline=true;v.className='w-full h-full object-contain';wrap.appendChild(v);}$('av-current-caption').textContent=file.name+' · arquivo local (não publicado)';});
   $('av-jellyfin-form')?.addEventListener('submit',e=>{e.preventDefault();const u=safeUrl($('av-jellyfin-url').value.trim());if(!u||u.protocol!=='https:'){alert('Informe o endereço HTTPS público do servidor Jellyfin (não a página de perfil).');return;}try{localStorage.setItem('acervoJellyfinServer',u.href)}catch{}$('av-jellyfin-frame').src=u.href;$('av-jellyfin-open').href=u.href;$('av-jellyfin-frame-wrap').classList.remove('hidden');$('av-jellyfin-status').textContent='Servidor configurado neste navegador. Se o servidor bloquear incorporação, use “Abrir Jellyfin em nova guia”.';});
