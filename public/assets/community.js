@@ -93,6 +93,26 @@ const css=`
 #community .cm-btn:disabled{opacity:.5}
 #community #community-status{margin:10px 0 0;color:#5c4a53;min-height:1.5em}
 #community .cm-menu{display:none}
+#community .cm-attach{background:none;border:0;color:#5c4a53;cursor:pointer;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px!important}
+#community .cm-attach:hover,#community .cm-attach:focus-visible{background:#f0d4e1;color:#090507;outline:none}
+#community .cm-attach:disabled{opacity:.4;cursor:not-allowed}
+#community .cm-pending-imgs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#community .cm-pending-imgs:empty{display:none}
+#community .cm-thumb{position:relative;width:150px;display:flex;flex-direction:column;gap:4px;background:#f7e1eb;border-radius:10px;padding:6px}
+#community .cm-thumb img{width:100%;height:96px;object-fit:cover;border-radius:6px;display:block}
+#community .cm-thumb input{border:1px solid #e3c2d2;border-radius:6px;padding:3px 6px;font-size:13px!important;background:#fff;color:#090507;width:100%}
+#community .cm-thumb .rm{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:2px solid #fff4f9;background:#090507;color:#fff4f9;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px!important}
+#community .cm-thumb .rm:hover{background:#9b1c1c}
+#community .cm-gallery{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#community .cm-gallery button{padding:0;border:0;background:#f7e1eb;border-radius:10px;overflow:hidden;cursor:zoom-in;max-width:min(360px,100%);display:block}
+#community .cm-gallery button:focus-visible{outline:2px solid #ff2a85;outline-offset:2px}
+#community .cm-gallery img{display:block;max-width:100%;max-height:280px;object-fit:contain}
+#community .cm-gallery .loading{width:200px;height:140px;display:flex;align-items:center;justify-content:center;color:#8c7782;font-size:13px!important}
+#cm-lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+#cm-lightbox::backdrop{background:#090507e6}
+#cm-lightbox img{display:block;max-width:94vw;max-height:84vh;object-fit:contain;border-radius:8px}
+#cm-lightbox p{color:#fff4f9;margin:8px 0 0;font-size:15px}
+#cm-lightbox button{position:fixed;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff4f9;color:#090507;cursor:pointer;font-size:18px}
 @media (max-width:760px){
  #community .cm-app{height:78vh;min-height:520px;position:relative}
  #community .cm-side{position:absolute;inset:0 auto 0 0;z-index:5;width:82%;max-width:300px;transform:translateX(-102%);transition:transform .2s}
@@ -142,6 +162,37 @@ const commentsOf=id=>data.items.filter(x=>x.parentId===id).sort((a,b)=>new Date(
 const view=(...nodes)=>$('cm-view').replaceChildren(...nodes);
 const closeSide=()=>$('cm-app').classList.remove('side-open');
 
+const MAX_IMAGES=4;const MAX_DIM=1600;const MAX_BYTES=1.5*1024*1024;
+const readDataURL=blob=>new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>fail(Error('Não foi possível ler a imagem.'));r.readAsDataURL(blob);});
+async function prepareImage(file){
+ if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw Error('Use imagens JPG, PNG, WebP ou GIF.');
+ if(file.type==='image/gif'&&file.size<=MAX_BYTES)return readDataURL(file);
+ const bmp=await createImageBitmap(file).catch(()=>{throw Error('Não foi possível abrir '+file.name+'.');});
+ const scale=Math.min(1,MAX_DIM/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close?.();
+ for(const q of [0.85,0.7,0.55]){const blob=await new Promise(r=>c.toBlob(r,'image/webp',q));const out=blob&&blob.type==='image/webp'?blob:await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(out&&out.size<=MAX_BYTES)return readDataURL(out);}
+ throw Error(file.name+' é grande demais, mesmo após reduzir.');
+}
+function imagePicker(){
+ const list=el('div',{className:'cm-pending-imgs',ariaLabel:'Imagens anexadas',role:'list'});const items=[];
+ const input=el('input',{type:'file',accept:'image/jpeg,image/png,image/webp,image/gif',multiple:true,hidden:true});
+ const btn=el('button',{type:'button',className:'cm-attach',ariaLabel:'Anexar imagem',title:'Anexar imagem (até '+MAX_IMAGES+')'});btn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i>';
+ btn.onclick=()=>input.click();
+ const sync=()=>{btn.disabled=items.length>=MAX_IMAGES;};
+ input.onchange=async()=>{const files=[...input.files];input.value='';for(const f of files){if(items.length>=MAX_IMAGES){status('Máximo de '+MAX_IMAGES+' imagens por mensagem.');break;}try{const data=await prepareImage(f);const item={data,alt:''};items.push(item);
+   const alt=el('input',{placeholder:'Descreva a imagem',maxLength:300,ariaLabel:'Descrição da imagem '+f.name});alt.oninput=()=>item.alt=alt.value;
+   const rm=el('button',{type:'button',className:'rm',ariaLabel:'Remover '+f.name,textContent:'×'});
+   const card=el('div',{className:'cm-thumb',role:'listitem'},el('img',{src:data,alt:''}),alt,rm);rm.onclick=()=>{items.splice(items.indexOf(item),1);card.remove();sync();btn.focus();};list.append(card);sync();}catch(e){status(e.message);}}};
+ return {list,input,btn,items,clear(){items.length=0;list.replaceChildren();sync();},payload(){return items.map(i=>({data:i.data,alt:i.alt.trim()}));}};
+}
+
+const lightbox=el('dialog',{id:'cm-lightbox',ariaLabel:'Imagem ampliada'});document.body.append(lightbox);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close();});
+function openLightbox(src,alt){const close=el('button',{type:'button',ariaLabel:'Fechar imagem',textContent:'×'});close.onclick=()=>lightbox.close();lightbox.replaceChildren(close,el('img',{src,alt}),...(alt?[el('p',{textContent:alt})]:[]));lightbox.showModal();close.focus();}
+
+const blobCache=new Map();
+async function imageSrc(item,i){const url='/api/discussions?image='+encodeURIComponent(item.id)+'&i='+i;if(item.status==='approved')return url;if(blobCache.has(url))return blobCache.get(url);const t=await auth.token();const r=await fetch(url,{headers:{Authorization:'Bearer '+t.data?.token}});if(!r.ok)throw Error();const obj=URL.createObjectURL(await r.blob());blobCache.set(url,obj);return obj;}
+function gallery(item){if(!item.images?.length)return '';const g=el('div',{className:'cm-gallery'});item.images.forEach((im,i)=>{const alt=im.alt||'Imagem enviada por '+item.author;const b=el('button',{type:'button',ariaLabel:'Ampliar imagem: '+alt},el('span',{className:'loading',textContent:'Carregando imagem…'}));g.append(b);imageSrc(item,i).then(src=>{const img=el('img',{src,alt,loading:'lazy',decoding:'async'});b.replaceChildren(img);b.onclick=()=>openLightbox(src,im.alt);}).catch(()=>b.replaceChildren(el('span',{className:'loading',textContent:'Imagem indisponível'})));});return g;}
+
 function setHeader(title,desc){$('cm-title').textContent=title;$('cm-desc').textContent=desc||'';}
 
 function renderChannels(){const nav=$('cm-channels');nav.replaceChildren();const list=topics();if(!me){nav.append(el('p',{className:'cm-empty-side',textContent:'Entre para ver os tópicos.'}));return;}if(!list.length){nav.append(el('p',{className:'cm-empty-side',textContent:'Nenhum tópico ainda. Use o + para criar o primeiro.'}));return;}
@@ -154,11 +205,11 @@ async function moderate(id,s){await api({action:'moderate',id,status:s});status(
 function message(item,compact){const row=el('article',{className:'cm-msg'+(compact?'':' first')+(item.status!=='approved'?' is-'+item.status:'')});const content=el('div',{className:'content'});
  if(compact){row.append(el('div',{className:'gutter'},el('time',{dateTime:item.updatedAt,textContent:fmtTime(item.updatedAt)})));const tag=statusTag(item.status);if(tag)content.append(el('div',{className:'line'},tag));}
  else{row.append(el('div',{className:'gutter'},avatar(item.author)));content.append(el('div',{className:'line'},el('span',{className:'author',textContent:item.author}),el('time',{dateTime:item.updatedAt,textContent:fmtDate(item.updatedAt)}),statusTag(item.status)));}
- content.append(el('p',{className:'text',textContent:item.body}));row.append(content,modBar(item));return row;}
+ if(item.body)content.append(el('p',{className:'text',textContent:item.body}));content.append(gallery(item));row.append(content,modBar(item));return row;}
 
 function renderTopic(){const t=data.items.find(x=>x.id===current);if(!t){renderHome();return;}setHeader(t.title,'por '+t.author);
  const log=el('div',{className:'cm-messages',role:'log',ariaLabel:'Mensagens de '+t.title});
- const welcome=el('div',{className:'cm-welcome'},el('div',{className:'big',textContent:'#',ariaHidden:'true'}),el('h4',{textContent:t.title}),el('p',{textContent:t.body}));
+ const welcome=el('div',{className:'cm-welcome'},el('div',{className:'big',textContent:'#',ariaHidden:'true'}),el('h4',{textContent:t.title}),...(t.body?[el('p',{textContent:t.body})]:[]),gallery(t));
  const meta=el('div',{className:'line',style:'margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap'},el('span',{className:'cm-hint',style:'margin:0',textContent:'Tópico criado por '+t.author+' · '+fmtDate(t.updatedAt)}),statusTag(t.status));welcome.append(meta);
  if(data.moderator){const m=modBar(t);if(m){m.style.cssText='position:static;display:flex;width:max-content;margin-top:10px';welcome.append(m);}}
  log.append(welcome);
@@ -166,18 +217,20 @@ function renderTopic(){const t=data.items.find(x=>x.id===current);if(!t){renderH
  let prev=null;for(const c of list){const compact=prev&&prev.author===c.author&&new Date(c.updatedAt)-new Date(prev.updatedAt)<7*60e3;log.append(message(c,compact));prev=c;}
  const open=t.status==='approved';const ta=el('textarea',{rows:1,maxLength:10000,placeholder:open?'Conversar em #'+t.title:'Este tópico aguarda aprovação',disabled:!open,ariaLabel:'Mensagem para '+t.title});
  const send=el('button',{type:'submit',className:'cm-send',textContent:'Enviar',disabled:!open});
- const form=el('form',{className:'cm-composer'},el('div',{className:'cm-box'},ta,send),el('p',{className:'cm-hint',textContent:'Enter envia · Shift + Enter quebra a linha · as mensagens passam por moderação'}));
+ const pick=imagePicker();pick.btn.disabled=!open;
+ const form=el('form',{className:'cm-composer'},pick.list,pick.input,el('div',{className:'cm-box',style:'padding-left:6px'},pick.btn,ta,send),el('p',{className:'cm-hint',textContent:'Enter envia · Shift + Enter quebra a linha · até '+MAX_IMAGES+' imagens · as mensagens passam por moderação'}));
  ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,160)+'px';});
  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){if(e.nativeEvent?.isComposing||e.isComposing||e.keyCode===229)return;e.preventDefault();form.requestSubmit();}});
- form.onsubmit=async e=>{e.preventDefault();const body=ta.value.trim();if(!body)return;send.disabled=true;try{await api({body,parentId:t.id,authorName:publicName()});ta.value='';ta.style.height='auto';status('Mensagem enviada para aprovação.');await load(true);}catch(err){status(err.message);}finally{send.disabled=false;}};
+ form.onsubmit=async e=>{e.preventDefault();const body=ta.value.trim();const images=pick.payload();if(!body&&!images.length)return;send.disabled=true;if(images.length)status('Enviando imagens…');try{await api({body,images,parentId:t.id,authorName:publicName()});pick.clear();ta.value='';ta.style.height='auto';status('Mensagem enviada para aprovação.');await load(true);}catch(err){status(err.message);}finally{send.disabled=false;}};
  view(log,form);log.scrollTop=log.scrollHeight;}
 
 function renderHome(){setHeader('boas-vindas','Escolha um tópico ao lado ou crie um novo');const card=el('div',{className:'cm-card'},el('h4',{textContent:'Bem-vinda às discussões'}),el('p',{textContent:topics().length?'Escolha um tópico na lista para ler e conversar.':'Ainda não há tópicos. Que tal abrir o primeiro?'}),el('div',{className:'cm-row'},button('Criar tópico',async()=>renderNewTopic(),{className:'cm-btn'}),...(topics().length?[button('Ver tópicos',async()=>$('cm-app').classList.add('side-open'),{className:'cm-btn ghost cm-menu'})]:[])));view(el('div',{className:'cm-center'},card));}
 
 function renderNewTopic(){if(!me)return renderLogin();current=null;renderChannels();setHeader('novo-tópico','Será publicado após aprovação');closeSide();
  const form=el('form',{className:'cm-card'});form.innerHTML='<h4>Criar tópico</h4><p>Dê um título claro e conte do que você quer falar.</p><label>Título<input name="title" maxlength="180" required></label><label>Primeira mensagem<textarea name="body" maxlength="10000" required></textarea></label>';
- const row=el('div',{className:'cm-row'},el('button',{type:'submit',className:'cm-btn',textContent:'Enviar para moderação'}),button('Cancelar',async()=>renderHome(),{className:'cm-btn ghost'}));form.append(row);
- form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const f=Object.fromEntries(new FormData(form));await api({...f,authorName:publicName()});status('Tópico enviado para aprovação.');await load(true);const mine=topics().find(x=>x.title===f.title.trim());if(mine){current=mine.id;renderChannels();renderTopic();}}catch(err){status(err.message);}finally{b.disabled=false;}};
+ const pick=imagePicker();pick.btn.className='cm-btn ghost';pick.btn.innerHTML='<i class="fa-solid fa-image" aria-hidden="true"></i> Anexar imagens';
+ const row=el('div',{className:'cm-row'},el('button',{type:'submit',className:'cm-btn',textContent:'Enviar para moderação'}),pick.btn,button('Cancelar',async()=>renderHome(),{className:'cm-btn ghost'}));form.append(pick.list,pick.input,row);
+ form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const f=Object.fromEntries(new FormData(form));const images=pick.payload();if(images.length)status('Enviando imagens…');await api({title:f.title,body:f.body,images,authorName:publicName()});status('Tópico enviado para aprovação.');await load(true);const mine=topics().find(x=>x.title===f.title.trim());if(mine){current=mine.id;renderChannels();renderTopic();}}catch(err){status(err.message);}finally{b.disabled=false;}};
  view(el('div',{className:'cm-center'},form));form.querySelector('input').focus();}
 
 function renderLogin(){me=null;current=null;$('cm-user').hidden=true;renderChannels();setHeader('entrar','Login necessário para participar');
