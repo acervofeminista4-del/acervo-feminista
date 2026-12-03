@@ -105,6 +105,7 @@
     ['← Voltar ao site', '← Back to site', '← Volver al sitio', '← Retour au site'],
     ['Conectada como', 'Signed in as', 'Conectada como', 'Connectée en tant que'],
     ['Sair', 'Sign out', 'Salir', 'Se déconnecter'],
+    ['Baixar BibTeX (.bib)', 'Download BibTeX (.bib)', 'Descargar BibTeX (.bib)', 'Télécharger le BibTeX (.bib)'],
     ['Senha atual', 'Current password', 'Contraseña actual', 'Mot de passe actuel'],
     ['Nova senha', 'New password', 'Nueva contraseña', 'Nouveau mot de passe'],
     ['Repita a nova senha', 'Repeat the new password', 'Repite la nueva contraseña', 'Répétez le nouveau mot de passe'],
@@ -155,7 +156,9 @@
   function localize(value, lang) {
     if (!value || lang === 'pt') return value;
     const record = content.get(value) || sourceOf.get(norm(value));
-    return (record && record[lang]) || value;
+    if (record && record[lang]) return record[lang];
+    const row = lookup.get(norm(value));
+    return (row && row[IDX[lang]]) || value;
   }
 
   window.acervoLocalizeEntry = (entry) => {
@@ -176,8 +179,9 @@
     const row = lookup.get(key);
     if (!row) {
       const record = sourceOf.get(key);
-      const next = record && record[lang];
-      if (!next || next === key) return null;
+      if (!record) return null;
+      const next = norm(record[lang] || record.pt);
+      if (next === key) return null;
       return value.match(/^\s*/)[0] + next + value.match(/\s*$/)[0];
     }
     const next = row[IDX[lang]];
@@ -250,7 +254,8 @@
       '.acervo-lang-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
       '.acervo-lang::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2710%27/%3E%3Cpath d=%27M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2710%27/%3E%3Cpath d=%27M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20%27/%3E%3C/svg%3E") center/contain no-repeat}' +
       '.acervo-lang select{background:#090507;color:#fff4f9;border:0;border-radius:999px;padding:6px 8px;font:inherit;font-size:15px!important;cursor:pointer}' +
-      '.acervo-lang select:focus-visible{outline:2px solid #ff2a85;outline-offset:2px}';
+      '.acervo-lang select:focus-visible{outline:2px solid #ff2a85;outline-offset:2px}' +
+      '@media (max-width:640px){.acervo-lang{bottom:128px}}';
     document.head.append(style);
     document.body.append(wrap);
     wrap.querySelector('select').addEventListener('change', (e) => {
