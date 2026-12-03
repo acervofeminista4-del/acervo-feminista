@@ -336,7 +336,7 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-plum/15">
                 <div class="relative flex-1">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted text-sm"></i>
-                    <input id="search-input" type="text" oninput="applyFilters()" placeholder="Buscar por título, autora(e), conceito, tradução ou palavra-chave..." class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-paperDark/70 border border-plum/30 focus:border-crimson focus:outline-none text-sm text-charcoal placeholder:text-muted/80">
+                    <input id="search-input" type="search" aria-label="Buscar no acervo" oninput="applyFilters()" placeholder="Buscar por título, autora(e), conceito, tradução ou palavra-chave..." class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-paperDark/70 border border-plum/30 focus:border-crimson focus:outline-none text-sm text-charcoal placeholder:text-muted/80">
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -1545,12 +1545,12 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                 <form id="entry-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-mono uppercase text-muted mb-1">Título da Entrada / Texto *</label>
+                            <label for="form-title" class="block text-xs font-mono uppercase text-muted mb-1">Título da Entrada / Texto *</label>
                             <input id="form-title" type="text" required="" oninput="updateGeneratedArtifacts()" placeholder="Ex.: Trabalho doméstico e reprodução social" class="w-full px-3.5 py-2 rounded-xl bg-paperDark/60 border border-plum/30 text-sm focus:border-crimson focus:outline-none">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-mono uppercase text-muted mb-1">Autora(e) *</label>
+                            <label for="form-author" class="block text-xs font-mono uppercase text-muted mb-1">Autora(e) *</label>
                             <input id="form-author" type="text" required="" oninput="updateGeneratedArtifacts()" placeholder="Nome da autora ou autor" class="w-full px-3.5 py-2 rounded-xl bg-paperDark/60 border border-plum/30 text-sm focus:border-crimson focus:outline-none">
                         </div>
 
@@ -1584,7 +1584,7 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                         </div>
 
                         <div>
-                            <label class="block text-xs font-mono uppercase text-muted mb-1">Créditos de Tradução (se aplicável)</label>
+                            <label for="form-translator" class="block text-xs font-mono uppercase text-muted mb-1">Créditos de Tradução (se aplicável)</label>
                             <input id="form-translator" type="text" oninput="updateGeneratedArtifacts()" placeholder="Traduzido por / Obra original" class="w-full px-3.5 py-2 rounded-xl bg-paperDark/60 border border-plum/30 text-sm focus:border-crimson focus:outline-none">
                         </div>
                     </div>
@@ -1643,7 +1643,7 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                     </div>
 
                     <div>
-                        <label class="block text-xs font-mono uppercase text-muted mb-1">Síntese / Resumo Enciclopédico *</label>
+                        <label for="form-summary" class="block text-xs font-mono uppercase text-muted mb-1">Síntese / Resumo Enciclopédico *</label>
                         <textarea id="form-summary" rows="2" required="" oninput="updateGeneratedArtifacts()" placeholder="Resumo conciso do argumento, conceito ou obra..." class="w-full px-3.5 py-2 rounded-xl bg-paperDark/60 border border-plum/30 text-sm focus:border-crimson focus:outline-none"></textarea>
                     </div>
 
@@ -1662,7 +1662,7 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                                 <input id="form-pdf-input" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf" onchange="handleFormPdfUpload(event)" class="hidden">
                             </label>
                         </div>
-                        <textarea id="form-body" rows="6" oninput="updateGeneratedArtifacts()" placeholder="Cole ou redija aqui o texto completo em Markdown (ou importe um arquivo .md / .txt)..." class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-plum/30 font-mono text-xs sm:text-sm focus:border-crimson focus:outline-none"></textarea>
+                        <textarea id="form-body" rows="6" aria-label="Texto integral (autoral ou tradução, em Markdown)" oninput="updateGeneratedArtifacts()" placeholder="Cole ou redija aqui o texto completo em Markdown (ou importe um arquivo .md / .txt)..." class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-plum/30 font-mono text-xs sm:text-sm focus:border-crimson focus:outline-none"></textarea>
                         <p id="form-pdf-status" class="text-xs text-muted" aria-live="polite">PDF ou imagem opcional. O anexo será armazenado ao salvar na nuvem; imagens e PDFs de registros publicados ficam disponíveis aos visitantes.</p>
                     </div>
 
@@ -2816,7 +2816,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  function playAndFocus(item){play(item);requestAnimationFrame(()=>$('av-player-panel')?.scrollIntoView({behavior:'smooth',block:'center'}))}
  function openManage(category){const d=$('av-manage');if(!d)return;d.open=true;if(category&&$('av-category'))$('av-category').value=category;d.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('av-title')?.focus({preventScroll:true}),350)}
  function renderBillboard(items){const box=$('av-billboard');if(!box)return;box.innerHTML='';const item=items.find(i=>i.poster)||items[0];if(!item){box.hidden=true;return}box.hidden=false;
-  if(item.poster){const bg=el('div','nf-billboard-bg');bg.style.backgroundImage='url("'+encodeURI(item.poster)+'")';bg.setAttribute('aria-hidden','true');const poster=el('img','nf-billboard-poster');poster.src=item.poster;poster.alt='Pôster de '+(item.title||'produção');box.append(bg,poster)}
+  if(item.poster){const bg=el('div','nf-billboard-bg');bg.style.backgroundImage='url("'+String(item.poster).replace(/["\\\n]/g,'')+'")';bg.setAttribute('aria-hidden','true');const poster=el('img','nf-billboard-poster');poster.src=item.poster;poster.alt='Pôster de '+(item.title||'produção');box.append(bg,poster)}
   const content=el('div','nf-billboard-content');const kicker=el('p','nf-kicker');kicker.append(el('b',null,'A'),document.createTextNode('Em destaque no Acervo'));
   const title=el('h3','nf-title',item.title||'Produção em destaque');const meta=el('div','nf-meta');meta.append(el('span',null,item.category||'Audiovisual'));{const n=subsOf(item).length;if(n)meta.append(el('span',null,n===1?'Legenda em 1 idioma':'Legendas em '+n+' idiomas'));if(item.year)meta.append(el('span',null,String(item.year)))}
   const actions=el('div','nf-actions');
