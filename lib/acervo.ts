@@ -319,6 +319,140 @@ export const ENTRIES: Entry[] = [
       'Compilación y debate sobre colonialidad del género, eurocentrismo teórico y críticas internas dirigidas a feminismos hegemónicos.',
     body: '## Colonialidad y genealogías críticas\n\nEl texto discute cómo las categorías eurocéntricas operan en la producción teórica y plantea la necesidad de situar históricamente las luchas y críticas internas.',
   },
+  {
+    "id": "en-davis-women-race-and-class",
+    "title": "Women, Race & Class",
+    "author": "Angela Y. Davis",
+    "year": 1981,
+    "category": "Ensaios & Artigos",
+    "language": "en",
+    "translator": "",
+    "featured": false,
+    "axes": [
+      "Feminismo Negro",
+      "Interseccionalidade",
+      "Feminismos Marxistas",
+      "História do Feminismo"
+    ],
+    "summary": "Historical materialist study of slavery, abolitionism, suffrage and domestic labor, showing how race and class shaped the U.S. women's movement.",
+    "body": "## Race, class and the history of struggle\n\nDavis traces how enslaved Black women's labor, the racism of sectors of the suffrage movement and the industrialization of housework reveal the limits of a feminism detached from class and race.\n\n> The chapter on housework argues for the socialization of domestic labor as a concrete horizon of liberation."
+  },
+  {
+    "id": "en-vogel-marxism-oppression-of-women",
+    "title": "Marxism and the Oppression of Women: Toward a Unitary Theory",
+    "author": "Lise Vogel",
+    "year": 1983,
+    "category": "Tradições Teóricas e Vertentes",
+    "language": "en",
+    "translator": "",
+    "featured": false,
+    "axes": [
+      "TRS",
+      "Feminismos Marxistas",
+      "Tradição Teórica"
+    ],
+    "summary": "Landmark rereading of Marx and Engels that grounds women's oppression in the social reproduction of labor-power, laying the foundations of Social Reproduction Theory.",
+    "body": "## Beyond dual-systems theory\n\nVogel rejects the idea of capitalism and patriarchy as two separate systems, proposing instead a unitary account in which the generational reproduction of labor-power is structurally necessary to capital."
+  },
+  {
+    "id": "en-profile-claudia-jones",
+    "title": "Claudia Jones",
+    "author": "Encyclopedic Profile",
+    "year": 1949,
+    "category": "Autoras(es)",
+    "language": "en",
+    "translator": "",
+    "featured": false,
+    "axes": [
+      "Feminismo Negro",
+      "Interseccionalidade",
+      "História do Feminismo"
+    ],
+    "summary": "Trinidad-born communist organizer and journalist, author of \"An End to the Neglect of the Problems of the Negro Woman!\", an early theory of triple oppression.",
+    "body": "## Triple oppression\n\nJones argued that Black working women faced exploitation as workers, as Black people and as women, and that their leadership was central to working-class struggle. Deported from the U.S. in 1955, she founded the West Indian Gazette in London."
+  },
+  {
+    "id": "en-glossary-unitary-theory",
+    "title": "Unitary Theory",
+    "author": "Glossary Entry",
+    "year": 2024,
+    "category": "Glossário",
+    "language": "en",
+    "translator": "",
+    "featured": false,
+    "axes": [
+      "TRS",
+      "Tradição Teórica"
+    ],
+    "summary": "Approach that explains gender and racial oppression as internal to the capitalist totality rather than as autonomous systems added to class.",
+    "body": "## Definition\n\nA **unitary theory** treats capitalism as a single, contradictory social formation in which production and social reproduction are mutually dependent. It is opposed to dual- or triple-systems approaches."
+  },
+  {
+    "id": "es-perfil-flora-tristan",
+    "title": "Flora Tristán",
+    "author": "Perfil Enciclopédico",
+    "year": 1843,
+    "category": "Autoras(es)",
+    "language": "es",
+    "translator": "",
+    "featured": false,
+    "axes": [
+      "História do Feminismo",
+      "Feminismos Marxistas"
+    ],
+    "summary": "Escritora y militante franco-peruana, autora de \"La Unión Obrera\", que propuso la organización internacional de la clase trabajadora antes del Manifiesto Comunista.",
+    "body": "## Pionera del internacionalismo obrero\n\nTristán vinculó la emancipación de las mujeres con la de la clase obrera, afirmando que la mujer es \"la proletaria del proletario\". Sus viajes por Perú y Francia nutrieron una crítica temprana a la explotación y al matrimonio burgués."
+  },
+  {
+    "id": "es-glosario-division-sexual-del-trabajo",
+    "title": "División Sexual del Trabajo",
+    "author": "Entrada de Glosario",
+    "year": 2024,
+    "category": "Glossário",
+    "language": "es",
+    "translator": "",
+    "featured": false,
+    "axes": [
+      "TRS",
+      "Feminismos Marxistas",
+      "Tradição Teórica"
+    ],
+    "summary": "Distribución social e histórica de las tareas productivas y reproductivas según el género, que jerarquiza y desvaloriza el trabajo asignado a las mujeres.",
+    "body": "## Definición\n\nLa **división sexual del trabajo** no es natural sino histórica: organiza la separación entre trabajo asalariado y trabajo doméstico no remunerado, y sostiene la acumulación capitalista mediante el trabajo de cuidado gratuito."
+  },
+  {
+    "id": "es-castellanos-mujer-que-sabe-latin",
+    "title": "Mujer que sabe latín…",
+    "author": "Rosario Castellanos",
+    "year": 1973,
+    "category": "Literatura Feminista",
+    "language": "es",
+    "translator": "",
+    "featured": false,
+    "axes": [
+      "Literatura Feminista",
+      "Crítica Literária Feminista"
+    ],
+    "summary": "Colección de ensayos de la escritora mexicana sobre la condición de las mujeres, la escritura femenina y los mitos culturales que las confinan.",
+    "body": "## Escritura y condición social\n\nCastellanos examina con ironía cómo la cultura latinoamericana construye a la mujer como objeto de mito, y reivindica la escritura como forma de conocimiento y de ruptura con el lugar asignado."
+  },
+  {
+    "id": "es-segato-guerra-contra-las-mujeres",
+    "title": "La Guerra contra las Mujeres",
+    "author": "Rita Segato",
+    "year": 2016,
+    "category": "Críticas Internas",
+    "language": "es",
+    "translator": "",
+    "featured": false,
+    "axes": [
+      "Feminismo(s) Decoloni(ais)",
+      "Vertentes",
+      "Interseccionalidade"
+    ],
+    "summary": "Ensayo sobre las nuevas formas de violencia contra los cuerpos feminizados en América Latina y su relación con el capital, el Estado y la colonialidad.",
+    "body": "## Pedagogía de la crueldad\n\nSegato analiza la violencia feminicida como lenguaje de poder en escenarios de expropiación territorial, y discute los límites de las respuestas punitivistas dentro de los propios feminismos."
+  },
 ]
 
 export const LANGUAGE_LABELS: Record<Language, string> = {

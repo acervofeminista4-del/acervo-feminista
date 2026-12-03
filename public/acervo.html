@@ -397,63 +397,83 @@
         </section>
 
         <!-- Dedicated Section 1: English Archive -->
-        <section id="section-english" class="pt-8 border-t-2 border-plum">
-            <div class="bg-paper border-2 border-plum rounded-2xl p-6 sm:p-8 shadow-[5px_5px_0px_#090507]">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-plum/20">
-                    <div>
-                        <span class="text-xs font-mono uppercase tracking-widest text-crimson font-bold">
-                            <i class="fa-solid fa-globe mr-1.5"></i>Dedicated Language Section · EN
+        <section id="section-english" lang="en" aria-labelledby="en-section-title" class="pt-8 border-t-2 border-plum scroll-mt-24">
+            <div class="bg-paper border-2 border-plum rounded-2xl shadow-[5px_5px_0px_#090507] overflow-hidden">
+                <header class="bg-plum text-paper p-6 sm:p-8 flex flex-col lg:flex-row gap-8 lg:items-stretch justify-between">
+                    <div class="flex flex-col gap-4 lg:max-w-xl">
+                        <span class="text-xs font-mono uppercase tracking-widest text-goldLight font-bold">
+                            <i class="fa-solid fa-globe mr-1.5" aria-hidden="true"></i>Dedicated Language Section · EN
                         </span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1">
+                        <h2 id="en-section-title" class="font-serif text-3xl sm:text-4xl font-extrabold leading-tight text-balance">
                             English Archive
                         </h2>
-                        <p class="text-xs sm:text-sm text-muted mt-1">
-                            Original texts, translations, theoretical entries, and internal critiques indexed in English.
+                        <p class="text-sm sm:text-base text-paper/80 leading-relaxed text-pretty">
+                            Original texts, annotated translations, glossary entries, author profiles and internal critiques from the Marxist tradition and its feminist debates, indexed in English for international readers and study groups.
                         </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <button onclick="openSubmitModal('en')" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-goldLight text-plum text-xs sm:text-sm font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-plus mr-1" aria-hidden="true"></i>Submit in English
+                            </button>
+                            <a href="/secao/english" class="px-4 py-2.5 rounded-xl border border-paper/30 hover:border-goldLight hover:text-goldLight text-xs sm:text-sm font-semibold transition">
+                                <i class="fa-solid fa-link mr-1" aria-hidden="true"></i>Permanent page
+                            </a>
+                            <span id="en-count-badge" class="text-xs font-mono text-paper/70">0 entries</span>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <span id="en-count-badge" class="px-3 py-1.5 rounded-xl bg-paperDark border border-plum/25 text-xs font-mono font-semibold text-charcoal">
-                            0 entries
-                        </span>
-                        <button onclick="openSubmitModal('en')" class="px-4 py-2.5 rounded-xl bg-plum hover:bg-crimson text-paper text-xs font-semibold transition cursor-pointer">
-                            <i class="fa-solid fa-plus mr-1"></i>Submit in English
-                        </button>
-                    </div>
-                </div>
+                    <div id="en-spotlight" class="lg:w-[26rem] shrink-0"></div>
+                </header>
 
-                <div id="english-entries-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Populated dynamically -->
+                <div class="p-6 sm:p-8 flex flex-col gap-6">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <label for="en-search" class="sr-only">Search the English Archive</label>
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-sm" aria-hidden="true"></i>
+                            <input id="en-search" type="search" oninput="setLangSearch('en', this.value)" placeholder="Search titles, authors, concepts…" class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-paperDark/70 border border-plum/30 text-sm text-charcoal placeholder:text-muted focus:border-crimson focus:outline-none" />
+                        </div>
+                        <div id="en-chips" role="group" aria-label="Filter by category" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div id="english-entries-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></div>
                 </div>
             </div>
         </section>
 
         <!-- Dedicated Section 2: Sección en Español -->
-        <section id="section-espanol" class="pt-4">
-            <div class="bg-paper border-2 border-plum rounded-2xl p-6 sm:p-8 shadow-[5px_5px_0px_#090507]">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-plum/20">
-                    <div>
-                        <span class="text-xs font-mono uppercase tracking-widest text-crimson font-bold">
-                            <i class="fa-solid fa-globe mr-1.5"></i>Sección Dedicada por Idioma · ES
+        <section id="section-espanol" lang="es" aria-labelledby="es-section-title" class="pt-4 scroll-mt-24">
+            <div class="bg-paper border-2 border-plum rounded-2xl shadow-[5px_5px_0px_#090507] overflow-hidden">
+                <header class="bg-plum text-paper p-6 sm:p-8 flex flex-col lg:flex-row gap-8 lg:items-stretch justify-between">
+                    <div class="flex flex-col gap-4 lg:max-w-xl">
+                        <span class="text-xs font-mono uppercase tracking-widest text-goldLight font-bold">
+                            <i class="fa-solid fa-globe mr-1.5" aria-hidden="true"></i>Sección Dedicada por Idioma · ES
                         </span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1">
+                        <h2 id="es-section-title" class="font-serif text-3xl sm:text-4xl font-extrabold leading-tight text-balance">
                             Sección en Español
                         </h2>
-                        <p class="text-xs sm:text-sm text-muted mt-1">
-                            Textos autorales, traducciones, entradas teóricas y críticas internas indexadas en español.
+                        <p class="text-sm sm:text-base text-paper/80 leading-relaxed text-pretty">
+                            Textos autorales, traducciones, entradas de glosario, perfiles de autoras y críticas internas de la tradición marxista y sus debates feministas, con énfasis en la producción latinoamericana y del Sur Global.
                         </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <button onclick="openSubmitModal('es')" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-goldLight text-plum text-xs sm:text-sm font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-plus mr-1" aria-hidden="true"></i>Enviar en Español
+                            </button>
+                            <a href="/secao/espanol" class="px-4 py-2.5 rounded-xl border border-paper/30 hover:border-goldLight hover:text-goldLight text-xs sm:text-sm font-semibold transition">
+                                <i class="fa-solid fa-link mr-1" aria-hidden="true"></i>Página permanente
+                            </a>
+                            <span id="es-count-badge" class="text-xs font-mono text-paper/70">0 entradas</span>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <span id="es-count-badge" class="px-3 py-1.5 rounded-xl bg-paperDark border border-plum/25 text-xs font-mono font-semibold text-charcoal">
-                            0 entradas
-                        </span>
-                        <button onclick="openSubmitModal('es')" class="px-4 py-2.5 rounded-xl bg-plum hover:bg-crimson text-paper text-xs font-semibold transition cursor-pointer">
-                            <i class="fa-solid fa-plus mr-1"></i>Enviar en Español
-                        </button>
-                    </div>
-                </div>
+                    <div id="es-spotlight" class="lg:w-[26rem] shrink-0"></div>
+                </header>
 
-                <div id="espanol-entries-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Populated dynamically -->
+                <div class="p-6 sm:p-8 flex flex-col gap-6">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <label for="es-search" class="sr-only">Buscar en la Sección en Español</label>
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-sm" aria-hidden="true"></i>
+                            <input id="es-search" type="search" oninput="setLangSearch('es', this.value)" placeholder="Buscar títulos, autoras, conceptos…" class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-paperDark/70 border border-plum/30 text-sm text-charcoal placeholder:text-muted focus:border-crimson focus:outline-none" />
+                        </div>
+                        <div id="es-chips" role="group" aria-label="Filtrar por categoría" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div id="espanol-entries-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></div>
                 </div>
             </div>
         </section>
@@ -870,8 +890,167 @@
                 axes: ['Feminismo(s) Decoloni(ais)', 'Feminismo Negro', 'Vertentes', 'Críticas Internas'],
                 summary: 'Compilación y debate sobre colonialidad del género, eurocentrismo teórico y críticas internas dirigidas a feminismos hegemónicos.',
                 body: '## Colonialidad y genealogías críticas\n\nEl texto discute cómo las categorías eurocéntricas operan en la producción teórica y plantea la necesidad de situar históricamente las luchas y críticas internas.'
+            },
+            {
+                id: 'en-davis-women-race-and-class',
+                title: 'Women, Race & Class',
+                author: 'Angela Y. Davis',
+                year: 1981,
+                category: 'Ensaios & Artigos',
+                language: 'en',
+                translator: '',
+                featured: false,
+                axes: ['Feminismo Negro', 'Interseccionalidade', 'Feminismos Marxistas', 'História do Feminismo'],
+                summary: 'Historical materialist study of slavery, abolitionism, suffrage and domestic labor, showing how race and class shaped the U.S. women\'s movement.',
+                body: '## Race, class and the history of struggle\n\nDavis traces how enslaved Black women\'s labor, the racism of sectors of the suffrage movement and the industrialization of housework reveal the limits of a feminism detached from class and race.\n\n> The chapter on housework argues for the socialization of domestic labor as a concrete horizon of liberation.'
+            },
+            {
+                id: 'en-vogel-marxism-oppression-of-women',
+                title: 'Marxism and the Oppression of Women: Toward a Unitary Theory',
+                author: 'Lise Vogel',
+                year: 1983,
+                category: 'Tradições Teóricas e Vertentes',
+                language: 'en',
+                translator: '',
+                featured: false,
+                axes: ['TRS', 'Feminismos Marxistas', 'Tradição Teórica'],
+                summary: 'Landmark rereading of Marx and Engels that grounds women\'s oppression in the social reproduction of labor-power, laying the foundations of Social Reproduction Theory.',
+                body: '## Beyond dual-systems theory\n\nVogel rejects the idea of capitalism and patriarchy as two separate systems, proposing instead a unitary account in which the generational reproduction of labor-power is structurally necessary to capital.'
+            },
+            {
+                id: 'en-profile-claudia-jones',
+                title: 'Claudia Jones',
+                author: 'Encyclopedic Profile',
+                year: 1949,
+                category: 'Autoras(es)',
+                language: 'en',
+                translator: '',
+                featured: false,
+                axes: ['Feminismo Negro', 'Interseccionalidade', 'História do Feminismo'],
+                summary: 'Trinidad-born communist organizer and journalist, author of "An End to the Neglect of the Problems of the Negro Woman!", an early theory of triple oppression.',
+                body: '## Triple oppression\n\nJones argued that Black working women faced exploitation as workers, as Black people and as women, and that their leadership was central to working-class struggle. Deported from the U.S. in 1955, she founded the West Indian Gazette in London.'
+            },
+            {
+                id: 'en-glossary-unitary-theory',
+                title: 'Unitary Theory',
+                author: 'Glossary Entry',
+                year: 2024,
+                category: 'Glossário',
+                language: 'en',
+                translator: '',
+                featured: false,
+                axes: ['TRS', 'Tradição Teórica'],
+                summary: 'Approach that explains gender and racial oppression as internal to the capitalist totality rather than as autonomous systems added to class.',
+                body: '## Definition\n\nA **unitary theory** treats capitalism as a single, contradictory social formation in which production and social reproduction are mutually dependent. It is opposed to dual- or triple-systems approaches.'
+            },
+            {
+                id: 'es-perfil-flora-tristan',
+                title: 'Flora Tristán',
+                author: 'Perfil Enciclopédico',
+                year: 1843,
+                category: 'Autoras(es)',
+                language: 'es',
+                translator: '',
+                featured: false,
+                axes: ['História do Feminismo', 'Feminismos Marxistas'],
+                summary: 'Escritora y militante franco-peruana, autora de "La Unión Obrera", que propuso la organización internacional de la clase trabajadora antes del Manifiesto Comunista.',
+                body: '## Pionera del internacionalismo obrero\n\nTristán vinculó la emancipación de las mujeres con la de la clase obrera, afirmando que la mujer es "la proletaria del proletario". Sus viajes por Perú y Francia nutrieron una crítica temprana a la explotación y al matrimonio burgués.'
+            },
+            {
+                id: 'es-glosario-division-sexual-del-trabajo',
+                title: 'División Sexual del Trabajo',
+                author: 'Entrada de Glosario',
+                year: 2024,
+                category: 'Glossário',
+                language: 'es',
+                translator: '',
+                featured: false,
+                axes: ['TRS', 'Feminismos Marxistas', 'Tradição Teórica'],
+                summary: 'Distribución social e histórica de las tareas productivas y reproductivas según el género, que jerarquiza y desvaloriza el trabajo asignado a las mujeres.',
+                body: '## Definición\n\nLa **división sexual del trabajo** no es natural sino histórica: organiza la separación entre trabajo asalariado y trabajo doméstico no remunerado, y sostiene la acumulación capitalista mediante el trabajo de cuidado gratuito.'
+            },
+            {
+                id: 'es-castellanos-mujer-que-sabe-latin',
+                title: 'Mujer que sabe latín…',
+                author: 'Rosario Castellanos',
+                year: 1973,
+                category: 'Literatura Feminista',
+                language: 'es',
+                translator: '',
+                featured: false,
+                axes: ['Literatura Feminista', 'Crítica Literária Feminista'],
+                summary: 'Colección de ensayos de la escritora mexicana sobre la condición de las mujeres, la escritura femenina y los mitos culturales que las confinan.',
+                body: '## Escritura y condición social\n\nCastellanos examina con ironía cómo la cultura latinoamericana construye a la mujer como objeto de mito, y reivindica la escritura como forma de conocimiento y de ruptura con el lugar asignado.'
+            },
+            {
+                id: 'es-segato-guerra-contra-las-mujeres',
+                title: 'La Guerra contra las Mujeres',
+                author: 'Rita Segato',
+                year: 2016,
+                category: 'Críticas Internas',
+                language: 'es',
+                translator: '',
+                featured: false,
+                axes: ['Feminismo(s) Decoloni(ais)', 'Vertentes', 'Interseccionalidade'],
+                summary: 'Ensayo sobre las nuevas formas de violencia contra los cuerpos feminizados en América Latina y su relación con el capital, el Estado y la colonialidad.',
+                body: '## Pedagogía de la crueldad\n\nSegato analiza la violencia feminicida como lenguaje de poder en escenarios de expropiación territorial, y discute los límites de las respuestas punitivistas dentro de los propios feminismos.'
             }
         ];
+
+        const LANG_SPOTLIGHT = {
+            en: 'en-vogel-marxism-oppression-of-women',
+            es: 'es-caliban-y-la-bruja-nota'
+        };
+
+        const LANG_UI = {
+            en: {
+                gridId: 'english-entries-grid',
+                spotlight: 'Spotlight',
+                all: 'All',
+                read: 'Read',
+                readFull: 'Read full entry',
+                save: 'Save to reading list',
+                summary: 'Summary',
+                count: n => `${n} ${n === 1 ? 'entry' : 'entries'}`,
+                empty: 'No entries match your search in the English Archive.',
+                clear: 'Clear search',
+                categories: {
+                    'Autoras(es)': 'Authors',
+                    'Glossário': 'Glossary',
+                    'Tradições Teóricas e Vertentes': 'Theoretical Traditions',
+                    'Literatura Feminista': 'Feminist Literature',
+                    'Traduções': 'Translations',
+                    'Ensaios & Artigos': 'Essays & Articles',
+                    'Críticas Internas': 'Internal Critiques'
+                }
+            },
+            es: {
+                gridId: 'espanol-entries-grid',
+                spotlight: 'Destacado',
+                all: 'Todas',
+                read: 'Leer',
+                readFull: 'Leer entrada completa',
+                save: 'Guardar en la lista de lectura',
+                summary: 'Síntesis',
+                count: n => `${n} ${n === 1 ? 'entrada' : 'entradas'}`,
+                empty: 'No hay entradas que coincidan con tu búsqueda en la Sección en Español.',
+                clear: 'Limpiar búsqueda',
+                categories: {
+                    'Autoras(es)': 'Autoras',
+                    'Glossário': 'Glosario',
+                    'Tradições Teóricas e Vertentes': 'Tradiciones Teóricas',
+                    'Literatura Feminista': 'Literatura Feminista',
+                    'Traduções': 'Traducciones',
+                    'Ensaios & Artigos': 'Ensayos y Artículos',
+                    'Críticas Internas': 'Críticas Internas'
+                }
+            }
+        };
+
+        const langView = {
+            en: { search: '', category: 'all' },
+            es: { search: '', category: 'all' }
+        };
 
         const STORAGE_KEYS = {
             ENTRIES: 'acervo_feminista_entries_v3',
@@ -894,6 +1073,8 @@
             try {
                 const savedEntries = localStorage.getItem(STORAGE_KEYS.ENTRIES);
                 state.entries = savedEntries ? JSON.parse(savedEntries) : [...INITIAL_ENTRIES];
+                const knownIds = new Set(state.entries.map(e => e.id));
+                INITIAL_ENTRIES.forEach(e => { if (!knownIds.has(e.id)) state.entries.push(e); });
             } catch (e) {
                 state.entries = [...INITIAL_ENTRIES];
             }
@@ -1143,8 +1324,12 @@
             renderAll();
         }
 
-        function renderCard(entry) {
+        function renderCard(entry, uiLang) {
+            const ui = typeof uiLang === 'string' ? LANG_UI[uiLang] : null;
             const isSaved = state.readingList.includes(entry.id);
+            const categoryLabel = ui ? (ui.categories[entry.category] || entry.category) : entry.category;
+            const readLabel = ui ? ui.read : 'Ler';
+            const saveLabel = ui ? ui.save : 'Salvar na lista de leitura';
             const langLabel = entry.language === 'en' ? 'EN' : entry.language === 'es' ? 'ES' : 'PT';
             const axesHtml = (entry.axes || []).slice(0, 3).map(ax =>
                 `<span class="px-2 py-0.5 rounded-md bg-paperDark text-[11px] font-medium text-charcoal border border-plum/15">${escapeHtml(ax)}</span>`
@@ -1155,14 +1340,14 @@
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2.5">
                             <span class="text-[11px] font-mono uppercase tracking-wider font-bold text-crimson">
-                                ${escapeHtml(entry.category)}
+                                ${escapeHtml(categoryLabel)}
                             </span>
                             <div class="flex items-center gap-2">
                                 <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-plum text-paper">${langLabel} · ${entry.year || ''}</span>
                                 <button
                                     onclick="toggleBookmark('${entry.id}', event)"
                                     class="text-muted hover:text-crimson transition cursor-pointer"
-                                    aria-label="Salvar na lista de leitura"
+                                    aria-label="${saveLabel}"
                                 >
                                     <i class="${isSaved ? 'fa-solid text-crimson' : 'fa-regular'} fa-bookmark"></i>
                                 </button>
@@ -1185,7 +1370,7 @@
                     <div class="pt-3 border-t border-plum/15 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex flex-wrap gap-1">${axesHtml}</div>
                         <span class="text-xs font-mono font-semibold text-plum group-hover:text-crimson">
-                            Ler →
+                            ${readLabel} →
                         </span>
                     </div>
                 </article>
@@ -1252,22 +1437,84 @@
                 : '<p class="text-xs text-muted">Nenhuma crítica interna cadastrada ainda.</p>';
         }
 
+        function setLangSearch(lang, value) {
+            langView[lang].search = value.trim().toLowerCase();
+            renderLanguageSection(lang);
+        }
+
+        function setLangCategory(lang, category) {
+            langView[lang].category = category;
+            renderLanguageSection(lang);
+        }
+
+        function clearLangSearch(lang) {
+            langView[lang] = { search: '', category: 'all' };
+            const input = document.getElementById(`${lang}-search`);
+            if (input) input.value = '';
+            renderLanguageSection(lang);
+        }
+
+        function renderLangSpotlight(lang, entries) {
+            const ui = LANG_UI[lang];
+            const box = document.getElementById(`${lang}-spotlight`);
+            if (!box) return;
+            const pick = entries.find(e => e.id === LANG_SPOTLIGHT[lang]) || entries[0];
+            if (!pick) { box.innerHTML = ''; return; }
+
+            box.innerHTML = `
+                <article class="h-full bg-paper text-charcoal rounded-xl border-2 border-crimson p-5 shadow-[5px_5px_0px_#FF2A85] flex flex-col gap-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono uppercase tracking-widest font-bold text-crimson">
+                            <i class="fa-solid fa-star mr-1" aria-hidden="true"></i>${ui.spotlight}
+                        </span>
+                        <span class="text-[11px] font-mono text-muted">${escapeHtml(ui.categories[pick.category] || pick.category)} · ${pick.year || ''}</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold leading-snug text-balance">${escapeHtml(pick.title)}</h3>
+                    <p class="text-xs font-mono text-muted">${escapeHtml(pick.author)}</p>
+                    <p class="text-sm leading-relaxed text-charcoal/90 line-clamp-4">${escapeHtml(pick.summary)}</p>
+                    <button onclick="openReaderModal('${pick.id}')" class="mt-auto self-start inline-flex items-center gap-2 text-sm font-bold text-crimson hover:underline cursor-pointer">
+                        ${ui.readFull} <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                    </button>
+                </article>
+            `;
+        }
+
+        function renderLanguageSection(lang) {
+            const ui = LANG_UI[lang];
+            const view = langView[lang];
+            const all = state.entries.filter(e => e.language === lang);
+
+            document.getElementById(`${lang}-count-badge`).textContent = ui.count(all.length);
+            renderLangSpotlight(lang, all);
+
+            const searched = view.search
+                ? all.filter(e => [e.title, e.author, e.summary, e.translator || '', ui.categories[e.category] || e.category, ...(e.axes || [])]
+                    .join(' ').toLowerCase().includes(view.search))
+                : all;
+
+            const counts = {};
+            searched.forEach(e => { counts[e.category] = (counts[e.category] || 0) + 1; });
+            const chipClass = active => `px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer ${active ? 'bg-plum text-paper border-plum' : 'bg-paper text-charcoal border-plum/30 hover:border-crimson hover:text-crimson'}`;
+            const chips = [`<button onclick="setLangCategory('${lang}', 'all')" aria-pressed="${view.category === 'all'}" class="${chipClass(view.category === 'all')}">${ui.all} <span class="font-mono opacity-70">${searched.length}</span></button>`];
+            CATEGORIES.filter(c => counts[c]).forEach(c => {
+                const active = view.category === c;
+                chips.push(`<button onclick="setLangCategory('${lang}', '${c.replace(/'/g, "\\'")}')" aria-pressed="${active}" class="${chipClass(active)}">${escapeHtml(ui.categories[c] || c)} <span class="font-mono opacity-70">${counts[c]}</span></button>`);
+            });
+            document.getElementById(`${lang}-chips`).innerHTML = chips.join('');
+
+            const visible = view.category === 'all' ? searched : searched.filter(e => e.category === view.category);
+            const grid = document.getElementById(ui.gridId);
+            grid.innerHTML = visible.length
+                ? visible.map(e => renderCard(e, lang)).join('')
+                : `<div class="col-span-full flex flex-col items-center gap-3 text-center py-10 text-sm text-muted border-2 border-dashed border-plum/20 rounded-2xl">
+                        <p>${ui.empty}</p>
+                        <button onclick="clearLangSearch('${lang}')" class="px-3 py-1.5 rounded-lg bg-plum text-paper text-xs font-semibold hover:bg-crimson transition cursor-pointer">${ui.clear}</button>
+                   </div>`;
+        }
+
         function renderLanguageSections() {
-            const enEntries = getFilteredEntries('en');
-            const esEntries = getFilteredEntries('es');
-
-            document.getElementById('en-count-badge').textContent = `${enEntries.length} ${enEntries.length === 1 ? 'entry' : 'entries'}`;
-            document.getElementById('es-count-badge').textContent = `${esEntries.length} ${esEntries.length === 1 ? 'entrada' : 'entradas'}`;
-
-            const enGrid = document.getElementById('english-entries-grid');
-            enGrid.innerHTML = enEntries.length
-                ? enEntries.map(renderCard).join('')
-                : `<div class="col-span-full text-center py-8 text-sm text-muted">No entries match the current filter in English.</div>`;
-
-            const esGrid = document.getElementById('espanol-entries-grid');
-            esGrid.innerHTML = esEntries.length
-                ? esEntries.map(renderCard).join('')
-                : `<div class="col-span-full text-center py-8 text-sm text-muted">No hay entradas que coincidan con el filtro actual en español.</div>`;
+            renderLanguageSection('en');
+            renderLanguageSection('es');
         }
 
         function updateStats() {
@@ -1323,7 +1570,7 @@
                     ${(entry.axes || []).map(a => `<span class="px-2.5 py-1 rounded-lg bg-paperDark border border-plum/20 text-xs font-medium">${escapeHtml(a)}</span>`).join('')}
                 </div>
                 <div class="bg-paperDark/60 border-l-4 border-crimson p-4 rounded-r-xl mb-6 text-sm text-charcoal">
-                    <strong>Síntese:</strong> ${escapeHtml(entry.summary)}
+                    <strong>${LANG_UI[entry.language] ? LANG_UI[entry.language].summary : 'Síntese'}:</strong> ${escapeHtml(entry.summary)}
                 </div>
                 <div class="markdown-body text-sm sm:text-base text-charcoal">
                     ${renderMarkdownSimple(entry.body)}
