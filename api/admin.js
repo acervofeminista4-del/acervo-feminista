@@ -5,7 +5,7 @@ export default async function handler(req,res){
  if(req.method==='OPTIONS')return res.status(204).end();const user=await requireAdmin(req);if(!user)return send(res,401,{error:'Acesso administrativo não autorizado.'});
  try{
   if(req.method==='GET'){
-   if(req.query.kind==='entries')return send(res,200,{entries:await sql`SELECT id,entry_key,title,body,section,metadata,updated_at FROM public.content_entries WHERE COALESCE(metadata->>'type','entry') NOT IN ('discussion-topic','discussion-comment') ORDER BY updated_at DESC`});
+   if(req.query.kind==='entries')return send(res,200,{entries:await sql`SELECT id,entry_key,title,body,section,metadata,updated_at FROM public.content_entries WHERE COALESCE(metadata->>'type','entry') NOT IN ('discussion-topic','discussion-comment','audiovisual') ORDER BY updated_at DESC`});
    if(req.query.kind==='articles')return send(res,200,{articles:await sql`SELECT * FROM public.articles ORDER BY updated_at DESC`});
    if(req.query.kind==='files')return send(res,200,{files:await sql`SELECT * FROM public.media_assets ORDER BY uploaded_at DESC`});
    return send(res,400,{error:'Tipo de consulta inválido.'});
@@ -21,6 +21,25 @@ export default async function handler(req,res){
    const pathname=String(b.pathname||'');if(!pathname.startsWith('media/'))return send(res,400,{error:'Caminho inválido.'});
    await del(pathname).catch(e=>console.error('blob_delete_failed',e.message));
    await sql`DELETE FROM public.media_assets WHERE storage_key=${pathname}`;
+   return send(res,200,{ok:true});
+  }
+  if(b.action==='saveAudiovisual'){
+   const it=b.item||{};const title=String(it.title||'').trim().slice(0,300);const url=String(it.url||'').trim().slice(0,2000);
+   const okUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'}catch{return false}};
+   const okAsset=v=>!v||v.startsWith('/')&&!v.startsWith('//')||okUrl(v);
+   const poster=String(it.poster||'').trim().slice(0,2000);const subtitle=String(it.subtitle||'').trim().slice(0,2000);
+   if(!title||!okUrl(url))return send(res,400,{error:'Informe um título e um link de vídeo válido.'});
+   if(!okAsset(poster)||!okAsset(subtitle))return send(res,400,{error:'Link de pôster ou legenda inválido.'});
+   const CATS=['Filme / Curta','Documentário','Entrevista / Debate','Aula / Conferência','Memória / Registro histórico'];
+   const category=CATS.includes(it.category)?it.category:'Filme / Curta';
+   const key=typeof it.key==='string'&&/^av-[a-f0-9-]{36}$/.test(it.key)?it.key:'av-'+crypto.randomUUID();
+   const metadata={type:'audiovisual',url,poster,subtitle};
+   await sql`INSERT INTO public.content_entries(entry_key,title,body,section,metadata,updated_at) VALUES(${key},${title},${String(it.description||'').slice(0,4000)},${category},${JSON.stringify(metadata)}::jsonb,now()) ON CONFLICT(entry_key) DO UPDATE SET title=EXCLUDED.title,body=EXCLUDED.body,section=EXCLUDED.section,metadata=EXCLUDED.metadata,updated_at=now()`;
+   return send(res,200,{ok:true,key});
+  }
+  if(b.action==='deleteAudiovisual'){
+   const key=String(b.key||'');if(!/^av-[a-f0-9-]{36}$/.test(key))return send(res,400,{error:'Item inválido.'});
+   await sql`DELETE FROM public.content_entries WHERE entry_key=${key} AND metadata->>'type'='audiovisual'`;
    return send(res,200,{ok:true});
   }
   if(b.action==='importEntries'){
