@@ -10,7 +10,7 @@ async function createBackup(){
  for(const date of expired){for(const b of all.blobs.filter(x=>x.pathname.startsWith('backups/backup-'+date)||x.pathname.startsWith('backups/'+date+'/')))await del(b.pathname,{access:'private'});}
  return {pathname:root,mediaCopied:copied,retentionDays:365};
 }
-export default async function handler(req,res){const cron=req.headers.authorization==='Bearer '+process.env.CRON_SECRET;if(!cron){const user=await requireAdmin(req);if(!user)return res.status(401).json({error:'Não autorizado.'});}try{
+export default async function handler(req,res){const cronSecret=process.env.CRON_SECRET;const cron=!!cronSecret&&req.headers.authorization==='Bearer '+cronSecret;if(!cron){const user=await requireAdmin(req);if(!user)return res.status(401).json({error:'Não autorizado.'});}try{
  if(req.method==='GET'&&!cron){const p=await list({prefix:'backups/backup-',limit:200});return res.status(200).json({backups:p.blobs.filter(x=>x.pathname.endsWith('.json')).sort((a,b)=>new Date(b.uploadedAt)-new Date(a.uploadedAt)).map(x=>({pathname:x.pathname,size:x.size,uploadedAt:x.uploadedAt}))});}
  if(req.method!=='GET'&&req.method!=='POST')return res.status(405).end();return res.status(200).json({ok:true,...await createBackup()});
  }catch(e){console.error(e);return res.status(500).json({error:'Falha ao criar backup.'});}}

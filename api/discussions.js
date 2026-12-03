@@ -61,15 +61,23 @@ export default async function handler(req,res){try{
  let images;try{images=parseImages(b.images);}catch(e){return res.status(400).json({error:e.message});}
  if((!body&&!images.length)||body.length>10000||(!parent&&(!title||title.length>180)))return res.status(400).json({error:'Informe título (até 180 caracteres) e texto (até 10.000 caracteres) ou uma imagem.'});
  if(parent){const p=await sql`SELECT entry_key FROM public.content_entries WHERE entry_key=${parent} AND metadata->>'type'='discussion-topic' AND metadata->>'status'='approved'`;if(!p.length)return res.status(400).json({error:'Tópico não disponível.'});}
- const recent=await sql`SELECT count(*)::int AS n FROM public.content_entries WHERE metadata->>'authorId'=${user.id} AND metadata->>'type' IN ('discussion-topic','discussion-comment') AND updated_at>now()-interval '1 minute'`;
- if(recent[0].n>=5)return res.status(429).json({error:'Aguarde um minuto antes de enviar novamente.'});
  const id='discussion-'+randomUUID();
- const stored=[];
- for(const img of images){
-  const blob=await put(`media/discussions/${user.id}/${id}.${EXT[img.type]}`,img.buf,{access:'private',contentType:img.type,addRandomSuffix:true});
-  stored.push({pathname:blob.pathname,contentType:img.type,alt:img.alt});
+ const metadata={type:parent?'discussion-comment':'discussion-topic',status:images.length?'uploading':'pending',parentId:parent,authorId:user.id,authorName:String(b.authorName||'Participante').trim().slice(0,80)||'Participante',images:[]};
+ // Lock + counted insert run in one transaction so simultaneous requests cannot all pass the 5-per-minute check.
+ const [,reserved]=await sql.transaction([
+  sql`SELECT pg_advisory_xact_lock(hashtext(${'discussions:'+user.id}))`,
+  sql`INSERT INTO public.content_entries(entry_key,title,body,section,metadata,updated_at) SELECT ${id},${parent?'Comentário':title},${body},'Discussões',${JSON.stringify(metadata)}::jsonb,now() WHERE (SELECT count(*) FROM public.content_entries WHERE metadata->>'authorId'=${user.id} AND metadata->>'type' IN ('discussion-topic','discussion-comment') AND updated_at>now()-interval '1 minute')<5 RETURNING entry_key`,
+ ]);
+ if(!reserved.length)return res.status(429).json({error:'Aguarde um minuto antes de enviar novamente.'});
+ if(images.length){
+  const stored=[];
+  try{
+   for(const img of images){
+    const blob=await put(`media/discussions/${user.id}/${id}.${EXT[img.type]}`,img.buf,{access:'private',contentType:img.type,addRandomSuffix:true});
+    stored.push({pathname:blob.pathname,contentType:img.type,alt:img.alt});
+   }
+  }catch(e){await sql`DELETE FROM public.content_entries WHERE entry_key=${id}`;throw e;}
+  await sql`UPDATE public.content_entries SET metadata=metadata||${JSON.stringify({images:stored,status:'pending'})}::jsonb WHERE entry_key=${id}`;
  }
- const metadata={type:parent?'discussion-comment':'discussion-topic',status:'pending',parentId:parent,authorId:user.id,authorName:String(b.authorName||'Participante').trim().slice(0,80)||'Participante',images:stored};
- await sql`INSERT INTO public.content_entries(entry_key,title,body,section,metadata,updated_at) VALUES(${id},${parent?'Comentário':title},${body},'Discussões',${JSON.stringify(metadata)}::jsonb,now())`;
  return res.status(201).json({ok:true,id,message:'Enviado para aprovação da administradora.'});
  }catch(e){console.error(e);return res.status(500).json({error:'Discussões indisponíveis no momento.'});}}

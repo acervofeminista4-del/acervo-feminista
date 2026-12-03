@@ -2030,6 +2030,10 @@ summary: "Entrada submetida ao repositório enciclopédico."
                 .replace(/"/g, '&quot;');
         }
 
+        function jsArg(value) {
+            return escapeHtml(JSON.stringify(String(value ?? '')));
+        }
+
         function renderMarkdownSimple(md) {
             if (!md) return '<p class="text-muted italic">Texto integral não anexado a este registro.</p>';
             const lines = md.split('\n');
@@ -2072,7 +2076,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
                 const label = cat === 'all' ? 'Todas as Categorias' : cat;
                 return `
                     <button type="button"
-                        onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                        onclick="selectCategory(${jsArg(cat)})"
                         class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                             isActive
                                 ? 'bg-plum text-paper border-plum shadow-[2px_2px_0px_#FF2A85]'
@@ -2091,7 +2095,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
                 const label = ax === 'all' ? 'Todos os Eixos' : ax;
                 return `
                     <button type="button"
-                        onclick="selectAxis('${ax.replace(/'/g, "\\'")}')"
+                        onclick="selectAxis(${jsArg(ax)})"
                         class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
                             isActive
                                 ? 'bg-crimson text-paper border-crimson font-semibold'
@@ -2242,7 +2246,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
             ).join('');
 
             return `
-                <article onclick="openReaderModal('${entry.id}')" class="group bg-paper border-2 border-plum hover:border-crimson rounded-2xl p-5 shadow-[4px_4px_0px_#090507] hover:shadow-[4px_4px_0px_#FF2A85] transition flex flex-col justify-between cursor-pointer">
+                <article onclick="openReaderModal(${jsArg(entry.id)})" class="group bg-paper border-2 border-plum hover:border-crimson rounded-2xl p-5 shadow-[4px_4px_0px_#090507] hover:shadow-[4px_4px_0px_#FF2A85] transition flex flex-col justify-between cursor-pointer">
                     <div>
                         ${/^(\/api\/media\?|https:\/\/)/.test(entry.image || '') ? `<img src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.imageAlt || '')}" loading="lazy" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:2px solid #090507;margin-bottom:14px;background:#f7eaf0">` : ''}
                         <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -2252,7 +2256,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
                             <div class="flex items-center gap-2">
                                 <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-plum text-paper">${langLabel} · ${entry.year || ''}</span>
                                 <button type="button"
-                                    onclick="toggleBookmark('${entry.id}', event)"
+                                    onclick="toggleBookmark(${jsArg(entry.id)}, event)"
                                     class="text-muted hover:text-crimson transition cursor-pointer"
                                     aria-label="Salvar na lista de leitura"
                                 >
@@ -2303,7 +2307,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
                 <div class="flex flex-wrap items-center gap-2 mb-4">
                     ${(featured.axes || []).map(a => `<span class="px-2.5 py-1 rounded-lg bg-paperDark border border-plum/20 text-xs font-medium">${escapeHtml(a)}</span>`).join('')}
                 </div>
-                <button type="button" onclick="openReaderModal('${featured.id}')" class="inline-flex items-center gap-2 text-sm font-bold text-crimson hover:underline cursor-pointer">
+                <button type="button" onclick="openReaderModal(${jsArg(featured.id)})" class="inline-flex items-center gap-2 text-sm font-bold text-crimson hover:underline cursor-pointer">
                     <span>Ler texto / verbete completo</span>
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </button>
@@ -2315,9 +2319,9 @@ summary: "Entrada submetida ao repositório enciclopédico."
             const translations = state.entries.filter(e => e.category === 'Traduções').slice(0, 4);
             transBox.innerHTML = translations.length
                 ? translations.map(item => `
-                    <div onclick="openReaderModal('${item.id}')" class="py-3 first:pt-0 last:pb-0 cursor-pointer group">
+                    <div onclick="openReaderModal(${jsArg(item.id)})" class="py-3 first:pt-0 last:pb-0 cursor-pointer group">
                         <div class="flex items-center justify-between text-[11px] font-mono text-muted mb-0.5">
-                            <span>${item.language.toUpperCase()} · ${item.year}</span>
+                            <span>${String(item.language || '').toUpperCase()} · ${item.year || ''}</span>
                             <span class="text-crimson">${escapeHtml(item.author)}</span>
                         </div>
                         <h4 class="font-serif text-sm font-bold text-charcoal group-hover:text-crimson transition leading-snug">
@@ -2331,9 +2335,9 @@ summary: "Entrada submetida ao repositório enciclopédico."
             const critiques = state.entries.filter(e => e.category === 'Críticas Internas').slice(0, 4);
             critBox.innerHTML = critiques.length
                 ? critiques.map(item => `
-                    <div onclick="openReaderModal('${item.id}')" class="py-3 first:pt-0 last:pb-0 cursor-pointer group">
+                    <div onclick="openReaderModal(${jsArg(item.id)})" class="py-3 first:pt-0 last:pb-0 cursor-pointer group">
                         <div class="flex items-center justify-between text-[11px] font-mono text-muted mb-0.5">
-                            <span>${item.language.toUpperCase()} · ${item.year}</span>
+                            <span>${String(item.language || '').toUpperCase()} · ${item.year || ''}</span>
                             <span>${escapeHtml(item.author)}</span>
                         </div>
                         <h4 class="font-serif text-sm font-bold text-charcoal group-hover:text-crimson transition leading-snug">
@@ -2499,7 +2503,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
             if (!entry) return;
             currentReaderEntryId = id;
 
-            document.getElementById('reader-category-badge').textContent = `${entry.category} · ${entry.language.toUpperCase()} · ${entry.year || ''}`;
+            document.getElementById('reader-category-badge').textContent = `${entry.category} · ${String(entry.language || '').toUpperCase()} · ${entry.year || ''}`;
             document.getElementById('reader-content').innerHTML = `
                 <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-charcoal mb-2">${escapeHtml(entry.title)}</h2>
                 <p class="text-xs sm:text-sm font-mono text-muted mb-4">
@@ -2533,7 +2537,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
                 return `
                     <button
                         type="button"
-                        onclick="toggleFormAxis('${ax.replace(/'/g, "\\'")}')"
+                        onclick="toggleFormAxis(${jsArg(ax)})"
                         class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
                             active
                                 ? 'bg-crimson text-paper border-crimson font-semibold'
@@ -2670,7 +2674,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
 
         function openPrefilledGithubIssue() {
             const entry = collectFormData();
-            const issueTitle = encodeURIComponent(`[Indexação ${entry.language.toUpperCase()}] ${entry.title} (${entry.category})`);
+            const issueTitle = encodeURIComponent(`[Indexação ${String(entry.language || '').toUpperCase()}] ${entry.title} (${entry.category})`);
             const issueBody = encodeURIComponent(
                 `### Dados da Entrada\n- **Título:** ${entry.title}\n- **Autora(e):** ${entry.author}\n- **Ano:** ${entry.year}\n- **Categoria:** ${entry.category}\n- **Idioma:** ${entry.language}\n- **Tradução:** ${entry.translator || 'N/A'}\n- **Eixos Temáticos:** ${(entry.axes || []).join(', ')}\n- **Síntese:** ${entry.summary}\n\n### JSON\n\`\`\`json\n${JSON.stringify(entry, null, 2)}\n\`\`\``
             );
