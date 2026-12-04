@@ -1353,8 +1353,9 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
 .ex-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.3rem}
 .ex-lead{font-size:.9rem;color:rgba(255,244,249,.75);margin-top:.35rem;max-width:62ch;line-height:1.55}
 .ex-form{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:stretch}
-.ex-tabs{display:flex;border:1px solid rgba(255,244,249,.3);border-radius:.4rem;overflow:hidden}
-.ex-tab{padding:.6rem 1rem;font-weight:700;font-size:.9rem;background:transparent;color:#FFF4F9;cursor:pointer;border:0}
+.ex-tabs{display:flex;flex-wrap:wrap;width:100%;max-width:100%;border:1px solid rgba(255,244,249,.3);border-radius:.4rem;overflow:hidden}
+.ex-tab{flex:1 1 auto;white-space:nowrap;padding:.6rem .6rem;font-weight:700;font-size:.9rem;background:transparent;color:#FFF4F9;cursor:pointer;border:0}
+@media(min-width:640px){.ex-tabs{width:auto}.ex-tab{flex:0 0 auto}}
 .ex-tab[aria-pressed=true]{background:#FF7EB6;color:#090507}
 .ex-tab:focus-visible,.ex-input:focus-visible,.ex-select:focus-visible,.ex-card a:focus-visible,.ex-card button:focus-visible{outline:3px solid #FF7EB6;outline-offset:2px}
 .ex-input,.ex-select{padding:.6rem .8rem;border-radius:.4rem;border:1px solid rgba(255,244,249,.3);background:#090507;color:#FFF4F9;font-size:.95rem}
@@ -1503,11 +1504,14 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
             <div id="av-library" class="nf-rows"></div>
 <section id="av-external" class="ex" aria-labelledby="ex-title">
   <h3 id="ex-title" class="ex-title">Buscar em acervos abertos</h3>
-  <p class="ex-lead">Pesquise imagens, vídeos e registros sonoros na Europeana e no Flickr, veja em galeria com crédito e licença e salve no catálogo.</p>
+  <p class="ex-lead">Pesquise imagens, vídeos e registros sonoros na Europeana, no Flickr, no Internet Archive, no Arquivo Nacional e no Wikimedia Commons, veja em galeria com crédito e licença e salve no catálogo.</p>
   <form id="ex-form" class="ex-form" role="search">
     <div class="ex-tabs" role="group" aria-label="Acervo">
       <button type="button" class="ex-tab" data-src="europeana" aria-pressed="true">Europeana</button>
       <button type="button" class="ex-tab" data-src="flickr" aria-pressed="false">Flickr</button>
+      <button type="button" class="ex-tab" data-src="internetarchive" aria-pressed="false">Internet Archive</button>
+      <button type="button" class="ex-tab" data-src="arquivonacional" aria-pressed="false">Arquivo Nacional</button>
+ <button type="button" class="ex-tab" data-src="wikimedia" aria-pressed="false">Wikimedia Commons</button>
     </div>
     <label class="sr-only" for="ex-q">Termo de busca</label>
     <input id="ex-q" class="ex-input" type="search" maxlength="120" placeholder="Ex.: greve de mulheres, sufragistas, feminismo negro" autocomplete="off" required>
@@ -2951,6 +2955,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  }
  let galleryState=null;
  function openGallery(item,index){const dlg=$('av-gallery');if(!dlg)return;galleryState={item,index};renderGallery();if(!dlg.open)dlg.showModal();dlg.querySelector('.gl-next')?.focus()}
+ window.openGallery=openGallery;
  function renderGallery(){const {item,index}=galleryState;const im=item.images[index];const dlg=$('av-gallery');
   $('gl-title').textContent=item.title;$('gl-count').textContent='Imagem '+(index+1)+' de '+item.images.length;
   const img=$('gl-img');img.src=im.src;img.alt=im.alt||'';if(im.width){img.width=im.width;img.height=im.height}else{img.removeAttribute('width');img.removeAttribute('height')}

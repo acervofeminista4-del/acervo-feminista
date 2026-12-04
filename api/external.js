@@ -142,17 +142,106 @@ async function searchFlickr(q, page) {
   return { total: items.length, items, licensed: false };
 }
 
+const IA_TYPES = { IMAGE: 'image', VIDEO: 'movies', SOUND: 'audio' };
+const IA_TYPE_LABELS = { image: 'IMAGE', movies: 'VIDEO', audio: 'SOUND' };
+
+async function searchInternetArchive(q, page, type) {
+  const terms = q.replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  if (!terms) return { total: 0, items: [] };
+  const media = IA_TYPES[type] ? `mediatype:(${IA_TYPES[type]})` : 'mediatype:(image OR movies OR audio)';
+  const params = new URLSearchParams({ q: `(${terms}) AND ${media}`, rows: '12', page: String(page), output: 'json' });
+  for (const f of ['identifier', 'title', 'creator', 'licenseurl', 'mediatype']) params.append('fl[]', f);
+  const data = await getJson('https://archive.org/advancedsearch.php?' + params);
+  const items = (data.response?.docs || [])
+    .filter((d) => /^[A-Za-z0-9._-]+$/.test(String(d.identifier || '')))
+    .map((d) => {
+      const id = String(d.identifier);
+      const thumb = `https://archive.org/services/img/${id}`;
+      return {
+        id,
+        title: clean(first(d.title) || id, 220),
+        thumb,
+        image: thumb,
+        link: `https://archive.org/details/${id}`,
+        creator: clean(first(d.creator), 160),
+        institution: 'Internet Archive',
+        rights: rightsLabel(first(d.licenseurl)),
+        rightsUrl: httpsOnly(first(d.licenseurl)),
+        type: IA_TYPE_LABELS[d.mediatype] || 'IMAGE',
+      };
+    });
+  return { total: Number(data.response?.numFound) || items.length, items };
+}
+
+// O portal do Arquivo Nacional (DIBRARQ/SIAN) exige captcha para consultas automatizadas;
+// as imagens do acervo estão publicadas no Wikimedia Commons, que tem API aberta.
+const searchArquivoNacional = (q, page, type) =>
+  searchCommons(q, page, type, { scope: ' deepcat:"Arquivo Nacional (Brazil)"', institution: 'Arquivo Nacional (via Wikimedia Commons)' });
+
+const searchWikimedia = (q, page, type) => searchCommons(q, page, type, { scope: '', institution: 'Wikimedia Commons' });
+
+async function searchCommons(q, page, type, { scope, institution }) {
+  if (type === 'VIDEO' || type === 'SOUND') return { total: 0, items: [] };
+  const offset = (page - 1) * 12;
+  const params = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    generator: 'search',
+    gsrsearch: `${q.replace(/["\\]/g, ' ')}${scope} filetype:bitmap`,
+    gsrnamespace: '6',
+    gsrlimit: '12',
+    gsroffset: String(offset),
+    prop: 'imageinfo',
+    iiprop: 'url|extmetadata',
+    iiurlwidth: '640',
+    origin: '*',
+  });
+  const data = await getJson('https://commons.wikimedia.org/w/api.php?' + params);
+  const pages = Object.values(data.query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+  const items = pages
+    .map((p) => {
+      const info = p.imageinfo?.[0];
+      const meta = info?.extmetadata || {};
+      const thumb = httpsOnly(info?.thumburl);
+      if (!thumb || !/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(thumb)) return null;
+      const name = String(p.title || '').replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '');
+      return {
+        id: String(p.pageid),
+        title: clean(meta.ObjectName?.value || name, 220),
+        thumb,
+        image: thumb.replace(/\/(?:page\d+-)?\d+px-/, (m) => m.replace(/\d+px-/, '1280px-')),
+        link: `https://commons.wikimedia.org/wiki/${encodeURIComponent(String(p.title).replace(/ /g, '_')).replace(/%3A/g, ':')}`,
+        creator: /^(unknown|desconhecid)/i.test(clean(meta.Artist?.value)) ? '' : clean(meta.Artist?.value, 160),
+        institution,
+        rights: clean(meta.LicenseShortName?.value, 60),
+        rightsUrl: httpsOnly(meta.LicenseUrl?.value),
+        type: 'IMAGE',
+      };
+    })
+    .filter(Boolean);
+  const total = data.continue ? offset + items.length + 1 : offset + items.length;
+  return { total, items };
+}
+
+const PROVIDERS = { europeana: 'Europeana', flickr: 'Flickr', internetarchive: 'Internet Archive', arquivonacional: 'Arquivo Nacional', wikimedia: 'Wikimedia Commons' };
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Método não permitido.' });
   const src = String(req.query.src || '');
   const q = String(req.query.q || '').trim().replace(/\s+/g, ' ').toLowerCase().slice(0, 120);
   const page = Math.min(Math.max(parseInt(req.query.page, 10) || 1, 1), 50);
-  if (!['europeana', 'flickr'].includes(src)) return res.status(400).json({ error: 'Fonte inválida.' });
+  if (!Object.hasOwn(PROVIDERS, src)) return res.status(400).json({ error: 'Fonte inválida.' });
   if (q.length < 2) return res.status(400).json({ error: 'Digite ao menos 2 caracteres para buscar.' });
+  const type = String(req.query.type || '').toUpperCase();
   try {
-    const result = src === 'europeana' ? await searchEuropeana(q, page, String(req.query.type || '').toUpperCase()) : await searchFlickr(q, page);
+    const result =
+      src === 'europeana' ? await searchEuropeana(q, page, type)
+      : src === 'flickr' ? await searchFlickr(q, page)
+      : src === 'internetarchive' ? await searchInternetArchive(q, page, type)
+      : src === 'wikimedia' ? await searchWikimedia(q, page, type)
+      : await searchArquivoNacional(q, page, type);
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
-    return res.status(200).json({ provider: src === 'europeana' ? 'Europeana' : 'Flickr', query: q, page, ...result });
+    return res.status(200).json({ provider: PROVIDERS[src], query: q, page, ...result });
   } catch (e) {
     return res.status(502).json({ error: 'Não foi possível consultar o acervo agora. Tente novamente em instantes.' });
   }
