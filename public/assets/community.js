@@ -235,7 +235,7 @@ const firstVisit=localStorage.getItem(SEEN_KEY)===null;
 let seen={};try{seen=JSON.parse(localStorage.getItem(SEEN_KEY)||'{}')||{};}catch{seen={};}
 const saveSeen=()=>localStorage.setItem(SEEN_KEY,JSON.stringify(seen));
 
-async function api(body){const t=await auth.token();if(!t.data?.token)throw Error('Entre para participar.');const r=await fetch('/api/discussions',{method:body?'POST':'GET',headers:{Authorization:'Bearer '+t.data.token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'Operação indisponível.');return d;}
+async function api(body){const t=await auth.token();if(!t.data?.token)throw Error('Entre para participar.');const r=await fetch('/api/discussions',{method:body?'POST':'GET',headers:{Authorization:'Bearer '+t.data.token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json().catch(()=>({}));if(r.status===413)throw Error('As imagens somam mais do que o permitido. Envie menos imagens ou imagens menores.');if(!r.ok)throw Error(d.error||'Operação indisponível.');return d;}
 function button(label,fn,props={}){const b=el('button',{type:'button',textContent:label,...props});b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){status(e.message);}finally{b.disabled=false;}};return b;}
 function iconButton(icon,label,fn,props={}){const b=el('button',{type:'button',ariaLabel:label,title:label,...props});b.innerHTML='<i class="fa-solid fa-'+icon+'" aria-hidden="true"></i>';b.onclick=async()=>{try{await fn();}catch(e){status(e.message);}};return b;}
 const publicName=()=>$('cm-name').value.trim()||'Participante';
@@ -244,7 +244,7 @@ const commentsOf=id=>data.items.filter(x=>x.parentId===id).sort((a,b)=>new Date(
 const view=(...nodes)=>$('cm-view').replaceChildren(...nodes);
 const closeSide=()=>$('cm-app').classList.remove('side-open');
 
-const MAX_IMAGES=4;const MAX_DIM=1600;const MAX_BYTES=1.5*1024*1024;
+const MAX_IMAGES=4;const MAX_DIM=1600;const MAX_BYTES=0.75*1024*1024;
 const readDataURL=blob=>new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>fail(Error('Não foi possível ler a imagem.'));r.readAsDataURL(blob);});
 async function prepareImage(file){
  if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw Error('Use imagens JPG, PNG, WebP ou GIF.');
@@ -422,7 +422,7 @@ function authMessage(error){const m=String(error?.message||error||'').toLowerCas
  return error?.message||'Não foi possível concluir. Tente novamente.';}
 function renderLogin(){me=null;current=null;mode='login';rendered.id=null;$('cm-user').hidden=true;renderChannels();setHeader('entrar','Login necessário para participar');
  const form=el('form',{className:'cm-card'});form.innerHTML='<h4>Entre para conversar</h4><p>Use sua conta do Acervo Feminista ou crie uma nova.</p><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="password" type="password" autocomplete="current-password" required minlength="10"></label>';
- const signup=button('Criar conta',async()=>{if(!form.reportValidity())return;const f=Object.fromEntries(new FormData(form));const r=await auth.signUp.email({...f,name:f.email.split('@')[0]});if(r.error)throw Error(authMessage(r.error));await fetch('/api/verify-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email})}).catch(()=>{});const login=await auth.signIn.email({email:f.email,password:f.password});if(login.error){status('Conta criada. Use Entrar para continuar.');return;}status('Conta criada. Bem-vinda!');await start();},{className:'cm-btn ghost'});
+ const signup=button('Criar conta',async()=>{if(!form.reportValidity())return;const f=Object.fromEntries(new FormData(form));const r=await auth.signUp.email({...f,name:f.email.split('@')[0]});if(r.error)throw Error(authMessage(r.error));await fetch('/api/verify-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email,password:f.password})}).catch(()=>{});const login=await auth.signIn.email({email:f.email,password:f.password});if(login.error){status('Conta criada. Use Entrar para continuar.');return;}status('Conta criada. Bem-vinda!');await start();},{className:'cm-btn ghost'});
  form.append(el('div',{className:'cm-row'},el('button',{type:'submit',className:'cm-btn',textContent:'Entrar'}),signup));
  form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const f=Object.fromEntries(new FormData(form));const r=await auth.signIn.email(f);if(r.error)throw Error(authMessage(r.error));status('Login realizado.');await start();}catch(err){status(authMessage(err));}finally{b.disabled=false;}};
  view(el('div',{className:'cm-center'},form));}

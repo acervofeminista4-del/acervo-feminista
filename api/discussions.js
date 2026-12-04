@@ -4,7 +4,7 @@ import {put,get,del} from '@vercel/blob';
 import {sql,requireUser,requireAdmin} from '../lib/auth.js';
 
 const MAX_IMAGES=4;
-const MAX_IMAGE_BYTES=1.5*1024*1024;
+const MAX_IMAGE_BYTES=0.75*1024*1024;
 const SIGNATURES={'image/jpeg':[[0xff,0xd8,0xff]],'image/png':[[0x89,0x50,0x4e,0x47]],'image/gif':[[0x47,0x49,0x46,0x38]],'image/webp':[[0x52,0x49,0x46,0x46]]};
 const EXT={'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp'};
 const REACTIONS=['apoio','ideia','forca'];
@@ -24,7 +24,7 @@ function parseImages(list){
   const m=/^data:image\/[a-z+]+;base64,([A-Za-z0-9+/=]+)$/.exec(String(item?.data||''));
   if(!m)throw new Error('Imagem inválida.');
   const buf=Buffer.from(m[1],'base64');
-  if(!buf.length||buf.length>MAX_IMAGE_BYTES)throw new Error('Cada imagem deve ter até 1,5 MB.');
+  if(!buf.length||buf.length>MAX_IMAGE_BYTES)throw new Error('Cada imagem deve ter até 750 KB.');
   const type=detectType(buf);
   if(!type)throw new Error('Use imagens JPG, PNG, WebP ou GIF.');
   return {buf,type,alt:String(item?.alt||'').trim().slice(0,300)};
