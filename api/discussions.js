@@ -44,7 +44,7 @@ async function serveImage(req,res){
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('Content-Security-Policy',"default-src 'none'; sandbox");
  res.setHeader('Content-Disposition','inline');
- res.setHeader('Cache-Control',approved?'public, max-age=3600, s-maxage=86400':'private, no-store');
+ res.setHeader('Cache-Control',approved?'public, max-age=300, s-maxage=300':'private, no-store');
  Readable.fromWeb(blob.stream).pipe(res);
 }
 

@@ -29,7 +29,7 @@ export default async function handler(req,res){
   const stamp=pathname.split('/').pop().replace(/^backup-/,'').replace(/\.json$/,'');
   let missing=0;
   for(const x of mediaAssets){
-   const stored=await get('backups/'+stamp+'/media/'+x.storage_key,{access:'private'});
+   const stored=await get('backups/media/'+x.storage_key,{access:'private'}).catch(()=>null)||await get('backups/'+stamp+'/media/'+x.storage_key,{access:'private'}).catch(()=>null);
    if(stored){await put(x.storage_key,stored.stream,{access:'private',addRandomSuffix:false,allowOverwrite:true,contentType:x.content_type||'application/octet-stream'});continue;}
    const copy=await readMirror(x.storage_key);
    if(copy)await put(x.storage_key,copy.buffer,{access:'private',addRandomSuffix:false,allowOverwrite:true,contentType:x.content_type||copy.contentType});

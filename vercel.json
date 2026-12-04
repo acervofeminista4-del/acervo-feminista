@@ -5,6 +5,11 @@
       "schedule": "0 6 * * *"
     }
   ],
+  "functions": {
+    "api/backup.js": {
+      "maxDuration": 300
+    }
+  },
   "framework": null,
   "buildCommand": "",
   "installCommand": "npm install",
