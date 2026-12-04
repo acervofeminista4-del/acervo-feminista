@@ -37,6 +37,7 @@ const strip = (html) => html
   .replace(/<!--seo-head:start-->[\s\S]*?<!--seo-head:end-->/g, '')
   .replace(/<!--seo-banner:start-->[\s\S]*?<!--seo-banner:end-->/g, '')
   .replace(/<!--seo-map:start-->[\s\S]*?<!--seo-map:end-->/g, '')
+  .replace(/<script src="\/assets\/routes\.js" defer><\/script>/g, '')
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '');
 
 function sitemapNav() {
@@ -57,7 +58,7 @@ function banner(r, entries) {
   const list = entries.length
     ? `<ul style="margin:12px 0 0;padding-left:20px;columns:2 320px">${entries.slice(0, 40).map((e) => `<li>${esc(e.title)}${e.author ? ` — ${esc(e.author)}` : ''}${e.year ? ` (${esc(e.year)})` : ''}</li>`).join('')}</ul>`
     : '';
-  return `<!--seo-banner:start--><div id="rota-atual" style="background:#fff4f9;border-bottom:2px solid #090507;padding:16px 24px"><div style="max-width:1200px;margin:0 auto"><nav aria-label="Trilha de navegação" style="display:flex;flex-wrap:wrap;gap:8px">${crumbs.join('<span aria-hidden="true">›</span>')}</nav><h2 style="margin:8px 0 4px;font-weight:700">${esc(r.label)}</h2><p style="margin:0;max-width:75ch">${esc(r.description)}</p>${list}</div></div><!--seo-banner:end-->`;
+  return `<!--seo-banner:start--><div id="rota-atual" style="background:#fff4f9;border-bottom:2px solid #090507;padding:16px 24px"><div style="max-width:1200px;margin:0 auto"><nav aria-label="Trilha de navegação" style="display:flex;flex-wrap:wrap;gap:8px">${crumbs.join('<span aria-hidden="true">›</span>')}</nav><h1 style="margin:8px 0 4px;font-weight:700;font-size:1.5em">${esc(r.label)}</h1><p style="margin:0;max-width:75ch">${esc(r.description)}</p>${list}</div></div><!--seo-banner:end-->`;
 }
 
 const ORG_ID = SITE + '/#org';
@@ -186,6 +187,9 @@ const clientSource = await readFile(path.join(root, 'scripts', 'routes-client.js
 const clientRoutes = ROUTES.map((r) => ({ path: routePath(r), kind: r.kind, slug: r.slug, label: r.label, title: titleOf(r), description: r.description, category: r.category, axis: r.axis, avCategory: r.avCategory, target: r.target, parent: r.parent }));
 await writeFile(path.join(publicDir, 'assets', 'routes.js'), `window.__ACERVO_ROUTES=${JSON.stringify(clientRoutes)};\n${clientSource}`);
 
+// Nas páginas de rota o título principal é o do banner; a entrada em destaque, renderizada por JS, vira h2.
+const DEMOTE_FEATURED_H1 = `<script>(function(){function d(){var b=document.getElementById('featured-entry-box');if(!b)return;var h=b.querySelector('h1');if(!h)return;var n=document.createElement('h2');n.className=h.className;n.innerHTML=h.innerHTML;h.replaceWith(n)}function s(){var b=document.getElementById('featured-entry-box');if(!b)return false;d();new MutationObserver(d).observe(b,{childList:true});return true}if(!s())document.addEventListener('DOMContentLoaded',s)})();</script>`;
+
 const baseHtml = strip(await readFile(path.join(publicDir, 'index.html'), 'utf8'));
 const allEntries = await loadEntries();
 
@@ -199,6 +203,7 @@ for (const r of ROUTES) {
   const entries = entriesFor(r, allEntries);
   let html = applyMeta(baseHtml, r);
   html = injectHead(html, `<script type="application/ld+json">${jsonLd(routeGraph(r, entries))}</script><script>window.__ACERVO_ROUTE=${JSON.stringify({ path: routePath(r) })}</script>`);
+  html = injectBeforeLastBody(html, DEMOTE_FEATURED_H1);
   html = html.replace(/(<section id="topo")/, `${banner(r, entries)}$1`);
   html = injectBeforeLastBody(html, `${sitemapNav()}<script src="/assets/routes.js" defer></script>`);
   const dir = path.join(publicDir, r.kind, r.slug);

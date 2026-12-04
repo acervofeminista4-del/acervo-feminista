@@ -49,7 +49,7 @@ export const ROUTES = [
   },
   {
     kind: 'secao', slug: 'biblioteca', label: 'Biblioteca', target: 'section-biblioteca',
-    description: 'Biblioteca digital de livros em PDF, EPUB e AZW3 com busca e filtros por formato, idioma e categoria, para leitura online ou download.',
+    description: 'Biblioteca digital de livros em PDF, EPUB, AZW3 e MOBI com busca e filtros por formato, idioma e categoria, para leitura online ou download.',
   },
   {
     kind: 'secao', slug: 'busca-integrada', label: 'Busca integrada', target: 'external-search',
