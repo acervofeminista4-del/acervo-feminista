@@ -223,7 +223,133 @@ async function searchCommons(q, page, type, { scope, institution }) {
   return { total, items };
 }
 
-const PROVIDERS = { europeana: 'Europeana', flickr: 'Flickr', internetarchive: 'Internet Archive', arquivonacional: 'Arquivo Nacional', wikimedia: 'Wikimedia Commons' };
+const OPENVERSE_LICENSES = { cc0: 'CC0', pdm: 'Domínio público' };
+
+async function searchOpenverse(q, page, type) {
+  if (type === 'VIDEO' || type === 'SOUND') return { total: 0, items: [] };
+  const params = new URLSearchParams({ q, page: String(page), page_size: '12', mature: 'false' });
+  const data = await getJson('https://api.openverse.org/v1/images/?' + params);
+  const items = (data.results || [])
+    .map((p) => {
+      const lic = String(p.license || '').toLowerCase();
+      const rights = OPENVERSE_LICENSES[lic] || (lic ? `CC ${lic.toUpperCase()} ${p.license_version || ''}`.trim() : '');
+      return {
+        id: String(p.id),
+        title: clean(p.title || 'Sem título', 220),
+        thumb: httpsOnly(p.thumbnail) || httpsOnly(p.url),
+        image: httpsOnly(p.url) || httpsOnly(p.thumbnail),
+        link: httpsOnly(p.foreign_landing_url) || httpsOnly(p.url),
+        creator: clean(p.creator, 160),
+        institution: 'Openverse' + (p.source ? ' · ' + clean(p.source, 40) : ''),
+        rights,
+        rightsUrl: httpsOnly(p.license_url),
+        type: 'IMAGE',
+      };
+    })
+    .filter((it) => it.thumb && it.link);
+  return { total: Number(data.result_count) || items.length, items };
+}
+
+const q64 = (s) => encodeURIComponent(s);
+const LINK_OUT = {
+  pixabay: (q) => `https://pixabay.com/pt/images/search/${q64(q)}/`,
+  unsplash: (q) => `https://unsplash.com/s/photos/${q64(q.replace(/\s+/g, '-'))}`,
+  pexels: (q) => `https://www.pexels.com/pt-br/procurar/${q64(q)}/`,
+  dominiopublico: (q) => `https://www.dominiopublico.gov.br/pesquisa/PesquisaObraForm.jsp?ds_titulo=${q64(q)}`,
+  google: (q) => `https://www.google.com/search?tbm=isch&hl=pt-BR&tbs=sur:fmc&q=${q64(q)}`,
+};
+
+// Fontes sem API pública utilizável: o portal exige captcha/Cloudflare (Domínio Público) ou
+// a API oficial foi descontinuada (Google Imagens). Entregamos o link da busca já preenchida.
+const linkOnly = (src) => (q) => ({ total: 0, items: [], linkOut: LINK_OUT[src](q) });
+
+async function searchPixabay(q, page, type) {
+  const key = process.env.PIXABAY_API_KEY;
+  if (!key) return { total: 0, items: [], linkOut: LINK_OUT.pixabay(q), needsKey: true };
+  if (type === 'VIDEO' || type === 'SOUND') return { total: 0, items: [] };
+  const params = new URLSearchParams({ key, q, lang: 'pt', per_page: '12', page: String(page), safesearch: 'true' });
+  const data = await getJson('https://pixabay.com/api/?' + params);
+  const items = (data.hits || [])
+    .map((p) => ({
+      id: String(p.id),
+      title: clean(String(p.tags || 'Sem título').replace(/,\s*/g, ', '), 220),
+      thumb: httpsOnly(p.webformatURL),
+      image: httpsOnly(p.largeImageURL) || httpsOnly(p.webformatURL),
+      link: httpsOnly(p.pageURL),
+      creator: clean(p.user, 160),
+      institution: 'Pixabay',
+      rights: 'Licença Pixabay (uso livre)',
+      rightsUrl: 'https://pixabay.com/pt/service/license-summary/',
+      type: 'IMAGE',
+    }))
+    .filter((it) => it.thumb && it.link);
+  return { total: Number(data.totalHits) || items.length, items };
+}
+
+async function searchPexels(q, page, type) {
+  const key = process.env.PEXELS_API_KEY;
+  if (!key) return { total: 0, items: [], linkOut: LINK_OUT.pexels(q), needsKey: true };
+  if (type === 'VIDEO' || type === 'SOUND') return { total: 0, items: [] };
+  const params = new URLSearchParams({ query: q, locale: 'pt-BR', per_page: '12', page: String(page) });
+  const r = await fetch('https://api.pexels.com/v1/search?' + params, { signal: AbortSignal.timeout(9000), headers: { Authorization: key } });
+  if (!r.ok) throw new Error('pexels ' + r.status);
+  const data = await r.json();
+  const items = (data.photos || [])
+    .map((p) => ({
+      id: String(p.id),
+      title: clean(p.alt || 'Sem título', 220),
+      thumb: httpsOnly(p.src?.medium),
+      image: httpsOnly(p.src?.large2x) || httpsOnly(p.src?.large),
+      link: httpsOnly(p.url),
+      creator: clean(p.photographer, 160),
+      institution: 'Pexels',
+      rights: 'Licença Pexels (uso livre)',
+      rightsUrl: 'https://www.pexels.com/pt-br/license/',
+      type: 'IMAGE',
+    }))
+    .filter((it) => it.thumb && it.link);
+  return { total: Number(data.total_results) || items.length, items };
+}
+
+async function searchUnsplash(q, page, type) {
+  const key = process.env.UNSPLASH_ACCESS_KEY;
+  if (!key) return { total: 0, items: [], linkOut: LINK_OUT.unsplash(q), needsKey: true };
+  if (type === 'VIDEO' || type === 'SOUND') return { total: 0, items: [] };
+  const params = new URLSearchParams({ query: q, per_page: '12', page: String(page), content_filter: 'high' });
+  const r = await fetch('https://api.unsplash.com/search/photos?' + params, { signal: AbortSignal.timeout(9000), headers: { Authorization: 'Client-ID ' + key, 'Accept-Version': 'v1' } });
+  if (!r.ok) throw new Error('unsplash ' + r.status);
+  const data = await r.json();
+  const utm = '?utm_source=acervo_feminista&utm_medium=referral';
+  const items = (data.results || [])
+    .map((p) => ({
+      id: String(p.id),
+      title: clean(p.description || p.alt_description || 'Sem título', 220),
+      thumb: httpsOnly(p.urls?.small),
+      image: httpsOnly(p.urls?.regular),
+      link: httpsOnly((p.links?.html || '') + utm),
+      creator: clean(p.user?.name, 160),
+      institution: 'Unsplash',
+      rights: 'Licença Unsplash (uso livre)',
+      rightsUrl: 'https://unsplash.com/license',
+      type: 'IMAGE',
+    }))
+    .filter((it) => it.thumb && it.link);
+  return { total: Number(data.total) || items.length, items };
+}
+
+const PROVIDERS = {
+  europeana: 'Europeana',
+  flickr: 'Flickr',
+  internetarchive: 'Internet Archive',
+  arquivonacional: 'Arquivo Nacional',
+  wikimedia: 'Wikimedia Commons',
+  openverse: 'Openverse',
+  pixabay: 'Pixabay',
+  unsplash: 'Unsplash',
+  pexels: 'Pexels',
+  dominiopublico: 'Domínio Público',
+  google: 'Google Imagens',
+};
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Método não permitido.' });
@@ -239,6 +365,11 @@ export default async function handler(req, res) {
       : src === 'flickr' ? await searchFlickr(q, page)
       : src === 'internetarchive' ? await searchInternetArchive(q, page, type)
       : src === 'wikimedia' ? await searchWikimedia(q, page, type)
+      : src === 'openverse' ? await searchOpenverse(q, page, type)
+      : src === 'pixabay' ? await searchPixabay(q, page, type)
+      : src === 'pexels' ? await searchPexels(q, page, type)
+      : src === 'unsplash' ? await searchUnsplash(q, page, type)
+      : src === 'dominiopublico' || src === 'google' ? linkOnly(src)(q)
       : await searchArquivoNacional(q, page, type);
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
     return res.status(200).json({ provider: PROVIDERS[src], query: q, page, ...result });

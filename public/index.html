@@ -1504,14 +1504,20 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
             <div id="av-library" class="nf-rows"></div>
 <section id="av-external" class="ex" aria-labelledby="ex-title">
   <h3 id="ex-title" class="ex-title">Buscar em acervos abertos</h3>
-  <p class="ex-lead">Pesquise imagens, vídeos e registros sonoros na Europeana, no Flickr, no Internet Archive, no Arquivo Nacional e no Wikimedia Commons, veja em galeria com crédito e licença e salve no catálogo.</p>
+  <p class="ex-lead">Pesquise imagens, vídeos e registros sonoros na Europeana, no Flickr, no Internet Archive, no Arquivo Nacional, no Wikimedia Commons, no Openverse, no Pixabay, no Unsplash, no Pexels, no Domínio Público e no Google Imagens. Veja em galeria com crédito e licença, baixe as imagens e salve no catálogo.</p>
   <form id="ex-form" class="ex-form" role="search">
     <div class="ex-tabs" role="group" aria-label="Acervo">
       <button type="button" class="ex-tab" data-src="europeana" aria-pressed="true">Europeana</button>
       <button type="button" class="ex-tab" data-src="flickr" aria-pressed="false">Flickr</button>
       <button type="button" class="ex-tab" data-src="internetarchive" aria-pressed="false">Internet Archive</button>
       <button type="button" class="ex-tab" data-src="arquivonacional" aria-pressed="false">Arquivo Nacional</button>
- <button type="button" class="ex-tab" data-src="wikimedia" aria-pressed="false">Wikimedia Commons</button>
+      <button type="button" class="ex-tab" data-src="wikimedia" aria-pressed="false">Wikimedia Commons</button>
+      <button type="button" class="ex-tab" data-src="openverse" aria-pressed="false">Openverse</button>
+      <button type="button" class="ex-tab" data-src="pixabay" aria-pressed="false">Pixabay</button>
+      <button type="button" class="ex-tab" data-src="unsplash" aria-pressed="false">Unsplash</button>
+      <button type="button" class="ex-tab" data-src="pexels" aria-pressed="false">Pexels</button>
+      <button type="button" class="ex-tab" data-src="dominiopublico" aria-pressed="false">Domínio Público</button>
+      <button type="button" class="ex-tab" data-src="google" aria-pressed="false">Google Imagens</button>
     </div>
     <label class="sr-only" for="ex-q">Termo de busca</label>
     <input id="ex-q" class="ex-input" type="search" maxlength="120" placeholder="Ex.: greve de mulheres, sufragistas, feminismo negro" autocomplete="off" required>
@@ -1530,7 +1536,7 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
 </section>
 <dialog id="av-gallery" class="gl-dialog" aria-labelledby="gl-title"><div class="gl-head"><div><h3 id="gl-title" class="gl-heading"></h3><p id="gl-count" class="gl-count" aria-live="polite"></p></div><button type="button" class="gl-close nf-btn nf-btn-ghost"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Fechar</span></button></div>
 <figure class="gl-figure"><button type="button" class="gl-prev gl-nav" aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><img id="gl-img" alt="" decoding="async"><button type="button" class="gl-next gl-nav" aria-label="Próxima imagem"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button><figcaption id="gl-caption" class="gl-caption"></figcaption></figure>
-<div class="gl-foot"><a id="gl-original" class="gl-original" target="_blank" rel="noopener"></a><span class="gl-hint">Use as setas do teclado para navegar</span></div><div id="gl-strip" class="gl-strip" role="group" aria-label="Miniaturas"></div></dialog>
+<div class="gl-foot"><a id="gl-original" class="gl-original" target="_blank" rel="noopener"></a><button type="button" id="gl-download" class="gl-original" style="background:none;border:0;cursor:pointer"><i class="fa-solid fa-download" aria-hidden="true"></i> Baixar imagem</button><span class="gl-hint">Use as setas do teclado para navegar</span></div><div id="gl-strip" class="gl-strip" role="group" aria-label="Miniaturas"></div></dialog>
 
 
             <details id="av-manage" class="nf-manage">
@@ -1644,7 +1650,7 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
     </div>
 
     <!-- Submission & Upload Modal (Original texts, translations & JSON/Markdown generator for GitHub + Vercel) -->
-<section id="external-search" aria-label="Busca integrada em bibliotecas"><h2>Busca integrada · WeLib e Anna’s Archive</h2><form id="external-form"><label for="external-query">Título, autoria ou ISBN</label><input id="external-query" required maxlength="200" style="border:1px solid;padding:10px;width:100%"><button type="submit" style="padding:10px;border:1px solid">Buscar nos dois catálogos</button></form><p>Resultados de serviços externos; disponibilidade e acesso dependem de cada catálogo. Consulte os direitos de uso das obras.</p><div id="external-results" aria-live="polite"></div></section>
+<section id="external-search" aria-label="Busca integrada em bibliotecas"><h2>Busca integrada · bibliotecas e bases acadêmicas</h2><form id="external-form"><label for="external-query">Título, autoria ou ISBN</label><input id="external-query" required maxlength="200" style="border:1px solid;padding:10px;width:100%"><button type="submit" style="padding:10px;border:1px solid">Buscar em todas as bases</button></form><p>Reúne WeLib, Anna’s Archive, PubMed / PubMed Central, DOAJ e CORE, com atalhos já preenchidos para Google Acadêmico, BASE, SciELO, Scite, SPELL e Portal de Periódicos CAPES. Resultados de serviços externos; disponibilidade e acesso dependem de cada catálogo. Consulte os direitos de uso das obras.</p><div id="external-results" aria-live="polite"></div></section>
     <div id="submit-modal" class="fixed inset-0 z-50 bg-plum/80 backdrop-blur-xs overflow-y-auto p-4 sm:p-6 hidden">
         <div class="max-w-4xl mx-auto bg-paper border-2 border-plum rounded-2xl shadow-[8px_8px_0px_#090507] overflow-hidden my-6">
             <div class="bg-plum text-paper px-6 py-4 flex items-center justify-between border-b-2 border-crimson">
@@ -2963,6 +2969,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   const o=$('gl-original');o.href=im.link||im.src;o.textContent=im.link?'Ver registro no site de origem':'Abrir em resolução original'+(im.width?' ('+im.width+' × '+im.height+' px)':'');
   dlg.querySelector('.gl-prev').disabled=index===0;dlg.querySelector('.gl-next').disabled=index===item.images.length-1;
   const strip=$('gl-strip');strip.replaceChildren();item.images.forEach((x,i)=>{const b=el('button','gl-thumb'+(i===index?' is-active':''));b.type='button';b.setAttribute('aria-label','Ver imagem '+(i+1)+(x.alt?': '+x.alt:''));if(i===index)b.setAttribute('aria-current','true');const t=document.createElement('img');t.src=x.src;t.alt='';t.loading='lazy';b.append(t);b.addEventListener('click',()=>{galleryState.index=i;renderGallery()});strip.append(b)})}
+ $('gl-download')?.addEventListener('click',async e=>{const b=e.currentTarget;if(!galleryState||!window.acervoDownloadImage)return;const im=galleryState.item.images[galleryState.index];b.disabled=true;try{await window.acervoDownloadImage(im.src,im.alt||galleryState.item.title)}finally{b.disabled=false}});
  function stepGallery(d){if(!galleryState)return;const n=galleryState.index+d;if(n<0||n>=galleryState.item.images.length)return;galleryState.index=n;renderGallery()}
  const AV_CATS=['Filmes & Documentários','Palestras & Conferências','Aulas','Áudios','Registros de Manifestações','Galeria de imagens'];
  const LEGACY_AV={'Filme / Curta':'Filmes & Documentários','Documentário':'Filmes & Documentários','Memória / Registro histórico':'Filmes & Documentários','Entrevista / Debate':'Palestras & Conferências','Aula / Conferência':'Aulas'};
