@@ -416,7 +416,7 @@ function authMessage(error){const m=String(error?.message||error||'').toLowerCas
  if(m.includes('password')&&(m.includes('short')||m.includes('at least')))return 'A senha precisa ter pelo menos 10 caracteres.';
  if(m.includes('password')&&m.includes('long'))return 'A senha é longa demais.';
  if(m.includes('invalid email'))return 'E-mail inválido.';
- if(m.includes('verify')||m.includes('not verified'))return 'Confirme seu e-mail antes de entrar.';
+ if(m.includes('verif'))return 'Confirme seu e-mail antes de entrar.';
  if(m.includes('too many')||m.includes('rate limit'))return 'Muitas tentativas. Aguarde um minuto e tente novamente.';
  if(m.includes('failed to fetch')||m.includes('network'))return 'Sem conexão. Verifique sua internet e tente novamente.';
  return error?.message||'Não foi possível concluir. Tente novamente.';}
