@@ -4,7 +4,7 @@ import { mirrorBlob, deleteMirror } from '../lib/mirror.js';
 import { saveAudiovisual, saveLibraryItem, deleteTyped, mapAudiovisual, mapLibrary } from '../lib/catalog.js';
 const send=(res,status,data)=>res.status(status).json(data);
 export default async function handler(req,res){
- if(req.method==='OPTIONS')return res.status(204).end();const user=await requireAdmin(req);if(!user)return send(res,401,{error:'Acesso administrativo não autorizado.'});
+ if(req.method==='OPTIONS')return res.status(204).end();const user=await requireAdmin(req);if(req.method==='GET'&&req.query.kind==='whoami')return send(res,200,{admin:!!user});if(!user)return send(res,401,{error:'Acesso administrativo não autorizado.'});
  try{
   if(req.method==='GET'){
    if(req.query.kind==='entries')return send(res,200,{entries:await sql`SELECT id,entry_key,title,body,section,metadata,updated_at FROM public.content_entries WHERE COALESCE(metadata->>'type','entry') NOT IN ('discussion-topic','discussion-comment','audiovisual','library') ORDER BY updated_at DESC`});
