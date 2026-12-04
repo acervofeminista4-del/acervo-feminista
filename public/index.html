@@ -6,6 +6,7 @@
     <meta name="description" content="Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição marxista.">
     <link rel="stylesheet" href="/assets/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="/assets/tailwind.css">
+    <script src="/assets/theme.js"></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://www.acervofeminista.site/">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -1463,18 +1464,18 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
 <section id="section-biblioteca" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-8" aria-labelledby="lib-heading">
  <div class="bg-paper border-2 border-plum rounded-2xl p-6 sm:p-8 shadow-[5px_5px_0px_#090507]">
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-6 border-b border-plum/20">
-   <div><span class="text-xs font-mono uppercase tracking-widest text-crimson font-bold"><i class="fa-solid fa-book-open mr-1.5" aria-hidden="true"></i>PDF · EPUB · AZW3</span>
+   <div><span class="text-xs font-mono uppercase tracking-widest text-crimson font-bold"><i class="fa-solid fa-book-open mr-1.5" aria-hidden="true"></i>PDF · EPUB · AZW3 · MOBI</span>
     <h2 id="lib-heading" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1">Biblioteca</h2>
     <p class="text-sm text-muted mt-1 leading-relaxed max-w-2xl">Livros, ensaios e documentos para ler no navegador, no celular, no tablet ou no Kindle. Cada obra pode ter mais de um formato.</p></div>
    <p id="lib-count" class="px-3 py-1.5 rounded-xl bg-paperDark border border-plum/25 text-xs font-mono font-semibold text-charcoal" aria-live="polite">Carregando…</p>
   </div>
   <form id="lib-filters" class="flex flex-col sm:flex-row gap-3 mb-6" role="search" onsubmit="return false">
    <label class="flex-1 text-xs font-semibold text-charcoal">Buscar por título, autora ou tema<input id="lib-q" type="search" class="mt-1 w-full rounded-lg border border-plum/30 bg-paper px-3 py-2.5 text-sm" autocomplete="off"></label>
-   <label class="text-xs font-semibold text-charcoal">Formato<select id="lib-format" class="mt-1 w-full sm:w-40 rounded-lg border border-plum/30 bg-paper px-3 py-2.5 text-sm"><option value="">Todos</option><option value="pdf">PDF</option><option value="epub">EPUB</option><option value="azw3">AZW3 (Kindle)</option></select></label>
+   <label class="text-xs font-semibold text-charcoal">Formato<select id="lib-format" class="mt-1 w-full sm:w-40 rounded-lg border border-plum/30 bg-paper px-3 py-2.5 text-sm"><option value="">Todos</option><option value="pdf">PDF</option><option value="epub">EPUB</option><option value="azw3">AZW3 (Kindle)</option><option value="mobi">MOBI (Kindle)</option></select></label>
    <label class="text-xs font-semibold text-charcoal">Idioma<select id="lib-lang" class="mt-1 w-full sm:w-44 rounded-lg border border-plum/30 bg-paper px-3 py-2.5 text-sm"><option value="">Todos</option></select></label>
   </form>
   <ul id="lib-grid" class="lib-grid" aria-label="Obras da biblioteca"></ul>
-  <p class="text-xs text-muted mt-6 leading-relaxed">Como abrir: PDF abre direto no navegador. EPUB abre no Apple Livros, Google Play Livros ou Calibre. AZW3 é para Kindle (envie pelo app Send to Kindle) ou Calibre.</p>
+  <p class="text-xs text-muted mt-6 leading-relaxed">Como abrir: PDF abre direto no navegador. EPUB abre no Apple Livros, Google Play Livros ou Calibre. AZW3 e MOBI são para Kindle (envie pelo app Send to Kindle) ou Calibre.</p>
  </div>
 </section>
     <section id="section-audiovisual" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-8">

@@ -28,7 +28,7 @@ export default async function handler(req, res) {
       if (!copy) return res.status(404).end();
       res.setHeader('Content-Type', row.content_type);
       res.setHeader('X-Content-Type-Options', 'nosniff');
-      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=86400');
       res.setHeader('Content-Length', copy.buffer.length);
       if (kind === 'image' || kind === 'subtitle') res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
       const name = encodeURIComponent(row.original_filename || pathname.split('/').pop());
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     res.setHeader('Content-Type', row.content_type);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Accept-Ranges', 'bytes');
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=60');
+    res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400');
     if (upstream.get('content-length')) res.setHeader('Content-Length', upstream.get('content-length'));
     if (status === 206) res.setHeader('Content-Range', upstream.get('content-range'));
     if (kind === 'image' || kind === 'subtitle') res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");

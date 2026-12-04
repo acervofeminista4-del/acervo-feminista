@@ -4,7 +4,7 @@ const LANGS = [
   ['pt', 'Português'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['el', 'Ελληνικά'],
   ['ru', 'Русский'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['zh', '中文'], ['ja', '日本語'],
 ];
-const EBOOK_TYPES = { pdf: 'application/pdf', epub: 'application/epub+zip', azw3: 'application/vnd.amazon.mobi8-ebook' };
+const EBOOK_TYPES = { pdf: 'application/pdf', epub: 'application/epub+zip', azw3: 'application/vnd.amazon.mobi8-ebook', mobi: 'application/x-mobipocket-ebook' };
 const publicUrl = (p) => '/api/media?p=' + encodeURIComponent(p);
 
 function safeName(name) {
@@ -297,7 +297,7 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
     try {
       for (const f of files) {
         const format = f.name.split('.').pop().toLowerCase();
-        if (!EBOOK_TYPES[format]) { message('lib-status', `${f.name}: formato não aceito (use PDF, EPUB ou AZW3).`, 'error'); continue; }
+        if (!EBOOK_TYPES[format]) { message('lib-status', `${f.name}: formato não aceito (use PDF, EPUB, AZW3 ou MOBI).`, 'error'); continue; }
         message('lib-status', `Enviando ${f.name}…`, 'info');
         const src = await putPublic(f, f.name, EBOOK_TYPES[format]);
         libFiles = libFiles.filter((x) => x.format !== format).concat({ format, src, size: f.size });
