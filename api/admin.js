@@ -1,5 +1,6 @@
 import { head, del } from '@vercel/blob';
 import { sql, requireAdmin } from '../lib/auth.js';
+import { mirrorBlob, deleteMirror } from '../lib/mirror.js';
 import { saveAudiovisual, saveLibraryItem, deleteTyped, mapAudiovisual, mapLibrary } from '../lib/catalog.js';
 const send=(res,status,data)=>res.status(status).json(data);
 export default async function handler(req,res){
@@ -18,11 +19,13 @@ export default async function handler(req,res){
    const pathname=String(b.pathname||'');if(!pathname.startsWith('media/')||pathname.includes('..'))return send(res,400,{error:'Caminho inválido.'});
    const info=await head(pathname);
    await sql`INSERT INTO public.media_assets(storage_key,original_filename,content_type,size_bytes,alt_text) VALUES(${pathname},${String(b.name||pathname.split('/').pop()).slice(0,255)},${info.contentType||'application/octet-stream'},${info.size||0},${String(b.alt||'').slice(0,500)}) ON CONFLICT(storage_key) DO UPDATE SET alt_text=COALESCE(NULLIF(EXCLUDED.alt_text,''),media_assets.alt_text)`;
-   return send(res,200,{ok:true,contentType:info.contentType});
+   const mirror=await mirrorBlob(pathname,info.contentType,info.size);
+   return send(res,200,{ok:true,contentType:info.contentType,mirrored:mirror.mirrored});
   }
   if(b.action==='deleteFile'){
    const pathname=String(b.pathname||'');if(!pathname.startsWith('media/'))return send(res,400,{error:'Caminho inválido.'});
    await del(pathname).catch(e=>console.error('blob_delete_failed',e.message));
+   await deleteMirror(pathname);
    await sql`DELETE FROM public.media_assets WHERE storage_key=${pathname}`;
    return send(res,200,{ok:true});
   }

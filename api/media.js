@@ -2,6 +2,7 @@ import { get } from '@vercel/blob';
 import { Readable } from 'node:stream';
 import { sql } from '../lib/auth.js';
 import { PUBLIC_PREFIX, publicKind } from '../lib/files.js';
+import { readMirror } from '../lib/mirror.js';
 
 const INLINE_KINDS = ['image', 'pdf', 'subtitle', 'audio', 'video'];
 
@@ -16,8 +17,25 @@ export default async function handler(req, res) {
     if (!kind) return res.status(404).end();
 
     const range = typeof req.headers.range === 'string' && /^bytes=\d*-\d*$/.test(req.headers.range) ? req.headers.range : null;
-    const blob = await get(pathname, { access: 'private', headers: range ? { Range: range } : undefined });
-    if (!blob) return res.status(404).end();
+    let blob = null;
+    try {
+      blob = await get(pathname, { access: 'private', headers: range ? { Range: range } : undefined });
+    } catch (e) {
+      console.error('blob_read_failed', e?.message);
+    }
+    if (!blob) {
+      const copy = await readMirror(pathname);
+      if (!copy) return res.status(404).end();
+      res.setHeader('Content-Type', row.content_type);
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('Content-Length', copy.buffer.length);
+      if (kind === 'image' || kind === 'subtitle') res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
+      const name = encodeURIComponent(row.original_filename || pathname.split('/').pop());
+      res.setHeader('Content-Disposition', `${req.query.download === '1' || !INLINE_KINDS.includes(kind) ? 'attachment' : 'inline'}; filename*=UTF-8''${name}`);
+      res.status(200);
+      return req.method === 'HEAD' ? res.end() : res.end(copy.buffer);
+    }
 
     const upstream = blob.headers;
     const status = range && upstream.get('content-range') ? 206 : 200;
