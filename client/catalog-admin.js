@@ -1,4 +1,5 @@
 import { upload } from '@vercel/blob/client';
+import { initSubtitleEditor, prepareSubtitle } from './subtitle-editor.js';
 
 const LANGS = [
   ['pt', 'Português'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['el', 'Ελληνικά'],
@@ -9,12 +10,6 @@ const publicUrl = (p) => '/api/media?p=' + encodeURIComponent(p);
 
 function safeName(name) {
   return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').toLowerCase() || 'arquivo';
-}
-
-function srtToVtt(text) {
-  const body = String(text).replace(/\r/g, '').replace(/^\uFEFF/, '').trim();
-  if (body.startsWith('WEBVTT')) return body + '\n';
-  return 'WEBVTT\n\n' + body.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2') + '\n';
 }
 
 function imageSize(file) {
@@ -45,14 +40,22 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
   let avSubs = {};
   let avImages = [];
   const subsBox = $('av-subs');
+  const openSubtitleEditor = initSubtitleEditor({
+    $, putPublic, message,
+    onSaved(code, src, subtitles) {
+      subtitles[code] = src;
+      if (subtitles === avSubs) renderSubs();
+    },
+  });
 
   function renderSubs() {
     subsBox.replaceChildren();
     LANGS.forEach(([code, label]) => {
       const row = document.createElement('div');
       row.className = 'sub-row';
-      const has = avSubs[code];
-      row.innerHTML = `<span lang="${code}"><strong>${label}</strong> <small class="muted">${code}</small></span><span class="badge${has ? '' : ' private'}">${has ? 'Pronta' : 'Faltando'}</span>`;
+      const subtitles = avSubs;
+      const has = subtitles[code];
+      row.innerHTML = `<span lang="${code}"><strong>${label}</strong> <small class="muted">${code}</small></span><span class="badge${has ? '' : ' private'}">${has ? 'Adicionada' : 'Faltando'}</span>`;
       const actions = document.createElement('div');
       actions.className = 'actions';
       const pick = document.createElement('label');
@@ -63,13 +66,19 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
         if (!f) return;
         try {
           message('av-status', `Enviando legenda em ${label}…`, 'info');
-          const vtt = srtToVtt(await f.text());
-          avSubs[code] = await putPublic(new Blob([vtt], { type: 'text/vtt' }), `legenda-${code}.vtt`, 'text/vtt');
+          const vtt = prepareSubtitle(await f.text());
+          subtitles[code] = await putPublic(new Blob([vtt], { type: 'text/vtt' }), `legenda-${code}.vtt`, 'text/vtt');
           message('av-status', `Legenda em ${label} adicionada. Salve a produção para publicar.`);
-          renderSubs();
+          if (subtitles === avSubs) renderSubs();
         } catch (err) { message('av-status', err.message, 'error'); }
       };
-      actions.append(pick);
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'btn light';
+      edit.textContent = has ? 'Revisar / editar' : 'Criar legenda';
+      edit.setAttribute('aria-label', `${has ? 'Revisar / editar legenda' : 'Criar legenda'} em ${label}`);
+      edit.onclick = () => openSubtitleEditor(code, label, subtitles);
+      actions.append(edit, pick);
       if (has) {
         const rm = document.createElement('button');
         rm.type = 'button';
@@ -85,21 +94,26 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
 
   async function translateMissing() {
     const sourceLang = $('av-sub-source').value;
-    const src = avSubs[sourceLang];
-    if (!src) return message('av-status', 'Envie primeiro a legenda no idioma de origem escolhido.', 'error');
-    const missing = LANGS.filter(([c]) => !avSubs[c]);
-    if (!missing.length) return message('av-status', 'As 11 legendas já estão prontas.');
+    const subtitles = avSubs;
+    const src = subtitles[sourceLang];
+    if (!src) return message('av-status', 'Crie ou envie primeiro a legenda no idioma de origem escolhido.', 'error');
+    const missing = LANGS.filter(([c]) => !subtitles[c]);
+    if (!missing.length) return message('av-status', 'Os 11 idiomas já têm legendas. Use “Revisar / editar” em cada idioma para conferir.');
     const btn = $('av-translate');
     btn.disabled = true;
     try {
-      const source = await (await fetch(src)).text();
+      const response = await fetch(src);
+      if (!response.ok) throw new Error('Não foi possível carregar a legenda de origem.');
+      const source = prepareSubtitle(await response.text());
       let done = 0;
       for (const [code, label] of missing) {
         message('av-status', `Traduzindo para ${label} (${done + 1} de ${missing.length})… isso pode levar alguns minutos.`, 'info');
         const r = await api('/api/subtitles', { method: 'POST', body: JSON.stringify({ source, lang: code }) });
-        avSubs[code] = await putPublic(new Blob([r.vtt], { type: 'text/vtt' }), `legenda-${code}.vtt`, 'text/vtt');
+        if (subtitles[code]) continue;
+        const vtt = prepareSubtitle(r.vtt);
+        subtitles[code] = await putPublic(new Blob([vtt], { type: 'text/vtt' }), `legenda-${code}.vtt`, 'text/vtt');
         done++;
-        renderSubs();
+        if (subtitles === avSubs) renderSubs();
       }
       message('av-status', 'Legendas traduzidas automaticamente. Revise e salve a produção para publicar.');
     } catch (err) {
