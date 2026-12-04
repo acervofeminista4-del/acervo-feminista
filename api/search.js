@@ -3,7 +3,8 @@ const text=s=>s.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,
 export async function searchSource(source,q,fetcher=fetch){
  const searchUrl=source.origin+'/search?q='+encodeURIComponent(q);
  try{
-  const response=await fetcher(searchUrl,{signal:AbortSignal.timeout(8000),redirect:'error',headers:{Accept:'text/html'}});
+  const response=await fetcher(searchUrl,{signal:AbortSignal.timeout(8000),redirect:'manual',headers:{Accept:'text/html'}});
+  if(response.status>=300&&response.status<400&&/captcha/i.test(response.headers.get('location')||''))return {name:source.name,searchUrl,results:[],status:'unavailable',message:'Este catálogo exige verificação humana (captcha) e não pode ser consultado automaticamente. Abra a busca diretamente no site.'};
   if(!response.ok)throw new Error('upstream');
   const html=await response.text();if(html.length>3000000)throw new Error('oversize');
   const results=[],seen=new Set();
