@@ -2,6 +2,7 @@
 import { createAuthClient } from '@neon/auth';
 import { upload } from '@vercel/blob/client';
 import { initCatalogAdmin } from './catalog-admin.js';
+import { attachListSearch } from './list-search.js';
 const auth=createAuthClient('https://ep-floral-mode-bdo78d85.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth');
 let bearer='';let entryMetadata={};const $=id=>document.getElementById(id);
 function message(id,text,kind='ok'){const el=$(id);el.textContent=text;el.className='status '+(kind==='error'?'error':kind==='ok'?'ok':'');el.classList.remove('hidden');}
@@ -18,6 +19,7 @@ if(new URLSearchParams(location.search).has('reset'))$('reset-box').classList.re
 $('reset-form').addEventListener('submit',async e=>{e.preventDefault();try{const t=new URLSearchParams(location.search).get('token');if(!t)throw new Error('Token ausente. Abra o link recebido por e-mail.');const r=await auth.resetPassword({newPassword:$('new-password').value,token:t});if(r.error)throw new Error(r.error.message);message('auth-message','Senha definida. Entre com seu e-mail e a nova senha.','ok');$('reset-box').classList.add('hidden');history.replaceState({},'',location.pathname);}catch(err){message('auth-message',authError(err.message),'error');}});
 $('logout').addEventListener('click',async()=>{await auth.signOut();bearer='';showLogin();});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['entries','articles','av','library','files','backups'].forEach(k=>$('tab-'+k).classList.toggle('hidden',k!==b.dataset.tab));}));
+[['entries-list','Buscar verbetes e textos por título, seção ou chave…'],['articles-list','Buscar artigos por título, status ou slug…'],['av-list','Buscar produções audiovisuais…'],['lib-list','Buscar obras da biblioteca por título ou autora…'],['files-list','Buscar arquivos por nome…'],['backups-list','Buscar backups por nome ou data…']].forEach(([id,label])=>attachListSearch(id,{label}));
 let loadCatalog=null;
 async function loadAll(){try{loadCatalog??=initCatalogAdmin({$,api,token,message,esc});}catch(e){message('panel-message',e.message,'error');return;}const labels=['Verbetes','Artigos','Arquivos','Backups','Catálogo'];const results=await Promise.allSettled([loadEntries(),loadArticles(),loadFiles(),loadBackups(),loadCatalog()]);const failed=results.map((r,i)=>r.status==='rejected'?labels[i]+': '+r.reason.message:null).filter(Boolean);if(failed.length)message('panel-message','Algumas seções não carregaram — '+failed.join(' · '),'error');}
 let pendingEdit=new URLSearchParams(location.search).get('edit');
