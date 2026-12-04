@@ -409,6 +409,15 @@ function renderNewTopic(){if(!me)return renderLogin();current=null;mode='new';re
  form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const f=Object.fromEntries(new FormData(form));const images=pick.payload();if(images.length)status('Enviando imagens…');const r=await api({title:f.title,body:f.body,images,authorName:publicName()});status('Tópico enviado para aprovação.');await load(true,false,true);if(byId(r.id))openTopic(r.id);}catch(err){status(err.message);}finally{b.disabled=false;}};
  view(el('div',{className:'cm-center'},form));form.querySelector('input').focus();}
 
+async function sendConfirmation(email,password){
+ const r=await fetch('/api/verify-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+ const body=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(body.error||'Não foi possível enviar o e-mail de confirmação.');
+ if(body.verified){status('E-mail já confirmado. Use Entrar.');return;}
+ status('Enviamos um link de confirmação para '+email+'. Abra o e-mail, confirme e depois use Entrar.');}
+function emailReturnNotice(){const p=new URLSearchParams(location.search).get('email');if(!p)return;
+ const msg={verificado:'E-mail confirmado! Agora você já pode entrar.',invalido:'Link de confirmação inválido ou expirado. Entre com sua senha para receber um novo.',erro:'Não foi possível confirmar agora. Tente novamente em instantes.'}[p];
+ if(msg)setTimeout(()=>status(msg),600);history.replaceState(null,'',location.pathname+location.hash);}
 function authMessage(error){const m=String(error?.message||error||'').toLowerCase();
  if(m.includes('invalid email or password')||m.includes('invalid password'))return 'E-mail ou senha incorretos.';
  if(m.includes('invalid origin'))return 'Este endereço não está autorizado a entrar. Use o site oficial do Acervo Feminista.';
@@ -422,9 +431,9 @@ function authMessage(error){const m=String(error?.message||error||'').toLowerCas
  return error?.message||'Não foi possível concluir. Tente novamente.';}
 function renderLogin(){me=null;current=null;mode='login';rendered.id=null;$('cm-user').hidden=true;renderChannels();setHeader('entrar','Login necessário para participar');
  const form=el('form',{className:'cm-card'});form.innerHTML='<h4>Entre para conversar</h4><p>Use sua conta do Acervo Feminista ou crie uma nova.</p><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="password" type="password" autocomplete="current-password" required minlength="10"></label>';
- const signup=button('Criar conta',async()=>{if(!form.reportValidity())return;const f=Object.fromEntries(new FormData(form));const r=await auth.signUp.email({...f,name:f.email.split('@')[0]});if(r.error)throw Error(authMessage(r.error));await fetch('/api/verify-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email,password:f.password})}).catch(()=>{});const login=await auth.signIn.email({email:f.email,password:f.password});if(login.error){status('Conta criada. Use Entrar para continuar.');return;}status('Conta criada. Bem-vinda!');await start();},{className:'cm-btn ghost'});
+ const signup=button('Criar conta',async()=>{if(!form.reportValidity())return;const f=Object.fromEntries(new FormData(form));const r=await auth.signUp.email({...f,name:f.email.split('@')[0]});if(r.error)throw Error(authMessage(r.error));await sendConfirmation(f.email,f.password);},{className:'cm-btn ghost'});
  form.append(el('div',{className:'cm-row'},el('button',{type:'submit',className:'cm-btn',textContent:'Entrar'}),signup));
- form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const f=Object.fromEntries(new FormData(form));const r=await auth.signIn.email(f);if(r.error)throw Error(authMessage(r.error));status('Login realizado.');await start();}catch(err){status(authMessage(err));}finally{b.disabled=false;}};
+ form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const f=Object.fromEntries(new FormData(form));const r=await auth.signIn.email(f);if(r.error){if(/verif/i.test(String(r.error.message||r.error.code||''))){await sendConfirmation(f.email,f.password);return;}throw Error(authMessage(r.error));}status('Login realizado.');await start();}catch(err){status(authMessage(err));}finally{b.disabled=false;}};
  view(el('div',{className:'cm-center'},form));}
 
 function renderUser(){$('cm-user').hidden=false;const saved=localStorage.getItem(NAME_KEY);$('cm-name').value=saved||me.name||'';$('cm-role').textContent=data.moderator?'Moderadora':'Participante';const a=avatar(publicName());$('cm-me-avatar').replaceWith(Object.assign(a,{id:'cm-me-avatar'}));}
@@ -450,7 +459,7 @@ $('community-logout').onclick=async()=>{await auth.signOut();drafts.clear();pick
 $('cm-app').addEventListener('keydown',e=>{if(e.key==='Escape')closeSide();});
 setInterval(poll,20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
-start();
+emailReturnNotice();start();
 
 function bibEscape(value){return String(value||'').replace(/[\\{}%&#_$~^]/g,c=>({'\\':'\\textbackslash{}','{':'\\{','}':'\\}','%':'\\%','&':'\\&','#':'\\#','_':'\\_','$':'\\$','~':'\\textasciitilde{}','^':'\\textasciicircum{}'}[c]));}
 window.downloadBibtex=function(entry){const key=String(entry.id||'referencia').replace(/[^a-zA-Z0-9_-]/g,'_');const fields={title:entry.title,author:entry.author,year:entry.year,abstract:entry.summary,note:entry.category,url:location.origin+'/#catalogo-principal'};const bib='@misc{'+key+',\n'+Object.entries(fields).filter(([,v])=>v).map(([k,v])=>'  '+k+' = {'+bibEscape(v)+'}').join(',\n')+'\n}\n';const url=URL.createObjectURL(new Blob([bib],{type:'application/x-bibtex;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=key+'.bib';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
