@@ -1,0 +1,16 @@
+{
+  "name": "Acervo Feminista",
+  "short_name": "Acervo",
+  "description": "Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura, audiovisual e críticas internas.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090507",
+  "theme_color": "#090507",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
