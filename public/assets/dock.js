@@ -12,6 +12,8 @@
     '#site-tools #acervo-admin-shortcut{background:#ff2a85!important;color:#090507!important;border:1px solid #ff2a85!important}'+
     '#site-tools #acervo-password-link{background:transparent!important;color:#fff4f9!important;border:1px solid #fff4f9!important}'+
     '#site-tools #acervo-edit-toggle{background:#fff4f9!important;color:#090507!important;border:1px solid #fff4f9!important;cursor:pointer}'+
+    '#site-tools .site-fs{display:inline-flex;align-items:center;min-height:40px;padding:4px 16px;border-radius:999px;border:1px solid #ff7bb3;background:transparent;color:#fff4f9;font:600 16px "Times New Roman",Times,serif;cursor:pointer;white-space:nowrap}'+
+    '#site-tools .site-fs:hover,#site-tools .site-fs:focus-visible{background:#ff2a85;color:#090507;outline:none}'+
     '#site-tools #a11y-panel{position:absolute!important;bottom:calc(100% + 8px)!important;top:auto!important;left:16px!important;right:auto!important;margin:0;max-height:75vh;overflow-y:auto;z-index:100}'+
     '@media (max-width:640px){#site-tools .tools-inner{padding:14px 12px}#site-tools #a11y-panel{left:8px!important;right:8px!important;width:auto!important}}';
   var style=document.createElement('style');style.id='site-tools-style';style.textContent=css;document.head.appendChild(style);
@@ -21,6 +23,21 @@
   var inner=document.createElement('div');inner.className='tools-inner';
   var label=document.createElement('span');label.className='tools-label';label.textContent='Preferências';
   inner.appendChild(label);bar.appendChild(inner);
+
+  var root=document.documentElement;
+  if(root.requestFullscreen||root.webkitRequestFullscreen){
+    var fs=document.createElement('button');
+    fs.type='button';fs.id='site-fullscreen';fs.className='site-fs';
+    var fsOn=function(){return document.fullscreenElement||document.webkitFullscreenElement};
+    var syncFs=function(){var on=!!fsOn();fs.textContent=on?'Sair da tela cheia':'Tela cheia do site';fs.setAttribute('aria-pressed',on?'true':'false')};
+    fs.addEventListener('click',function(){
+      if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+      else if(root.requestFullscreen){root.requestFullscreen().catch(function(){})}
+      else{root.webkitRequestFullscreen()}
+    });
+    document.addEventListener('fullscreenchange',syncFs);document.addEventListener('webkitfullscreenchange',syncFs);
+    syncFs();inner.appendChild(fs);
+  }
 
   function place(){
     SELECTORS.forEach(function(sel){

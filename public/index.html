@@ -1381,7 +1381,24 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
  .nf-player video::-webkit-media-text-track-display{padding:.15em .45em;border-radius:4px}
  .nf-player video::-webkit-media-text-track-container{bottom:6%}
 .nf-player-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-@media(max-width:640px){#av-netflix{margin-inline:-.75rem}.nf-player{margin:0 .5rem}.nf-player-head{gap:.5rem}.nf-player .nf-caption{max-height:4.5rem;overflow-y:auto}}
+#av-player-wrap:fullscreen{display:flex!important;flex-direction:column;width:100vw;height:100vh;max-height:none;border-radius:0;background:#090507;overflow:hidden}
+#av-player-wrap:fullscreen>div:first-child{flex:1 1 auto;min-height:0;aspect-ratio:auto!important}
+#av-player-wrap:fullscreen video{width:100%;height:100%;object-fit:contain}
+#av-player-wrap:fullscreen .av-controls{flex:0 0 auto;grid-template-columns:1fr 1fr!important;gap:.4rem .6rem!important;padding:.5rem .75rem!important}
+#av-player-wrap:fullscreen .av-ctl-count{display:none!important}
+#av-player-wrap:fullscreen .av-ctl-fs{grid-column:auto!important;align-self:end;min-height:2.5rem}
+#av-player-wrap:fullscreen .av-ctl-sub select,#av-player-wrap:fullscreen .av-ctl-rate select{min-height:2.5rem;padding:.35rem .6rem!important}
+#av-player-wrap:-webkit-full-screen{display:flex!important;flex-direction:column;width:100vw;height:100vh;border-radius:0;background:#090507}
+#av-player-wrap:-webkit-full-screen>div:first-child{flex:1 1 auto;min-height:0;aspect-ratio:auto!important}
+.av-ctl-fs{cursor:pointer;min-height:2.5rem}
+@media(max-width:640px){.av-ctl-fs{grid-column:1/-1;min-height:2.75rem;font-size:1rem!important}}
+@media(max-width:640px){#av-netflix{margin-inline:-.75rem}.nf-player{margin:0 .5rem}.nf-player-head{gap:.5rem}.nf-player .nf-caption{max-height:4.5rem;overflow-y:auto}
+.av-controls{display:grid!important;grid-template-columns:1fr 1fr;gap:.75rem!important;padding:.9rem .85rem!important}
+.av-ctl-sub,.av-ctl-rate{display:flex!important;flex-direction:column;align-items:stretch!important;gap:.35rem!important;font-size:.8rem!important;letter-spacing:.04em;text-transform:uppercase;min-width:0}
+.av-ctl-sub{grid-column:1/-1}
+.av-ctl-sub select,.av-ctl-rate select{width:100%;min-width:0!important;min-height:2.75rem;font-size:1rem!important;text-transform:none;letter-spacing:0;padding:.55rem .75rem!important}
+.av-ctl-count{grid-column:1/-1;font-size:.8rem!important;text-align:center}
+.nf-player details summary{min-height:2.75rem;display:flex;align-items:center}}
 .nf-caption{font-size:.85rem;color:rgba(255,244,249,.75);line-height:1.5}
 .nf-icon-btn{width:2.25rem;height:2.25rem;flex:none;border-radius:999px;border:1px solid rgba(255,244,249,.35);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .nf-icon-btn:hover{background:#FF2A85;border-color:#FF2A85}
@@ -2900,8 +2917,8 @@ summary: "Entrada submetida ao repositório enciclopédico."
   subs.forEach(s=>{const lang=SUB_LANGS.find(l=>l[0]===s.lang);const tr=document.createElement('track');tr.kind='subtitles';tr.srclang=s.lang;tr.label=lang?lang[1]:s.lang;tr.src=s.src;if(s.lang===want)tr.default=true;tr.addEventListener('load',()=>{Array.from(tr.track.cues||[]).forEach(c=>{const seen=new Set();const lines=c.text.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()));const clean=lines.join('\n');if(clean!==c.text)c.text=clean})});m.appendChild(tr)});
   stage.append(m);wrap.append(stage);
   const live=el('div',isAudio?'av-live-caption':'sr-only');live.setAttribute('aria-live','polite');live.setAttribute('role','status');
-  const controls=el('div','w-full flex flex-wrap items-center justify-between gap-3 bg-plum px-4 py-3 border-t border-white/15');
-  const label=el('label','flex items-center gap-3 text-sm font-semibold text-paper');const lid='av-sub-select';label.htmlFor=lid;label.textContent='Legendas';
+  const controls=el('div','av-controls w-full flex flex-wrap items-center justify-between gap-3 bg-plum px-4 py-3 border-t border-white/15');
+  const label=el('label','av-ctl-sub flex items-center gap-3 text-sm font-semibold text-paper');const lid='av-sub-select';label.htmlFor=lid;label.textContent='Legendas';
   const select=document.createElement('select');select.id=lid;select.className='min-w-44 rounded-md bg-paper text-plum px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-goldLight';
   const off=document.createElement('option');off.value='off';off.textContent='Desativadas';select.append(off);
   SUB_LANGS.forEach(([code,name])=>{const o=document.createElement('option');o.value=code;o.lang=code;const has=subs.some(s=>s.lang===code);o.textContent=has?name:name+' (em breve)';o.disabled=!has;select.append(o)});
@@ -2910,8 +2927,13 @@ summary: "Entrada submetida ao repositório enciclopédico."
   select.addEventListener('change',()=>{try{if(select.value!=='off')localStorage.setItem('acervoSubLang',select.value)}catch{}apply()});
   m.addEventListener('loadedmetadata',apply,{once:true});setTimeout(apply,400);
   label.append(select);controls.append(label);
-  const rate=el('label','flex items-center gap-2 text-sm text-paper');rate.textContent='Velocidade';const rs=document.createElement('select');rs.className='rounded-md bg-paper text-plum px-2 py-2 text-sm';['0.75','1','1.25','1.5','2'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v+'×';rs.append(o)});rs.value='1';rs.addEventListener('change',()=>{m.playbackRate=Number(rs.value)});rate.append(rs);controls.append(rate);
-  const count=el('span','text-xs text-paper/75',subs.length+' de 11 idiomas disponíveis');controls.append(count);
+  const rate=el('label','av-ctl-rate flex items-center gap-2 text-sm text-paper');rate.textContent='Velocidade';const rs=document.createElement('select');rs.className='rounded-md bg-paper text-plum px-2 py-2 text-sm';['0.75','1','1.25','1.5','2'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v+'×';rs.append(o)});rs.value='1';rs.addEventListener('change',()=>{m.playbackRate=Number(rs.value)});rate.append(rs);controls.append(rate);
+  const fsBtn=el('button','av-ctl-fs rounded-md bg-paper text-plum px-3 py-2 text-sm font-semibold','Tela cheia');fsBtn.type='button';fsBtn.setAttribute('aria-label','Player em tela cheia');
+  const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  fsBtn.addEventListener('click',()=>{if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}if(wrap.requestFullscreen)wrap.requestFullscreen().catch(()=>{});else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen();else if(m.webkitEnterFullscreen)m.webkitEnterFullscreen()});
+  const syncFs=()=>{fsBtn.textContent=fsOn()===wrap?'Sair da tela cheia':'Tela cheia'};document.addEventListener('fullscreenchange',syncFs);document.addEventListener('webkitfullscreenchange',syncFs);
+  controls.append(fsBtn);
+  const count=el('span','av-ctl-count text-xs text-paper/75',subs.length+' de 11 idiomas disponíveis');controls.append(count);
   if(isAudio)stage.append(live);else wrap.append(live);
   wrap.append(controls);
   if(item.transcript){const d=document.createElement('details');d.className='bg-plum border-t border-white/15 px-4 py-3 text-sm text-paper';const sm=document.createElement('summary');sm.className='cursor-pointer font-semibold';sm.textContent='Transcrição completa';const tx=el('div','mt-2 whitespace-pre-line leading-relaxed text-paper/90 max-h-72 overflow-auto',item.transcript);tx.tabIndex=0;d.append(sm,tx);wrap.append(d)}
