@@ -20,6 +20,10 @@
       "destination": "/favicon.svg"
     },
     {
+      "source": "/api/auth/:path*",
+      "destination": "/api/auth-proxy?p=:path*"
+    },
+    {
       "source": "/admin",
       "destination": "/admin.html"
     },

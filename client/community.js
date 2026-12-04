@@ -1,5 +1,5 @@
 import {createAuthClient} from '@neon/auth';
-const auth=createAuthClient('https://ep-floral-mode-bdo78d85.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth');
+const auth=createAuthClient(location.origin+'/api/auth');
 
 const css=`
 #community{margin:48px auto;max-width:1180px;padding:0 16px}
