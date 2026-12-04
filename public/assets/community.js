@@ -409,11 +409,22 @@ function renderNewTopic(){if(!me)return renderLogin();current=null;mode='new';re
  form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const f=Object.fromEntries(new FormData(form));const images=pick.payload();if(images.length)status('Enviando imagens…');const r=await api({title:f.title,body:f.body,images,authorName:publicName()});status('Tópico enviado para aprovação.');await load(true,false,true);if(byId(r.id))openTopic(r.id);}catch(err){status(err.message);}finally{b.disabled=false;}};
  view(el('div',{className:'cm-center'},form));form.querySelector('input').focus();}
 
+function authMessage(error){const m=String(error?.message||error||'').toLowerCase();
+ if(m.includes('invalid email or password')||m.includes('invalid password'))return 'E-mail ou senha incorretos.';
+ if(m.includes('invalid origin'))return 'Este endereço não está autorizado a entrar. Use o site oficial do Acervo Feminista.';
+ if(m.includes('already exists')||m.includes('already registered')||m.includes('use another email'))return 'Já existe uma conta com este e-mail. Use Entrar.';
+ if(m.includes('password')&&(m.includes('short')||m.includes('at least')))return 'A senha precisa ter pelo menos 10 caracteres.';
+ if(m.includes('password')&&m.includes('long'))return 'A senha é longa demais.';
+ if(m.includes('invalid email'))return 'E-mail inválido.';
+ if(m.includes('verify')||m.includes('not verified'))return 'Confirme seu e-mail antes de entrar.';
+ if(m.includes('too many')||m.includes('rate limit'))return 'Muitas tentativas. Aguarde um minuto e tente novamente.';
+ if(m.includes('failed to fetch')||m.includes('network'))return 'Sem conexão. Verifique sua internet e tente novamente.';
+ return error?.message||'Não foi possível concluir. Tente novamente.';}
 function renderLogin(){me=null;current=null;mode='login';rendered.id=null;$('cm-user').hidden=true;renderChannels();setHeader('entrar','Login necessário para participar');
  const form=el('form',{className:'cm-card'});form.innerHTML='<h4>Entre para conversar</h4><p>Use sua conta do Acervo Feminista ou crie uma nova.</p><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="password" type="password" autocomplete="current-password" required minlength="10"></label>';
- const signup=button('Criar conta',async()=>{if(!form.reportValidity())return;const f=Object.fromEntries(new FormData(form));const r=await auth.signUp.email({...f,name:f.email.split('@')[0]});if(r.error)throw Error(r.error.message);status('Conta criada. Verifique seu e-mail, se for pedido, e entre.');},{className:'cm-btn ghost'});
+ const signup=button('Criar conta',async()=>{if(!form.reportValidity())return;const f=Object.fromEntries(new FormData(form));const r=await auth.signUp.email({...f,name:f.email.split('@')[0]});if(r.error)throw Error(authMessage(r.error));status('Conta criada. Verifique seu e-mail, se for pedido, e entre.');},{className:'cm-btn ghost'});
  form.append(el('div',{className:'cm-row'},el('button',{type:'submit',className:'cm-btn',textContent:'Entrar'}),signup));
- form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const f=Object.fromEntries(new FormData(form));const r=await auth.signIn.email(f);if(r.error)throw Error(r.error.message);status('Login realizado.');await start();}catch(err){status(err.message);}finally{b.disabled=false;}};
+ form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const f=Object.fromEntries(new FormData(form));const r=await auth.signIn.email(f);if(r.error)throw Error(authMessage(r.error));status('Login realizado.');await start();}catch(err){status(authMessage(err));}finally{b.disabled=false;}};
  view(el('div',{className:'cm-center'},form));}
 
 function renderUser(){$('cm-user').hidden=false;const saved=localStorage.getItem(NAME_KEY);$('cm-name').value=saved||me.name||'';$('cm-role').textContent=data.moderator?'Moderadora':'Participante';const a=avatar(publicName());$('cm-me-avatar').replaceWith(Object.assign(a,{id:'cm-me-avatar'}));}
