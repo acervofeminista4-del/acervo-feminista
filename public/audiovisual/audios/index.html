@@ -1500,6 +1500,10 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                 <button type="button" id="av-player-close" class="nf-icon-btn" aria-label="Fechar player"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
               </div>
               <div id="av-player-wrap" class="aspect-video bg-plum rounded-xl overflow-hidden flex items-center justify-center text-paper text-center"></div>
+              <div id="av-external-actions" hidden>
+                <a id="av-open-external" class="nf-btn nf-btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Assistir em nova guia</span></a>
+                <p class="nf-caption">Abre o site de origem em uma guia comum, não anônima.</p>
+              </div>
             </div>
 
             <div id="av-library" class="nf-rows"></div>
@@ -2953,6 +2957,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(catOf(item)==='Galeria de imagens'){openGallery(item,0);return}
   const url=item.url||'';const isAudio=catOf(item)==='Áudios'||AUDIO_RE.test(url);
   const source=isAudio?{kind:'audio',src:url}:videoSource(url);
+  setExternalLink(source?.open||url);
   if(!source){wrap.innerHTML='<div class="text-center text-paper p-5"><i class="fa-solid fa-circle-exclamation text-3xl text-goldLight" aria-hidden="true"></i><p class="mt-2 font-semibold">Formato de link não reconhecido</p><p class="text-xs text-paper/70">Use YouTube, Vimeo, OK.ru, Internet Archive ou um arquivo de vídeo ou áudio público.</p></div>';return;}
   wrap.innerHTML='';
   if(source.kind==='file'||source.kind==='audio')buildMedia(item,source.src,source.kind==='audio');
@@ -2980,7 +2985,8 @@ summary: "Entrada submetida ao repositório enciclopédico."
  function catOf(item){const c=item&&item.category;return AV_CATS.includes(c)?c:(LEGACY_AV[c]||'Filmes & Documentários')}
  function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function icon(cls){const i=document.createElement('i');i.className=cls;i.setAttribute('aria-hidden','true');return i}
- function showPlayer(){const panel=$('av-player-panel');if(panel)panel.hidden=false;const wrap=$('av-player-wrap');if(wrap){wrap.className='aspect-video bg-plum rounded-xl overflow-hidden flex items-center justify-center text-paper text-center';wrap.style.aspectRatio='';wrap.style.height='';wrap.style.padding=''}}
+ function setExternalLink(raw){const actions=$('av-external-actions'),link=$('av-open-external');if(!actions||!link)return;const u=raw?safeUrl(raw):null;actions.hidden=!u;if(u){link.href=u.href;link.setAttribute('aria-label','Assistir em nova guia — '+u.hostname)}else{link.removeAttribute('href');link.removeAttribute('aria-label')}}
+ function showPlayer(){setExternalLink(null);const panel=$('av-player-panel');if(panel)panel.hidden=false;const wrap=$('av-player-wrap');if(wrap){wrap.className='aspect-video bg-plum rounded-xl overflow-hidden flex items-center justify-center text-paper text-center';wrap.style.aspectRatio='';wrap.style.height='';wrap.style.padding=''}}
  function playAndFocus(item){play(item);requestAnimationFrame(()=>$('av-player-panel')?.scrollIntoView({behavior:'smooth',block:'center'}))}
  function openManage(category){const d=$('av-manage');if(!d)return;d.open=true;if(category&&$('av-category'))$('av-category').value=category;d.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('av-title')?.focus({preventScroll:true}),350)}
  function renderBillboard(items){const box=$('av-billboard');if(!box)return;box.innerHTML='';const item=items.find(i=>i.poster)||items[0];if(!item){box.hidden=true;return}box.hidden=false;
@@ -3010,7 +3016,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   
  }
  document.addEventListener('DOMContentLoaded',()=>{
-  $('av-player-close')?.addEventListener('click',()=>{const w=$('av-player-wrap');if(w)w.innerHTML='';const p=$('av-player-panel');if(p)p.hidden=true;$('av-current-caption').textContent='Nenhum vídeo selecionado.';});
+  $('av-player-close')?.addEventListener('click',()=>{setExternalLink(null);const w=$('av-player-wrap');if(w)w.innerHTML='';const p=$('av-player-panel');if(p)p.hidden=true;$('av-current-caption').textContent='Nenhum vídeo selecionado.';});
   $('av-file')?.addEventListener('change',()=>{showPlayer();},{capture:true});
   $('av-add-form')?.addEventListener('submit',e=>{e.preventDefault();const title=$('av-title').value.trim(),url=$('av-url').value.trim();if(!title||!url||!videoSource(url)){alert('Informe um título e um link válido de YouTube, Vimeo, OK.ru, Internet Archive ou arquivo de vídeo público (MP4/WebM/OGV/MKV).');return;}const item={title,category:$('av-category').value,url,description:$('av-description').value.trim()};const btn=e.target.querySelector('[type=submit]');if(!window.acervoAdmin?.saveAudiovisual){alert('Entre na Área administrativa para salvar no catálogo.');return;}if(btn)btn.disabled=true;window.acervoAdmin.saveAudiovisual(item).then(d=>{cloudItems.unshift({...item,key:d.key});e.target.reset();render();play(cloudItems[0])}).catch(err=>alert(err.message||'Não foi possível salvar no catálogo.')).finally(()=>{if(btn)btn.disabled=false});});
   $('av-file')?.addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const isMkv=/\.mkv$/i.test(file.name);if(!file.type.startsWith('video/')&&!isMkv){alert('Selecione um arquivo de vídeo.');return;}const old=window.__acervoLocalVideoUrl;if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(file);window.__acervoLocalVideoUrl=url;const wrap=$('av-player-wrap');wrap.innerHTML='';if(isMkv){const box=document.createElement('div');box.className='p-5 text-center space-y-3';const msg=document.createElement('p');msg.className='font-semibold';msg.textContent='Arquivo MKV selecionado: '+file.name;const note=document.createElement('p');note.className='text-xs text-paper/75';note.textContent='O navegador pode não decodificar MKV. Use o botão abaixo para abrir o arquivo em um player compatível ou no VLC.';const a=document.createElement('a');a.href=url;a.download=file.name;a.textContent='Baixar / salvar arquivo MKV';a.className='inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold';box.append(msg,note,a);wrap.appendChild(box);}else{const v=document.createElement('video');v.src=url;v.controls=true;v.autoplay=false;v.playsInline=true;v.className='w-full h-full object-contain';wrap.appendChild(v);}$('av-current-caption').textContent=file.name+' · arquivo local (não publicado)';});
