@@ -138,6 +138,7 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
     const cat = $('av-form-category').value;
     const gallery = cat === 'Galeria de imagens';
     $('av-media-fields').classList.toggle('hidden', gallery);
+    $('av-form-jellyfin-url').disabled = gallery;
     $('av-gallery-fields').classList.toggle('hidden', !gallery);
     $('av-media-file').accept = cat === 'Áudios' ? 'audio/*' : 'video/*,audio/*';
   }
@@ -151,6 +152,7 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
     $('av-form-language').value = x?.language || '';
     $('av-form-description').value = x?.description || '';
     $('av-form-url').value = x?.url || '';
+    $('av-form-jellyfin-url').value = x?.jellyfinUrl || '';
     $('av-form-poster').value = x?.poster || '';
     $('av-form-poster-alt').value = x?.posterAlt || '';
     $('av-form-transcript').value = x?.transcript || '';
@@ -234,6 +236,7 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
             key: $('av-key').value || undefined,
             title: $('av-form-title').value, category, author: $('av-form-author').value, year: $('av-form-year').value,
             language: $('av-form-language').value, description: $('av-form-description').value, url: $('av-form-url').value.trim(),
+            jellyfinUrl: $('av-form-jellyfin-url').value.trim(),
             poster: $('av-form-poster').value.trim(), posterAlt: $('av-form-poster-alt').value, transcript: $('av-form-transcript').value,
             subtitles: Object.entries(avSubs).map(([lang, src]) => ({ lang, src })), images: avImages,
           },

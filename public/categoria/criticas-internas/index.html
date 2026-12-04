@@ -2957,7 +2957,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(catOf(item)==='Galeria de imagens'){openGallery(item,0);return}
   const url=item.url||'';const isAudio=catOf(item)==='Áudios'||AUDIO_RE.test(url);
   const source=isAudio?{kind:'audio',src:url}:videoSource(url);
-  setExternalLink(source?.open||url);
+  setExternalLink(item.jellyfinUrl||null);
   if(!source){wrap.innerHTML='<div class="text-center text-paper p-5"><i class="fa-solid fa-circle-exclamation text-3xl text-goldLight" aria-hidden="true"></i><p class="mt-2 font-semibold">Formato de link não reconhecido</p><p class="text-xs text-paper/70">Use YouTube, Vimeo, OK.ru, Internet Archive ou um arquivo de vídeo ou áudio público.</p></div>';return;}
   wrap.innerHTML='';
   if(source.kind==='file'||source.kind==='audio')buildMedia(item,source.src,source.kind==='audio');
