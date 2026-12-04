@@ -1353,8 +1353,9 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
 .ex-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.3rem}
 .ex-lead{font-size:.9rem;color:rgba(255,244,249,.75);margin-top:.35rem;max-width:62ch;line-height:1.55}
 .ex-form{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:stretch}
-.ex-tabs{display:flex;border:1px solid rgba(255,244,249,.3);border-radius:.4rem;overflow:hidden}
-.ex-tab{padding:.6rem 1rem;font-weight:700;font-size:.9rem;background:transparent;color:#FFF4F9;cursor:pointer;border:0}
+.ex-tabs{display:flex;flex-wrap:wrap;width:100%;max-width:100%;border:1px solid rgba(255,244,249,.3);border-radius:.4rem;overflow:hidden}
+.ex-tab{flex:1 1 auto;white-space:nowrap;padding:.6rem .6rem;font-weight:700;font-size:.9rem;background:transparent;color:#FFF4F9;cursor:pointer;border:0}
+@media(min-width:640px){.ex-tabs{width:auto}.ex-tab{flex:0 0 auto}}
 .ex-tab[aria-pressed=true]{background:#FF7EB6;color:#090507}
 .ex-tab:focus-visible,.ex-input:focus-visible,.ex-select:focus-visible,.ex-card a:focus-visible,.ex-card button:focus-visible{outline:3px solid #FF7EB6;outline-offset:2px}
 .ex-input,.ex-select{padding:.6rem .8rem;border-radius:.4rem;border:1px solid rgba(255,244,249,.3);background:#090507;color:#FFF4F9;font-size:.95rem}
