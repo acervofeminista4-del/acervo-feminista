@@ -42,6 +42,7 @@ http.createServer(async (req, res) => {
     let rel = decodeURIComponent(url.pathname);
     if (rel === '/favicon.ico') rel = '/favicon.svg';
     if (rel.endsWith('/')) rel += 'index.html';
+    else if (!path.extname(rel) && existsSync(path.join(publicDir, rel, 'index.html'))) rel += '/index.html';
     const file = path.join(publicDir, path.normalize(rel));
     if (!file.startsWith(publicDir) || !existsSync(file)) return res.status(404).end('Not found');
     res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
