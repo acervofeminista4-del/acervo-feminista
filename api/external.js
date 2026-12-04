@@ -145,7 +145,7 @@ async function searchFlickr(q, page) {
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Método não permitido.' });
   const src = String(req.query.src || '');
-  const q = String(req.query.q || '').trim().slice(0, 120);
+  const q = String(req.query.q || '').trim().replace(/\s+/g, ' ').toLowerCase().slice(0, 120);
   const page = Math.min(Math.max(parseInt(req.query.page, 10) || 1, 1), 50);
   if (!['europeana', 'flickr'].includes(src)) return res.status(400).json({ error: 'Fonte inválida.' });
   if (q.length < 2) return res.status(400).json({ error: 'Digite ao menos 2 caracteres para buscar.' });
