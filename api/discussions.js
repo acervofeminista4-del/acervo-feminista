@@ -1,12 +1,19 @@
 import {randomUUID} from 'node:crypto';
 import {Readable} from 'node:stream';
-import {put,get} from '@vercel/blob';
+import {put,get,del} from '@vercel/blob';
 import {sql,requireUser,requireAdmin} from '../lib/auth.js';
 
 const MAX_IMAGES=4;
 const MAX_IMAGE_BYTES=1.5*1024*1024;
 const SIGNATURES={'image/jpeg':[[0xff,0xd8,0xff]],'image/png':[[0x89,0x50,0x4e,0x47]],'image/gif':[[0x47,0x49,0x46,0x38]],'image/webp':[[0x52,0x49,0x46,0x46]]};
 const EXT={'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp'};
+const REACTIONS=['apoio','ideia','forca'];
+
+function summarizeReactions(raw,userId){
+ const out={};
+ for(const key of REACTIONS){const ids=Array.isArray(raw?.[key])?raw[key]:[];if(ids.length)out[key]={count:ids.length,mine:ids.includes(userId)};}
+ return out;
+}
 
 function detectType(buf){for(const [type,sigs] of Object.entries(SIGNATURES)){if(sigs.some(s=>s.every((b,i)=>buf[i]===b))){if(type==='image/webp'&&buf.subarray(8,12).toString('ascii')!=='WEBP')continue;return type;}}return null;}
 
@@ -48,7 +55,7 @@ export default async function handler(req,res){try{
   const user=await requireUser(req);if(!user)return res.status(401).json({error:'Entre para participar das discussões.'});
   const admin=await requireAdmin(req);
   const rows=await sql`SELECT entry_key AS id,title,body,metadata,updated_at FROM public.content_entries WHERE metadata->>'type' IN ('discussion-topic','discussion-comment') AND (metadata->>'status'='approved' OR metadata->>'authorId'=${user.id} OR ${!!admin}) ORDER BY updated_at DESC LIMIT 300`;
-  return res.status(200).json({items:rows.map(r=>({id:r.id,title:r.title,body:r.body,type:r.metadata.type,status:r.metadata.status,parentId:r.metadata.parentId||'',author:r.metadata.authorName||'Participante',images:(r.metadata.images||[]).map(i=>({alt:i.alt||''})),updatedAt:r.updated_at})),moderator:!!admin});
+  return res.status(200).json({items:rows.map(r=>({id:r.id,title:r.title,body:r.body,type:r.metadata.type,status:r.metadata.status,parentId:r.metadata.parentId||'',replyTo:r.metadata.replyTo||'',pinned:!!r.metadata.pinned,mine:r.metadata.authorId===user.id,reactions:summarizeReactions(r.metadata.reactions,user.id),author:r.metadata.authorName||'Participante',images:(r.metadata.images||[]).map(i=>({alt:i.alt||''})),updatedAt:r.updated_at})),moderator:!!admin});
  }
  if(req.method!=='POST')return res.status(405).end();const user=await requireUser(req);if(!user)return res.status(401).json({error:'Login obrigatório.'});const b=req.body||{};
  if(b.action==='moderate'){
@@ -57,12 +64,34 @@ export default async function handler(req,res){try{
   const rows=await sql`UPDATE public.content_entries SET metadata=jsonb_set(metadata,'{status}',${JSON.stringify(b.status)}::jsonb),updated_at=now() WHERE entry_key=${b.id} AND metadata->>'type' IN ('discussion-topic','discussion-comment') RETURNING entry_key`;
   return res.status(rows.length?200:404).json({ok:!!rows.length});
  }
- const title=String(b.title||'').trim(),body=String(b.body||'').trim(),parent=String(b.parentId||'');
+ if(b.action==='react'){
+  const key=String(b.key||''),id=String(b.id||'');
+  if(!REACTIONS.includes(key)||!id)return res.status(400).json({error:'Reação inválida.'});
+  const rows=await sql`UPDATE public.content_entries SET metadata=jsonb_set(metadata,'{reactions}',COALESCE(metadata->'reactions','{}'::jsonb)||jsonb_build_object(${key}::text,CASE WHEN COALESCE(metadata->'reactions'->(${key}::text),'[]'::jsonb) @> to_jsonb(${user.id}::text) THEN COALESCE((SELECT jsonb_agg(v) FROM jsonb_array_elements(COALESCE(metadata->'reactions'->(${key}::text),'[]'::jsonb)) v WHERE v<>to_jsonb(${user.id}::text)),'[]'::jsonb) ELSE COALESCE(metadata->'reactions'->(${key}::text),'[]'::jsonb)||to_jsonb(${user.id}::text) END)) WHERE entry_key=${id} AND metadata->>'type' IN ('discussion-topic','discussion-comment') AND metadata->>'status'='approved' RETURNING entry_key`;
+  return res.status(rows.length?200:404).json({ok:!!rows.length});
+ }
+ if(b.action==='pin'){
+  if(!await requireAdmin(req))return res.status(403).json({error:'Somente a administradora pode fixar tópicos.'});
+  const rows=await sql`UPDATE public.content_entries SET metadata=jsonb_set(metadata,'{pinned}',${JSON.stringify(!!b.pinned)}::jsonb) WHERE entry_key=${String(b.id||'')} AND metadata->>'type'='discussion-topic' RETURNING entry_key`;
+  return res.status(rows.length?200:404).json({ok:!!rows.length});
+ }
+ if(b.action==='delete'){
+  const id=String(b.id||'');
+  const found=await sql`SELECT metadata FROM public.content_entries WHERE entry_key=${id} AND metadata->>'type' IN ('discussion-topic','discussion-comment')`;
+  if(!found.length)return res.status(404).json({error:'Mensagem não encontrada.'});
+  if(found[0].metadata.authorId!==user.id&&!await requireAdmin(req))return res.status(403).json({error:'Você só pode apagar as suas próprias mensagens.'});
+  const removed=await sql`DELETE FROM public.content_entries WHERE metadata->>'type' IN ('discussion-topic','discussion-comment') AND (entry_key=${id} OR metadata->>'parentId'=${id}) RETURNING metadata`;
+  const paths=removed.flatMap(r=>(r.metadata.images||[]).map(i=>i.pathname)).filter(p=>p?.startsWith('media/discussions/'));
+  if(paths.length)await del(paths).catch(e=>console.error(e));
+  return res.status(200).json({ok:true,removed:removed.length});
+ }
+ const title=String(b.title||'').trim(),body=String(b.body||'').trim(),parent=String(b.parentId||''),replyTo=parent?String(b.replyTo||''):'';
  let images;try{images=parseImages(b.images);}catch(e){return res.status(400).json({error:e.message});}
  if((!body&&!images.length)||body.length>10000||(!parent&&(!title||title.length>180)))return res.status(400).json({error:'Informe título (até 180 caracteres) e texto (até 10.000 caracteres) ou uma imagem.'});
  if(parent){const p=await sql`SELECT entry_key FROM public.content_entries WHERE entry_key=${parent} AND metadata->>'type'='discussion-topic' AND metadata->>'status'='approved'`;if(!p.length)return res.status(400).json({error:'Tópico não disponível.'});}
+ if(replyTo){const q=await sql`SELECT entry_key FROM public.content_entries WHERE entry_key=${replyTo} AND metadata->>'type'='discussion-comment' AND metadata->>'parentId'=${parent} AND metadata->>'status'='approved'`;if(!q.length)return res.status(400).json({error:'A mensagem respondida não está mais disponível.'});}
  const id='discussion-'+randomUUID();
- const metadata={type:parent?'discussion-comment':'discussion-topic',status:images.length?'uploading':'pending',parentId:parent,authorId:user.id,authorName:String(b.authorName||'Participante').trim().slice(0,80)||'Participante',images:[]};
+ const metadata={type:parent?'discussion-comment':'discussion-topic',status:images.length?'uploading':'pending',parentId:parent,...(replyTo?{replyTo}:{}),authorId:user.id,authorName:String(b.authorName||'Participante').trim().slice(0,80)||'Participante',images:[]};
  // Lock + counted insert run in one transaction so simultaneous requests cannot all pass the 5-per-minute check.
  const [,reserved]=await sql.transaction([
   sql`SELECT pg_advisory_xact_lock(hashtext(${'discussions:'+user.id}))`,
