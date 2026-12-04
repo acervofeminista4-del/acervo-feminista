@@ -1,5 +1,6 @@
 import { upload } from '@vercel/blob/client';
 import { initSubtitleEditor, prepareSubtitle } from './subtitle-editor.js';
+import { initYoutubeSubtitles } from './youtube-subtitles.js';
 
 const LANGS = [
   ['pt', 'Português'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['el', 'Ελληνικά'],
@@ -47,6 +48,8 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
       if (subtitles === avSubs) renderSubs();
     },
   });
+
+  initYoutubeSubtitles({ $, api, message, getSubtitles: () => avSubs, openSubtitleEditor });
 
   function renderSubs() {
     subsBox.replaceChildren();

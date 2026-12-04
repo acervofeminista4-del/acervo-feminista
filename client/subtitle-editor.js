@@ -65,9 +65,9 @@ export function initSubtitleEditor({ $, putPublic, message, onSaved }) {
     } finally { setBusy(false); }
   };
 
-  return async function openEditor(code, label, subtitles) {
+  return async function openEditor(code, label, subtitles, draft) {
     current = { code, subtitles };
-    $('av-sub-editor-title').textContent = `${subtitles[code] ? 'Revisar / editar' : 'Criar legenda'} — ${label}`;
+    $('av-sub-editor-title').textContent = `${draft !== undefined ? 'Revisar rascunho automático' : subtitles[code] ? 'Revisar / editar' : 'Criar legenda'} — ${label}`;
     $('av-sub-editor-status').classList.add('hidden');
     text.lang = code;
     text.dir = code === 'ar' ? 'rtl' : 'ltr';
@@ -76,7 +76,9 @@ export function initSubtitleEditor({ $, putPublic, message, onSaved }) {
     setBusy(true);
     let loaded = false;
     try {
-      if (subtitles[code]) {
+      if (draft !== undefined) {
+        text.value = prepareSubtitle(draft);
+      } else if (subtitles[code]) {
         message('av-sub-editor-status', 'Carregando legenda…', 'info');
         const response = await fetch(subtitles[code]);
         if (!response.ok) throw new Error('Não foi possível carregar a legenda. Feche e tente novamente.');
@@ -86,7 +88,7 @@ export function initSubtitleEditor({ $, putPublic, message, onSaved }) {
       } else {
         text.value = 'WEBVTT\n\n00:00:00.000 --> 00:00:03.000\nEscreva a primeira fala aqui.\n';
       }
-      original = text.value;
+      original = draft !== undefined ? '' : text.value;
       loaded = true;
       $('av-sub-editor-status').classList.add('hidden');
     } catch (err) {
