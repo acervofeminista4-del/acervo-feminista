@@ -11,6 +11,11 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="keywords" content="feminismo, feminismo marxista, reprodução social, acervo feminista, Silvia Federici, Alexandra Kollontai, glossário feminista, literatura feminista, traduções, feminismo negro, transfeminismo">
     <meta name="theme-color" content="#090507">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Acervo Feminista">
+    <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Acervo Feminista">
     <meta property="og:locale" content="pt_BR">
@@ -222,6 +227,9 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                     <button type="button" onclick="jumpToCategory('Tradições Teóricas e Vertentes')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Vertente &amp; Tradição Teórica
                     </button>
+                    <button type="button" onclick="jumpToCategory('Bibliografias')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                        Bibliografia
+                    </button>
                     <button type="button" onclick="jumpToCategory('Literatura Feminista')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Literatura
                     </button>
@@ -421,6 +429,12 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                         Críticas Internas
                     </button>
                 </div>
+            </div>
+
+            <div id="export-bar" class="pt-4 mt-4 border-t border-plum/10 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-muted">Exportar referências</span>
+                <button type="button" onclick="downloadBibliography('current')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-plum/30 text-plum hover:bg-plum hover:text-paper transition cursor-pointer"><i class="fa-solid fa-quote-right mr-1"></i>BibTeX da categoria atual</button>
+                <button type="button" onclick="downloadBibliography('all')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-plum/30 text-plum hover:bg-plum hover:text-paper transition cursor-pointer"><i class="fa-solid fa-download mr-1"></i>BibTeX de todo o acervo</button>
             </div>
 
             <!-- Thematic Axes Pills -->
@@ -1327,6 +1341,30 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
 .nf-btn:focus-visible,.nf-card:focus-visible,.nf-icon-btn:focus-visible,.nf-arrow:focus-visible,.nf-remove:focus-visible,.nf-manage summary:focus-visible{outline:3px solid #FF7EB6;outline-offset:2px}
 .nf-btn-primary{background:#FFF4F9;color:#090507}.nf-btn-primary:hover{background:#FF7EB6}
 .nf-btn-ghost{background:rgba(255,244,249,.18);color:#FFF4F9}.nf-btn-ghost:hover{background:rgba(255,244,249,.3)}
+.ex{margin:2rem 1.5rem 0;padding:1.25rem;border:1px solid rgba(255,244,249,.18);border-radius:.6rem;background:rgba(255,244,249,.05);color:#FFF4F9}
+.ex-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.3rem}
+.ex-lead{font-size:.9rem;color:rgba(255,244,249,.75);margin-top:.35rem;max-width:62ch;line-height:1.55}
+.ex-form{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:stretch}
+.ex-tabs{display:flex;border:1px solid rgba(255,244,249,.3);border-radius:.4rem;overflow:hidden}
+.ex-tab{padding:.6rem 1rem;font-weight:700;font-size:.9rem;background:transparent;color:#FFF4F9;cursor:pointer;border:0}
+.ex-tab[aria-pressed=true]{background:#FF7EB6;color:#090507}
+.ex-tab:focus-visible,.ex-input:focus-visible,.ex-select:focus-visible,.ex-card a:focus-visible,.ex-card button:focus-visible{outline:3px solid #FF7EB6;outline-offset:2px}
+.ex-input,.ex-select{padding:.6rem .8rem;border-radius:.4rem;border:1px solid rgba(255,244,249,.3);background:#090507;color:#FFF4F9;font-size:.95rem}
+.ex-input{flex:1 1 14rem;min-width:0}
+.ex-status{margin-top:.9rem;font-size:.85rem;color:rgba(255,244,249,.8)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.8rem;margin-top:1rem;padding:0;list-style:none}
+.ex-card{display:flex;flex-direction:column;background:#090507;border:1px solid rgba(255,244,249,.15);border-radius:.45rem;overflow:hidden}
+.ex-thumb{position:relative;aspect-ratio:4/3;background:rgba(255,244,249,.08);border:0;padding:0;cursor:pointer;display:block;width:100%}
+.ex-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ex-type{position:absolute;left:.4rem;top:.4rem;background:#090507;color:#FFF4F9;font-size:.65rem;font-weight:800;letter-spacing:.06em;padding:.15rem .4rem;border-radius:.25rem}
+.ex-meta{padding:.6rem .7rem;display:flex;flex-direction:column;gap:.25rem;flex:1}
+.ex-name{font-size:.85rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ex-sub{font-size:.75rem;color:rgba(255,244,249,.7);line-height:1.35}
+.ex-rights{font-size:.7rem;font-weight:700;color:#FF7EB6}
+.ex-link{margin-top:auto;font-size:.75rem;font-weight:700;color:#FF7EB6;text-decoration:underline}
+.ex-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.ex-note{font-size:.75rem;color:rgba(255,244,249,.65);margin-top:.9rem;line-height:1.5;max-width:70ch}
+@media(max-width:480px){.ex{margin:1.5rem .75rem 0;padding:1rem}.ex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nf-player{margin:0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
  .nf-player[hidden]{display:none}
  .nf-player video::cue{font-family:"Helvetica Neue",Arial,"Liberation Sans",sans-serif;font-size:clamp(15px,2.3vw,26px);font-weight:500;line-height:1.35;color:#fff;background-color:rgba(8,4,6,.62);text-shadow:0 0 2px #000,0 1px 3px rgba(0,0,0,.9);letter-spacing:.01em}
@@ -1437,6 +1475,29 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
             </div>
 
             <div id="av-library" class="nf-rows"></div>
+<section id="av-external" class="ex" aria-labelledby="ex-title">
+  <h3 id="ex-title" class="ex-title">Buscar em acervos abertos</h3>
+  <p class="ex-lead">Pesquise imagens, vídeos e registros sonoros na Europeana e no Flickr, veja em galeria com crédito e licença e salve no catálogo.</p>
+  <form id="ex-form" class="ex-form" role="search">
+    <div class="ex-tabs" role="group" aria-label="Acervo">
+      <button type="button" class="ex-tab" data-src="europeana" aria-pressed="true">Europeana</button>
+      <button type="button" class="ex-tab" data-src="flickr" aria-pressed="false">Flickr</button>
+    </div>
+    <label class="sr-only" for="ex-q">Termo de busca</label>
+    <input id="ex-q" class="ex-input" type="search" maxlength="120" placeholder="Ex.: greve de mulheres, sufragistas, feminismo negro" autocomplete="off" required>
+    <label class="sr-only" for="ex-type">Tipo de mídia</label>
+    <select id="ex-type" class="ex-select"><option value="">Todos os tipos</option><option value="IMAGE">Imagens</option><option value="VIDEO">Vídeos</option><option value="SOUND">Áudios</option></select>
+    <button type="submit" class="nf-btn nf-btn-primary"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Buscar</span></button>
+  </form>
+  <p id="ex-status" class="ex-status" role="status" aria-live="polite"></p>
+  <ul id="ex-grid" class="ex-grid"></ul>
+  <div id="ex-actions" class="ex-actions" hidden>
+    <button type="button" id="ex-open" class="nf-btn nf-btn-ghost"><i class="fa-regular fa-images" aria-hidden="true"></i><span>Ver imagens em galeria</span></button>
+    <button type="button" id="ex-more" class="nf-btn nf-btn-ghost"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Mais resultados</span></button>
+    <button type="button" id="ex-save" class="nf-btn nf-btn-primary"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>Salvar galeria no catálogo</span></button>
+  </div>
+  <p id="ex-note" class="ex-note"></p>
+</section>
 <dialog id="av-gallery" class="gl-dialog" aria-labelledby="gl-title"><div class="gl-head"><div><h3 id="gl-title" class="gl-heading"></h3><p id="gl-count" class="gl-count" aria-live="polite"></p></div><button type="button" class="gl-close nf-btn nf-btn-ghost"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Fechar</span></button></div>
 <figure class="gl-figure"><button type="button" class="gl-prev gl-nav" aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><img id="gl-img" alt="" decoding="async"><button type="button" class="gl-next gl-nav" aria-label="Próxima imagem"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button><figcaption id="gl-caption" class="gl-caption"></figcaption></figure>
 <div class="gl-foot"><a id="gl-original" class="gl-original" target="_blank" rel="noopener"></a><span class="gl-hint">Use as setas do teclado para navegar</span></div><div id="gl-strip" class="gl-strip" role="group" aria-label="Miniaturas"></div></dialog>
@@ -1527,6 +1588,8 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                 <button type="button" onclick="toggleReaderFullscreen()">Tela cheia</button>
                 <button type="button" onclick="openReaderInNewTab()">Ler em outra guia</button>
                 <button type="button" onclick="downloadCurrentEntry()">Baixar texto (.md)</button>
+                <button type="button" onclick="downloadCurrentEntryAs('txt')">Baixar (.txt)</button>
+                <button type="button" onclick="downloadCurrentEntryAs('bib')">Citação (.bib)</button>
                 <label for="reader-pdf-input">Abrir PDF</label>
                 <input id="reader-pdf-input" type="file" accept="application/pdf,.pdf" hidden="" onchange="openLocalReaderPdf(event)">
                 <button type="button" onclick="closeLocalReaderPdf()" id="reader-pdf-close" style="display:none">Voltar ao texto</button>
@@ -1819,6 +1882,19 @@ summary: "Entrada submetida ao repositório enciclopédico."
         ];
 
         const INITIAL_ENTRIES = [
+            {
+                id: 'bibliografia-feminismos-marxistas-reproducao-social',
+                title: 'Bibliografia básica: feminismos marxistas e reprodução social',
+                author: 'Acervo Feminista (organização coletiva)',
+                year: 2025,
+                category: 'Bibliografias',
+                language: 'pt',
+                translator: '',
+                featured: false,
+                axes: ['Feminismos Marxistas', 'TRS', 'Vertente & Tradição Teórica'],
+                summary: 'Lista de leituras de base sobre trabalho doméstico, reprodução social e opressão das mulheres, para consulta e exportação em BibTeX.',
+                body: '## Leituras de base\n\n- Silvia Federici. *Calibã e a Bruxa: mulheres, corpo e acumulação primitiva*. 2004.\n- Angela Davis. *Mulheres, Raça e Classe*. 1981.\n- Lise Vogel. *Marxism and the Oppression of Women: Toward a Unitary Theory*. 1983.\n- Mariarosa Dalla Costa & Selma James. *The Power of Women and the Subversion of the Community*. 1972.\n- Tithi Bhattacharya (org.). *Social Reproduction Theory: Remapping Class, Recentering Oppression*. 2017.\n- Alexandra Kollontai. *A Mulher Trabalhadora na Produção e na Família*. 1921.\n\nUse o botão BibTeX para baixar a citação desta lista ou exporte toda a categoria.'
+            },
             {
                 id: 'reproducao-social-e-trabalho-domestico',
                 title: 'Reprodução Social, Trabalho Doméstico e Acumulação Capitalista',
@@ -2302,9 +2378,13 @@ summary: "Entrada submetida ao repositório enciclopédico."
                     </div>
 
                     <div class="pt-3 border-t border-plum/15 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap gap-1">${axesHtml}</div>
-                        <span class="text-xs font-mono font-semibold text-plum group-hover:text-crimson">
-                            Ler →
+  <div class="flex flex-wrap gap-1">${axesHtml}</div>
+  <span class="flex items-center gap-1.5">
+  <button type="button" onclick="downloadEntryAs(${jsArg(entry.id)}, 'txt', event)" class="px-2 py-1 rounded-md border border-plum/30 text-[11px] font-mono font-semibold text-plum hover:bg-plum hover:text-paper transition cursor-pointer" aria-label="Baixar texto de ${escapeHtml(entry.title)}"><i class="fa-solid fa-download mr-1"></i>TXT</button>
+  <button type="button" onclick="downloadEntryAs(${jsArg(entry.id)}, 'bib', event)" class="px-2 py-1 rounded-md border border-plum/30 text-[11px] font-mono font-semibold text-plum hover:bg-plum hover:text-paper transition cursor-pointer" aria-label="Baixar BibTeX de ${escapeHtml(entry.title)}"><i class="fa-solid fa-quote-right mr-1"></i>BibTeX</button>
+  </span>
+  <span class="text-xs font-mono font-semibold text-plum group-hover:text-crimson">
+  Ler →
                         </span>
                     </div>
                 </article>
@@ -2783,11 +2863,15 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(id&&/^[\w-]{6,}$/.test(id))return {kind:'youtube',src:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)};
   if(host.endsWith('vimeo.com')){const m=u.pathname.match(/\/(\d+)/);if(m)return {kind:'vimeo',src:'https://player.vimeo.com/video/'+m[1]};}
   if((host==='archive.org'||host==='www.archive.org')&&/^\/(?:details|embed)\/[^/]+/.test(u.pathname)){const m=u.pathname.match(/^\/(?:details|embed)\/([^/]+)/);if(m&&/^[a-zA-Z0-9._-]+$/.test(m[1]))return {kind:'archive',src:'https://archive.org/embed/'+encodeURIComponent(m[1]),open:'https://archive.org/details/'+encodeURIComponent(m[1])};}
-  if(/\.mkv(?:$|[?#])/i.test(u.href))return {kind:'mkv',src:u.href};
+  if(/(^|\.)primacast\.com$/.test(host)||/(^|\.)playerjs\.(io|com)$/.test(host)||host==='player.cloudinary.com')return {kind:'embed',src:u.href,provider:host};
+  const EXTERNAL={'arquivonacional.gov.br':'Arquivo Nacional','sian.an.gov.br':'Arquivo Nacional (SIAN)','europeana.eu':'Europeana','pro.europeana.eu':'Europeana','pdimagearchive.org':'Public Domain Image Archive','flickr.com':'Flickr','flic.kr':'Flickr'};
+  const ext=Object.keys(EXTERNAL).find(h=>host===h||host.endsWith('.'+h));
+  if(ext)return {kind:'external',src:u.href,provider:EXTERNAL[ext]};
+  if(/\.(mkv|avi|wmv|flv|ts|m3u8?|mpg|mpeg)(?:$|[?#])/i.test(u.pathname))return {kind:'mkv',src:u.href};
   if(/\.(mp4|webm|ogv|ogg|mov)(?:$|[?#])/i.test(u.href))return {kind:'file',src:u.href};
   return null;
  }
- const MOOLAadeItem={title:'Moolaadé (2004) — Ousmane Sembène',category:'Filmes & Documentários',year:2004,author:'Ousmane Sembène',language:'Bambara',subtitles:[{lang:'pt',src:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt'},{lang:'en',src:'/legendas/moolaade-en.vtt'}],url:'https://archive.org/download/moolaade-2004/Moolaad%C3%A9%20%282004%29%20USA%20New%20Yorker%20Video%20NTSC%20DVD.mp4',description:'Filme de Ousmane Sembène, 2004. Reprodução a partir do Internet Archive. Legendas em português e inglês disponíveis; as demais faixas aparecem aqui assim que forem publicadas.',subtitle:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt',subtitleLang:'pt',poster:'/api/media?p=media%2Fpublic%2F63c3a390ba6b19b2.webp'};
+ const MOOLAadeItem={title:'Moolaadé (2004) — Ousmane Sembène',category:'Filmes & Documentários',year:2004,author:'Ousmane Sembène',language:'Bambara',subtitles:[{lang:'pt',src:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt'},{lang:'en',src:'/legendas/moolaade-en.vtt'},{lang:'es',src:'/legendas/moolaade-es.vtt'},{lang:'fr',src:'/legendas/moolaade-fr.vtt'},{lang:'de',src:'/legendas/moolaade-de.vtt'},{lang:'el',src:'/legendas/moolaade-el.vtt'},{lang:'ru',src:'/legendas/moolaade-ru.vtt'},{lang:'ar',src:'/legendas/moolaade-ar.vtt'},{lang:'hi',src:'/legendas/moolaade-hi.vtt'},{lang:'zh',src:'/legendas/moolaade-zh.vtt'},{lang:'ja',src:'/legendas/moolaade-ja.vtt'}],url:'https://archive.org/download/moolaade-2004/Moolaad%C3%A9%20%282004%29%20USA%20New%20Yorker%20Video%20NTSC%20DVD.mp4',description:'Filme de Ousmane Sembène, 2004. Reprodução a partir do Internet Archive. Legendas em 11 idiomas: português, inglês, espanhol, francês, alemão, grego, russo, árabe, hindi, chinês e japonês.',subtitle:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt',subtitleLang:'pt',poster:'/api/media?p=media%2Fpublic%2F63c3a390ba6b19b2.webp'};
  let cloudItems=[];
  const notMoolaade=item=>!(/moolaad[eé]/i.test((item.title||'')+' '+(item.url||'')));
  function read(){return [MOOLAadeItem,...cloudItems.filter(notMoolaade)]}
@@ -2829,7 +2913,8 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(!source){wrap.innerHTML='<div class="text-center text-paper p-5"><i class="fa-solid fa-circle-exclamation text-3xl text-goldLight" aria-hidden="true"></i><p class="mt-2 font-semibold">Formato de link não reconhecido</p><p class="text-xs text-paper/70">Use YouTube, Vimeo, Internet Archive ou um arquivo de vídeo ou áudio público.</p></div>';return;}
   wrap.innerHTML='';
   if(source.kind==='file'||source.kind==='audio')buildMedia(item,source.src,source.kind==='audio');
-  else if(source.kind==='mkv'){const box=el('div','p-5 text-center flex flex-col items-center gap-3');box.append(el('p','font-semibold','Arquivo MKV detectado'),el('p','text-xs text-paper/75','MKV não é reproduzido de forma consistente pelos navegadores. Abra o arquivo no VLC ou baixe-o para assistir.'));const a=el('a','inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold','Abrir / baixar arquivo MKV');a.href=source.src;a.target='_blank';a.rel='noopener noreferrer';box.append(a);wrap.append(box)}
+  else if(source.kind==='mkv'){const box=el('div','p-5 text-center flex flex-col items-center gap-3');const ext=(source.src.split(/[?#]/)[0].split('.').pop()||'').toUpperCase();box.append(el('p','font-semibold','Formato '+ext+' detectado'),el('p','text-xs text-paper/75','Este formato não é reproduzido de forma consistente pelos navegadores. Abra o arquivo no VLC ou baixe-o para assistir.'));const row=el('div','flex flex-wrap items-center justify-center gap-2');const v=el('a','inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold','Abrir no VLC');v.href='vlc://'+source.src;const a=el('a','inline-block rounded-lg border border-paper/40 text-paper px-4 py-2 text-sm font-bold','Baixar arquivo');a.href=source.src;a.target='_blank';a.rel='noopener noreferrer';row.append(v,a);box.append(row);wrap.append(box)}
+  else if(source.kind==='external'){const box=el('div','p-5 text-center flex flex-col items-center gap-3');box.append(el('p','font-semibold','Acervo externo: '+source.provider),el('p','text-xs text-paper/75','Esta fonte não permite ser exibida dentro de outra página. Abra o registro no site de origem.'));const a=el('a','inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold','Ver em '+source.provider);a.href=source.src;a.target='_blank';a.rel='noopener noreferrer';box.append(a);wrap.append(box)}
   else{const f=document.createElement('iframe');f.src=source.src;f.title=item.title||'Vídeo';f.className='w-full h-full';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';wrap.append(f)}
   $('av-current-caption').textContent=(item.title||'Mídia')+' · '+catOf(item)+(item.description?' — '+item.description:'');
  }
@@ -2839,7 +2924,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   $('gl-title').textContent=item.title;$('gl-count').textContent='Imagem '+(index+1)+' de '+item.images.length;
   const img=$('gl-img');img.src=im.src;img.alt=im.alt||'';if(im.width){img.width=im.width;img.height=im.height}else{img.removeAttribute('width');img.removeAttribute('height')}
   $('gl-caption').textContent=[im.alt,im.caption].filter(Boolean).join(' — ');
-  const o=$('gl-original');o.href=im.src;o.textContent='Abrir em resolução original'+(im.width?' ('+im.width+' × '+im.height+' px)':'');
+  const o=$('gl-original');o.href=im.link||im.src;o.textContent=im.link?'Ver registro no site de origem':'Abrir em resolução original'+(im.width?' ('+im.width+' × '+im.height+' px)':'');
   dlg.querySelector('.gl-prev').disabled=index===0;dlg.querySelector('.gl-next').disabled=index===item.images.length-1;
   const strip=$('gl-strip');strip.replaceChildren();item.images.forEach((x,i)=>{const b=el('button','gl-thumb'+(i===index?' is-active':''));b.type='button';b.setAttribute('aria-label','Ver imagem '+(i+1)+(x.alt?': '+x.alt:''));if(i===index)b.setAttribute('aria-current','true');const t=document.createElement('img');t.src=x.src;t.alt='';t.loading='lazy';b.append(t);b.addEventListener('click',()=>{galleryState.index=i;renderGallery()});strip.append(b)})}
  function stepGallery(d){if(!galleryState)return;const n=galleryState.index+d;if(n<0||n>=galleryState.item.images.length)return;galleryState.index=n;renderGallery()}
@@ -2999,7 +3084,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
    const s=$('lib-lang');[...new Set(items.map(x=>langCode(x.language)).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;s.append(o)});render()}).catch(()=>{$('lib-count').textContent='Biblioteca indisponível no momento.'})});
 })();
 </script>
-<!--seo-map:start--><nav id="mapa-do-site" aria-label="Mapa do site" style="background:#090507;color:#fff4f9;padding:32px 24px;border-top:2px solid #e11d74"><div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px"><div><h2 style="margin:0 0 8px;font-weight:700">Acervo Feminista</h2><a href="/">Página inicial</a></div><div><h2 style="margin:0 0 8px;font-weight:700">Categorias</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/categoria/ensaios-e-artigos/">Ensaios &amp; Artigos</a></li><li><a href="/categoria/traducoes/">Traduções</a></li><li><a href="/categoria/criticas-internas/">Críticas Internas</a></li><li><a href="/categoria/glossario/">Glossário</a></li><li><a href="/categoria/autoras-es/">Autoras(es)</a></li><li><a href="/categoria/vertente-e-tradicao-teorica/">Vertente e Tradição Teórica</a></li><li><a href="/categoria/tradicao-marxista/">Tradição Marxista</a></li><li><a href="/categoria/literatura-feminista/">Literatura Feminista</a></li><li><a href="/categoria/bibliografias/">Bibliografias</a></li><li><a href="/categoria/galeria-de-imagens/">Galeria de imagens</a></li></ul></div><div><h2 style="margin:0 0 8px;font-weight:700">Seções</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/secao/audiovisual/">Audiovisual</a></li><li><a href="/secao/biblioteca/">Biblioteca</a></li><li><a href="/secao/busca-integrada/">Busca integrada</a></li><li><a href="/secao/discussao/">Discussão</a></li><li><a href="/secao/english/">English</a></li><li><a href="/secao/espanol/">Español</a></li></ul></div><div><h2 style="margin:0 0 8px;font-weight:700">Audiovisual</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/audiovisual/documentarios-e-filmes/">Documentários &amp; Filmes</a></li><li><a href="/audiovisual/palestras-e-conferencias/">Palestras &amp; Conferências</a></li><li><a href="/audiovisual/aulas/">Aulas</a></li><li><a href="/audiovisual/audios/">Áudios</a></li><li><a href="/audiovisual/registros-de-manifestacoes/">Registros de Manifestações</a></li><li><a href="/audiovisual/galeria-de-fotografias-e-imagens/">Galeria de Fotografias &amp; Imagens</a></li></ul></div></div></nav><!--seo-map:end--><script src="/assets/routes.js" defer></script></body></html>
+<script src="/assets/routes.js" defer></script><script src="/assets/routes.js" defer></script><!--seo-map:start--><nav id="mapa-do-site" aria-label="Mapa do site" style="background:#090507;color:#fff4f9;padding:32px 24px;border-top:2px solid #e11d74"><div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px"><div><h2 style="margin:0 0 8px;font-weight:700">Acervo Feminista</h2><a href="/">Página inicial</a></div><div><h2 style="margin:0 0 8px;font-weight:700">Categorias</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/categoria/ensaios-e-artigos/">Ensaios &amp; Artigos</a></li><li><a href="/categoria/traducoes/">Traduções</a></li><li><a href="/categoria/criticas-internas/">Críticas Internas</a></li><li><a href="/categoria/glossario/">Glossário</a></li><li><a href="/categoria/autoras-es/">Autoras(es)</a></li><li><a href="/categoria/vertente-e-tradicao-teorica/">Vertente e Tradição Teórica</a></li><li><a href="/categoria/tradicao-marxista/">Tradição Marxista</a></li><li><a href="/categoria/literatura-feminista/">Literatura Feminista</a></li><li><a href="/categoria/bibliografias/">Bibliografias</a></li><li><a href="/categoria/galeria-de-imagens/">Galeria de imagens</a></li></ul></div><div><h2 style="margin:0 0 8px;font-weight:700">Seções</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/secao/audiovisual/">Audiovisual</a></li><li><a href="/secao/biblioteca/">Biblioteca</a></li><li><a href="/secao/busca-integrada/">Busca integrada</a></li><li><a href="/secao/discussao/">Discussão</a></li><li><a href="/secao/english/">English</a></li><li><a href="/secao/espanol/">Español</a></li></ul></div><div><h2 style="margin:0 0 8px;font-weight:700">Audiovisual</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/audiovisual/documentarios-e-filmes/">Documentários &amp; Filmes</a></li><li><a href="/audiovisual/palestras-e-conferencias/">Palestras &amp; Conferências</a></li><li><a href="/audiovisual/aulas/">Aulas</a></li><li><a href="/audiovisual/audios/">Áudios</a></li><li><a href="/audiovisual/registros-de-manifestacoes/">Registros de Manifestações</a></li><li><a href="/audiovisual/galeria-de-fotografias-e-imagens/">Galeria de Fotografias &amp; Imagens</a></li></ul></div></div></nav><!--seo-map:end--><script src="/assets/routes.js" defer></script></body></html>
 <script id="acervo-cloud-admin-link">
 document.addEventListener('DOMContentLoaded',function(){
  if(document.getElementById('acervo-admin-shortcut'))return;
@@ -3030,5 +3115,6 @@ document.addEventListener('DOMContentLoaded',async function(){
 });
 </script>
 <script type="module" src="/assets/editor.js"></script>
+<script src="/assets/export.js" defer></script>
 
 <script type="module" src="/assets/community.js"></script>

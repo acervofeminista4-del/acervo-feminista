@@ -10,7 +10,7 @@ for (const file of ['.env.development.local', '.env.local']) if (existsSync(file
 const root = process.cwd();
 const publicDir = path.join(root, 'public');
 const port = Number(process.env.PORT) || 3000;
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.vtt': 'text/vtt', '.json': 'application/json', '.ico': 'image/x-icon' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.vtt': 'text/vtt', '.json': 'application/json', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.bib': 'application/x-bibtex; charset=utf-8', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.pdf': 'application/pdf' };
 
 function enhance(res) {
   res.status = code => { res.statusCode = code; return res; };
@@ -41,6 +41,8 @@ http.createServer(async (req, res) => {
     }
     let rel = decodeURIComponent(url.pathname);
     if (rel === '/favicon.ico') rel = '/favicon.svg';
+    else if (rel === '/admin') rel = '/admin.html';
+    else if (rel === '/senha') rel = '/senha.html';
     if (rel.endsWith('/')) rel += 'index.html';
     else if (!path.extname(rel) && existsSync(path.join(publicDir, rel, 'index.html'))) rel += '/index.html';
     const file = path.join(publicDir, path.normalize(rel));

@@ -227,6 +227,9 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                     <button type="button" onclick="jumpToCategory('Tradições Teóricas e Vertentes')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Vertente &amp; Tradição Teórica
                     </button>
+                    <button type="button" onclick="jumpToCategory('Bibliografias')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
+                        Bibliografia
+                    </button>
                     <button type="button" onclick="jumpToCategory('Literatura Feminista')" class="px-2.5 py-1.5 rounded-lg bg-plumMid hover:bg-crimson text-paper transition cursor-pointer">
                         Literatura
                     </button>
@@ -426,6 +429,12 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                         Críticas Internas
                     </button>
                 </div>
+            </div>
+
+            <div id="export-bar" class="pt-4 mt-4 border-t border-plum/10 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-muted">Exportar referências</span>
+                <button type="button" onclick="downloadBibliography('current')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-plum/30 text-plum hover:bg-plum hover:text-paper transition cursor-pointer"><i class="fa-solid fa-quote-right mr-1"></i>BibTeX da categoria atual</button>
+                <button type="button" onclick="downloadBibliography('all')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-plum/30 text-plum hover:bg-plum hover:text-paper transition cursor-pointer"><i class="fa-solid fa-download mr-1"></i>BibTeX de todo o acervo</button>
             </div>
 
             <!-- Thematic Axes Pills -->
@@ -1579,6 +1588,8 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
                 <button type="button" onclick="toggleReaderFullscreen()">Tela cheia</button>
                 <button type="button" onclick="openReaderInNewTab()">Ler em outra guia</button>
                 <button type="button" onclick="downloadCurrentEntry()">Baixar texto (.md)</button>
+                <button type="button" onclick="downloadCurrentEntryAs('txt')">Baixar (.txt)</button>
+                <button type="button" onclick="downloadCurrentEntryAs('bib')">Citação (.bib)</button>
                 <label for="reader-pdf-input">Abrir PDF</label>
                 <input id="reader-pdf-input" type="file" accept="application/pdf,.pdf" hidden="" onchange="openLocalReaderPdf(event)">
                 <button type="button" onclick="closeLocalReaderPdf()" id="reader-pdf-close" style="display:none">Voltar ao texto</button>
@@ -1871,6 +1882,19 @@ summary: "Entrada submetida ao repositório enciclopédico."
         ];
 
         const INITIAL_ENTRIES = [
+            {
+                id: 'bibliografia-feminismos-marxistas-reproducao-social',
+                title: 'Bibliografia básica: feminismos marxistas e reprodução social',
+                author: 'Acervo Feminista (organização coletiva)',
+                year: 2025,
+                category: 'Bibliografias',
+                language: 'pt',
+                translator: '',
+                featured: false,
+                axes: ['Feminismos Marxistas', 'TRS', 'Vertente & Tradição Teórica'],
+                summary: 'Lista de leituras de base sobre trabalho doméstico, reprodução social e opressão das mulheres, para consulta e exportação em BibTeX.',
+                body: '## Leituras de base\n\n- Silvia Federici. *Calibã e a Bruxa: mulheres, corpo e acumulação primitiva*. 2004.\n- Angela Davis. *Mulheres, Raça e Classe*. 1981.\n- Lise Vogel. *Marxism and the Oppression of Women: Toward a Unitary Theory*. 1983.\n- Mariarosa Dalla Costa & Selma James. *The Power of Women and the Subversion of the Community*. 1972.\n- Tithi Bhattacharya (org.). *Social Reproduction Theory: Remapping Class, Recentering Oppression*. 2017.\n- Alexandra Kollontai. *A Mulher Trabalhadora na Produção e na Família*. 1921.\n\nUse o botão BibTeX para baixar a citação desta lista ou exporte toda a categoria.'
+            },
             {
                 id: 'reproducao-social-e-trabalho-domestico',
                 title: 'Reprodução Social, Trabalho Doméstico e Acumulação Capitalista',
@@ -2354,9 +2378,13 @@ summary: "Entrada submetida ao repositório enciclopédico."
                     </div>
 
                     <div class="pt-3 border-t border-plum/15 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap gap-1">${axesHtml}</div>
-                        <span class="text-xs font-mono font-semibold text-plum group-hover:text-crimson">
-                            Ler →
+  <div class="flex flex-wrap gap-1">${axesHtml}</div>
+  <span class="flex items-center gap-1.5">
+  <button type="button" onclick="downloadEntryAs(${jsArg(entry.id)}, 'txt', event)" class="px-2 py-1 rounded-md border border-plum/30 text-[11px] font-mono font-semibold text-plum hover:bg-plum hover:text-paper transition cursor-pointer" aria-label="Baixar texto de ${escapeHtml(entry.title)}"><i class="fa-solid fa-download mr-1"></i>TXT</button>
+  <button type="button" onclick="downloadEntryAs(${jsArg(entry.id)}, 'bib', event)" class="px-2 py-1 rounded-md border border-plum/30 text-[11px] font-mono font-semibold text-plum hover:bg-plum hover:text-paper transition cursor-pointer" aria-label="Baixar BibTeX de ${escapeHtml(entry.title)}"><i class="fa-solid fa-quote-right mr-1"></i>BibTeX</button>
+  </span>
+  <span class="text-xs font-mono font-semibold text-plum group-hover:text-crimson">
+  Ler →
                         </span>
                     </div>
                 </article>
@@ -3056,7 +3084,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
    const s=$('lib-lang');[...new Set(items.map(x=>langCode(x.language)).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;s.append(o)});render()}).catch(()=>{$('lib-count').textContent='Biblioteca indisponível no momento.'})});
 })();
 </script>
-<!--seo-map:start--><nav id="mapa-do-site" aria-label="Mapa do site" style="background:#090507;color:#fff4f9;padding:32px 24px;border-top:2px solid #e11d74"><div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px"><div><h2 style="margin:0 0 8px;font-weight:700">Acervo Feminista</h2><a href="/">Página inicial</a></div><div><h2 style="margin:0 0 8px;font-weight:700">Categorias</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/categoria/ensaios-e-artigos/">Ensaios &amp; Artigos</a></li><li><a href="/categoria/traducoes/">Traduções</a></li><li><a href="/categoria/criticas-internas/">Críticas Internas</a></li><li><a href="/categoria/glossario/">Glossário</a></li><li><a href="/categoria/autoras-es/">Autoras(es)</a></li><li><a href="/categoria/vertente-e-tradicao-teorica/">Vertente e Tradição Teórica</a></li><li><a href="/categoria/tradicao-marxista/">Tradição Marxista</a></li><li><a href="/categoria/literatura-feminista/">Literatura Feminista</a></li><li><a href="/categoria/bibliografias/">Bibliografias</a></li><li><a href="/categoria/galeria-de-imagens/">Galeria de imagens</a></li></ul></div><div><h2 style="margin:0 0 8px;font-weight:700">Seções</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/secao/audiovisual/">Audiovisual</a></li><li><a href="/secao/biblioteca/">Biblioteca</a></li><li><a href="/secao/busca-integrada/">Busca integrada</a></li><li><a href="/secao/discussao/">Discussão</a></li><li><a href="/secao/english/">English</a></li><li><a href="/secao/espanol/">Español</a></li></ul></div><div><h2 style="margin:0 0 8px;font-weight:700">Audiovisual</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/audiovisual/documentarios-e-filmes/">Documentários &amp; Filmes</a></li><li><a href="/audiovisual/palestras-e-conferencias/">Palestras &amp; Conferências</a></li><li><a href="/audiovisual/aulas/">Aulas</a></li><li><a href="/audiovisual/audios/">Áudios</a></li><li><a href="/audiovisual/registros-de-manifestacoes/">Registros de Manifestações</a></li><li><a href="/audiovisual/galeria-de-fotografias-e-imagens/">Galeria de Fotografias &amp; Imagens</a></li></ul></div></div></nav><!--seo-map:end--><script src="/assets/routes.js" defer></script></body></html>
+<script src="/assets/routes.js" defer></script><script src="/assets/routes.js" defer></script><!--seo-map:start--><nav id="mapa-do-site" aria-label="Mapa do site" style="background:#090507;color:#fff4f9;padding:32px 24px;border-top:2px solid #e11d74"><div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px"><div><h2 style="margin:0 0 8px;font-weight:700">Acervo Feminista</h2><a href="/">Página inicial</a></div><div><h2 style="margin:0 0 8px;font-weight:700">Categorias</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/categoria/ensaios-e-artigos/">Ensaios &amp; Artigos</a></li><li><a href="/categoria/traducoes/">Traduções</a></li><li><a href="/categoria/criticas-internas/">Críticas Internas</a></li><li><a href="/categoria/glossario/">Glossário</a></li><li><a href="/categoria/autoras-es/">Autoras(es)</a></li><li><a href="/categoria/vertente-e-tradicao-teorica/">Vertente e Tradição Teórica</a></li><li><a href="/categoria/tradicao-marxista/">Tradição Marxista</a></li><li><a href="/categoria/literatura-feminista/">Literatura Feminista</a></li><li><a href="/categoria/bibliografias/">Bibliografias</a></li><li><a href="/categoria/galeria-de-imagens/">Galeria de imagens</a></li></ul></div><div><h2 style="margin:0 0 8px;font-weight:700">Seções</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/secao/audiovisual/">Audiovisual</a></li><li><a href="/secao/biblioteca/">Biblioteca</a></li><li><a href="/secao/busca-integrada/">Busca integrada</a></li><li><a href="/secao/discussao/">Discussão</a></li><li><a href="/secao/english/">English</a></li><li><a href="/secao/espanol/">Español</a></li></ul></div><div><h2 style="margin:0 0 8px;font-weight:700">Audiovisual</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><li><a href="/audiovisual/documentarios-e-filmes/">Documentários &amp; Filmes</a></li><li><a href="/audiovisual/palestras-e-conferencias/">Palestras &amp; Conferências</a></li><li><a href="/audiovisual/aulas/">Aulas</a></li><li><a href="/audiovisual/audios/">Áudios</a></li><li><a href="/audiovisual/registros-de-manifestacoes/">Registros de Manifestações</a></li><li><a href="/audiovisual/galeria-de-fotografias-e-imagens/">Galeria de Fotografias &amp; Imagens</a></li></ul></div></div></nav><!--seo-map:end--><script src="/assets/routes.js" defer></script></body></html>
 <script id="acervo-cloud-admin-link">
 document.addEventListener('DOMContentLoaded',function(){
  if(document.getElementById('acervo-admin-shortcut'))return;
@@ -3087,5 +3115,6 @@ document.addEventListener('DOMContentLoaded',async function(){
 });
 </script>
 <script type="module" src="/assets/editor.js"></script>
+<script src="/assets/export.js" defer></script>
 
 <script type="module" src="/assets/community.js"></script>
