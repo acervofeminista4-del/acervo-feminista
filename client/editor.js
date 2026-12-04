@@ -1,5 +1,5 @@
-import { createAuthClient } from 'https://esm.sh/@neon/auth';
-import { upload } from 'https://esm.sh/@vercel/blob/client';
+import { createAuthClient } from '@neon/auth';
+import { upload } from '@vercel/blob/client';
 const auth=createAuthClient('https://ep-floral-mode-bdo78d85.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth');
 async function request(body){const t=await auth.token();if(!t.data?.token)throw new Error('Entre na Área administrativa para salvar.');const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t.data.token},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Falha ao salvar.');return d;}
 window.acervoAdmin={async save(entry,file){if(file){const t=await auth.token();if(!t.data?.token)throw new Error('Entre na Área administrativa para enviar arquivos.');const blob=await upload('media/'+file.name,file,{access:'private',handleUploadUrl:'/api/upload-token',headers:{Authorization:'Bearer '+t.data.token}});entry.attachment={pathname:blob.pathname,name:file.name,contentType:file.type,size:file.size};}await request({action:'saveEntry',entry_key:entry.id,title:entry.title,body:entry.body,section:entry.category,metadata:entry});},saveAudiovisual(item){return request({action:'saveAudiovisual',item});},deleteAudiovisual(key){return request({action:'deleteAudiovisual',key});}};

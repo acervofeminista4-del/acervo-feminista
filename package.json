@@ -16,6 +16,8 @@
     "dev": "node scripts/dev.mjs",
     "build:admin": "esbuild client/admin.js --bundle --minify --format=esm --outfile=public/assets/admin.bundle.js",
     "build:seo": "node scripts/build-seo.mjs",
-    "build:senha": "esbuild client/senha.js --bundle --minify --format=esm --outfile=public/assets/senha.bundle.js"
+    "build:senha": "esbuild client/senha.js --bundle --minify --format=esm --outfile=public/assets/senha.bundle.js",
+    "build:community": "esbuild client/community.js --bundle --minify --format=esm --outfile=public/assets/community.bundle.js",
+    "build:editor": "esbuild client/editor.js --bundle --minify --format=esm --outfile=public/assets/editor.bundle.js"
   }
 }

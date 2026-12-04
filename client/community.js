@@ -1,4 +1,4 @@
-import {createAuthClient} from 'https://esm.sh/@neon/auth';
+import {createAuthClient} from '@neon/auth';
 const auth=createAuthClient('https://ep-floral-mode-bdo78d85.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth');
 
 const css=`

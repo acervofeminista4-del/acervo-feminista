@@ -7,7 +7,11 @@ const EMAIL_PATTERN=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ADMIN_EMAIL='acervofeminista4@gmail.com';
 
 const siteUrl=()=>String(process.env.NEXT_PUBLIC_SITE_URL||'https://acervofeminista.site').replace(/\/+$/,'');
-const signingKey=()=>createHash('sha256').update('verify-email:'+(process.env.CRON_SECRET||process.env.RESEND_API_KEY||'')).digest();
+const signingKey=()=>{
+ const secret=process.env.VERIFY_EMAIL_SECRET||process.env.CRON_SECRET;
+ if(!secret||secret.length<16)throw new Error('Segredo de verificação ausente');
+ return createHash('sha256').update('verify-email:'+secret).digest();
+};
 const sign=(data)=>createHmac('sha256',signingKey()).update(data).digest('base64url');
 
 function createToken(email){
