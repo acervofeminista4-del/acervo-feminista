@@ -14,6 +14,23 @@
   "buildCommand": "",
   "installCommand": "npm install",
   "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/(categoria|secao|audiovisual)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/(categoria|secao|audiovisual)/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/favicon.ico",
