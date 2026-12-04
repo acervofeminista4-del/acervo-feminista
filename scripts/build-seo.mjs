@@ -22,10 +22,10 @@ async function loadEntries() {
     const { neon } = await import('@neondatabase/serverless');
     const sql = neon(process.env.DATABASE_URL);
     const rows = await sql`SELECT title, section, metadata FROM public.content_entries WHERE COALESCE(metadata->>'type','entry') = 'entry' ORDER BY updated_at DESC`;
-    const articles = await sql`SELECT title, category, author, year, axes FROM public.articles WHERE status='published' ORDER BY published_at DESC NULLS LAST`;
+    const articles = await sql`SELECT title, category, author, year, axes, language, translator FROM public.articles WHERE status='published' ORDER BY published_at DESC NULLS LAST`;
     return [
-      ...rows.map((x) => ({ title: x.title, category: x.section, author: x.metadata?.author, year: x.metadata?.year, axes: x.metadata?.axes || [] })),
-      ...articles.map((x) => ({ title: x.title, category: x.category, author: x.author, year: x.year, axes: x.axes || [] })),
+      ...rows.map((x) => ({ title: x.title, category: x.section, author: x.metadata?.author, year: x.metadata?.year, axes: x.metadata?.axes || [], language: x.metadata?.language, translator: x.metadata?.translator })),
+      ...articles.map((x) => ({ title: x.title, category: x.category, author: x.author, year: x.year, axes: x.axes || [], language: x.language, translator: x.translator })),
     ];
   } catch (e) {
     console.warn('Sem acesso ao banco; listas de entradas não serão incluídas:', e.message);
@@ -36,7 +36,8 @@ async function loadEntries() {
 const strip = (html) => html
   .replace(/<!--seo-head:start-->[\s\S]*?<!--seo-head:end-->/g, '')
   .replace(/<!--seo-banner:start-->[\s\S]*?<!--seo-banner:end-->/g, '')
-  .replace(/<!--seo-map:start-->[\s\S]*?<!--seo-map:end-->/g, '');
+  .replace(/<!--seo-map:start-->[\s\S]*?<!--seo-map:end-->/g, '')
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '');
 
 function sitemapNav() {
   const groups = ['categoria', 'secao', 'audiovisual'].map((kind) => {
@@ -59,20 +60,93 @@ function banner(r, entries) {
   return `<!--seo-banner:start--><div id="rota-atual" style="background:#fff4f9;border-bottom:2px solid #090507;padding:16px 24px"><div style="max-width:1200px;margin:0 auto"><nav aria-label="Trilha de navegação" style="display:flex;flex-wrap:wrap;gap:8px">${crumbs.join('<span aria-hidden="true">›</span>')}</nav><h2 style="margin:8px 0 4px;font-weight:700">${esc(r.label)}</h2><p style="margin:0;max-width:75ch">${esc(r.description)}</p>${list}</div></div><!--seo-banner:end-->`;
 }
 
-function jsonLd(r, entries) {
+const ORG_ID = SITE + '/#org';
+const WEBSITE_ID = SITE + '/#website';
+const LOGO = { '@type': 'ImageObject', '@id': SITE + '/#logo', url: SITE + '/assets/media/og-acervo.jpg', contentUrl: SITE + '/assets/media/og-acervo.jpg', caption: 'Acervo Feminista' };
+const SITE_DESCRIPTION = 'Repositório enciclopédico colaborativo de textos, traduções, glossário, literatura e críticas internas na tradição marxista.';
+const LANG_TAG = (value) => {
+  const v = String(value || '').toLowerCase();
+  if (/^en|ingl/.test(v)) return 'en';
+  if (/^es|espa/.test(v)) return 'es';
+  if (/^fr|franc/.test(v)) return 'fr';
+  if (/^pt|portu/.test(v)) return 'pt-BR';
+  return undefined;
+};
+const PAGE_TYPE = {
+  'audiovisual': 'CollectionPage', 'galeria-de-fotografias-e-imagens': ['CollectionPage', 'ImageGallery'], 'galeria-de-imagens': ['CollectionPage', 'ImageGallery'],
+  'documentarios-e-filmes': ['CollectionPage', 'VideoGallery'], 'palestras-e-conferencias': ['CollectionPage', 'VideoGallery'], 'aulas': ['CollectionPage', 'VideoGallery'],
+  'registros-de-manifestacoes': ['CollectionPage', 'VideoGallery'], 'audios': 'CollectionPage',
+  'busca-integrada': 'SearchResultsPage', 'discussao': 'CollectionPage', 'biblioteca': 'CollectionPage',
+};
+const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
+
+function entryNode(r, e) {
+  const inLanguage = LANG_TAG(e.language);
+  if (r.category === 'Glossário') return clean({ '@type': 'DefinedTerm', name: e.title, inDefinedTermSet: urlOf(r) + '#termos' });
+  if (r.category === 'Autoras(es)') return clean({ '@type': 'Person', name: e.title });
+  if (r.category === 'Bibliografias') return clean({ '@type': 'CreativeWork', name: e.title, author: e.author ? { '@type': 'Person', name: e.author } : undefined, datePublished: e.year ? String(e.year) : undefined, inLanguage });
+  if (r.category === 'Galeria de imagens') return clean({ '@type': 'ImageObject', name: e.title });
+  const type = r.category === 'Literatura Feminista' ? 'CreativeWork' : 'ScholarlyArticle';
+  return clean({
+    '@type': type, headline: e.title, name: e.title,
+    author: e.author ? { '@type': 'Person', name: e.author } : undefined,
+    translator: e.translator ? { '@type': 'Person', name: e.translator } : undefined,
+    datePublished: e.year ? String(e.year) : undefined,
+    inLanguage, keywords: (e.axes || []).join(', ') || undefined,
+    isAccessibleForFree: true, publisher: { '@id': ORG_ID },
+  });
+}
+
+function siteNodes() {
+  return [
+    clean({
+      '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE + '/', name: 'Acervo Feminista', alternateName: 'Acervo Feminista — Repositório Enciclopédico',
+      description: SITE_DESCRIPTION, inLanguage: ['pt-BR', 'en', 'es', 'fr'], publisher: { '@id': ORG_ID },
+    }),
+    clean({
+      '@type': 'Organization', '@id': ORG_ID, name: 'Acervo Feminista', url: SITE + '/', description: SITE_DESCRIPTION,
+      logo: { '@id': SITE + '/#logo' }, image: { '@id': SITE + '/#logo' },
+      knowsAbout: ['Feminismo', 'Teoria da reprodução social', 'Feminismo marxista', 'Trabalho doméstico', 'Interseccionalidade'],
+    }),
+    LOGO,
+  ];
+}
+
+function homeGraph() {
+  const sections = ROUTES.filter((r) => r.kind !== 'audiovisual' || r.slug === 'audiovisual');
+  return [
+    ...siteNodes(),
+    clean({
+      '@type': ['WebPage', 'CollectionPage'], '@id': SITE + '/#page', url: SITE + '/', name: 'Acervo Feminista — Repositório Enciclopédico',
+      description: SITE_DESCRIPTION, inLanguage: 'pt-BR', isPartOf: { '@id': WEBSITE_ID }, about: { '@id': ORG_ID },
+      primaryImageOfPage: { '@id': SITE + '/#logo' }, dateModified: new Date().toISOString().slice(0, 10),
+      mainEntity: { '@type': 'ItemList', '@id': SITE + '/#navegacao', name: 'Seções e categorias do acervo', numberOfItems: sections.length, itemListElement: sections.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.label, url: urlOf(r) })) },
+    }),
+  ];
+}
+
+function routeGraph(r, entries) {
   const parent = r.parent ? ROUTES.find((x) => x.slug === r.parent) : null;
   const trail = [{ name: 'Início', url: SITE + '/' }];
   if (r.kind === 'audiovisual') trail.push({ name: 'Audiovisual', url: `${SITE}/secao/audiovisual/` });
   else if (parent) trail.push({ name: parent.label, url: urlOf(parent) });
   trail.push({ name: r.label, url: urlOf(r) });
-  const graph = [
-    {
-      '@type': 'CollectionPage', '@id': urlOf(r) + '#page', url: urlOf(r), name: titleOf(r), description: r.description,
-      inLanguage: r.lang || 'pt-BR', isPartOf: { '@id': SITE + '/#website' },
-      ...(entries.length ? { mainEntity: { '@type': 'ItemList', numberOfItems: entries.length, itemListElement: entries.slice(0, 40).map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title })) } } : {}),
-    },
-    { '@type': 'BreadcrumbList', itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url })) },
-  ];
+  const lang = r.lang === 'en' ? 'en' : r.lang === 'es' ? 'es' : 'pt-BR';
+  const page = clean({
+    '@type': PAGE_TYPE[r.slug] || 'CollectionPage', '@id': urlOf(r) + '#page', url: urlOf(r), name: titleOf(r), description: r.description,
+    inLanguage: lang, isPartOf: { '@id': WEBSITE_ID }, publisher: { '@id': ORG_ID }, isAccessibleForFree: true,
+    primaryImageOfPage: { '@id': SITE + '/#logo' }, dateModified: new Date().toISOString().slice(0, 10),
+    breadcrumb: { '@id': urlOf(r) + '#breadcrumb' },
+    ...(parent ? { isPartOf: [{ '@id': WEBSITE_ID }, { '@id': urlOf(parent) + '#page' }] } : {}),
+    ...(r.axis ? { about: { '@type': 'Thing', name: r.axis } } : r.kind === 'categoria' ? { about: { '@type': 'Thing', name: r.category } } : {}),
+    ...(r.slug === 'glossario' ? { mainEntity: { '@type': 'DefinedTermSet', '@id': urlOf(r) + '#termos', name: 'Glossário Feminista', inLanguage: 'pt-BR', ...(entries.length ? { hasDefinedTerm: entries.slice(0, 100).map((e) => entryNode(r, e)) } : {}) } }
+      : entries.length ? { mainEntity: { '@type': 'ItemList', numberOfItems: entries.length, itemListElement: entries.slice(0, 100).map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title, item: entryNode(r, e) })) } } : {}),
+  });
+  const breadcrumb = { '@type': 'BreadcrumbList', '@id': urlOf(r) + '#breadcrumb', itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url })) };
+  return [...siteNodes(), page, breadcrumb];
+}
+
+function jsonLd(graph) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
@@ -115,15 +189,16 @@ await writeFile(path.join(publicDir, 'assets', 'routes.js'), `window.__ACERVO_RO
 const baseHtml = strip(await readFile(path.join(publicDir, 'index.html'), 'utf8'));
 const allEntries = await loadEntries();
 
-const home = injectBeforeLastBody(baseHtml, `${sitemapNav()}<script src="/assets/routes.js" defer></script>`);
-await writeFile(path.join(publicDir, 'index.html'), home.replace('<script src="/assets/routes.js" defer></script>', '<script src="/assets/routes.js" defer></script>'));
+const homeHead = injectHead(baseHtml, `<script type="application/ld+json">${jsonLd(homeGraph())}</script>`);
+const home = injectBeforeLastBody(homeHead, `${sitemapNav()}<script src="/assets/routes.js" defer></script>`);
+await writeFile(path.join(publicDir, 'index.html'), home);
 
 for (const dir of ['categoria', 'secao', 'audiovisual']) await rm(path.join(publicDir, dir), { recursive: true, force: true });
 
 for (const r of ROUTES) {
   const entries = entriesFor(r, allEntries);
   let html = applyMeta(baseHtml, r);
-  html = injectHead(html, `<script type="application/ld+json">${jsonLd(r, entries)}</script><script>window.__ACERVO_ROUTE=${JSON.stringify({ path: routePath(r) })}</script>`);
+  html = injectHead(html, `<script type="application/ld+json">${jsonLd(routeGraph(r, entries))}</script><script>window.__ACERVO_ROUTE=${JSON.stringify({ path: routePath(r) })}</script>`);
   html = html.replace(/(<section id="topo")/, `${banner(r, entries)}$1`);
   html = injectBeforeLastBody(html, `${sitemapNav()}<script src="/assets/routes.js" defer></script>`);
   const dir = path.join(publicDir, r.kind, r.slug);
