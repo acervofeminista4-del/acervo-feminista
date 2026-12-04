@@ -6,7 +6,7 @@ const auth=createAuthClient('https://ep-floral-mode-bdo78d85.neonauth.c-8.us-eas
 let bearer='';let entryMetadata={};const $=id=>document.getElementById(id);
 function message(id,text,kind='ok'){const el=$(id);el.textContent=text;el.className='status '+(kind==='error'?'error':kind==='ok'?'ok':'');el.classList.remove('hidden');}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function token(){const r=await auth.token();if(r.error||!r.data?.token)throw new Error(r.error?.message||'Sessão expirada. Entre novamente.');bearer=r.data.token;return bearer;}
+async function token(){const r=await auth.token();if(r.error||!(r.data?.token||r.data?.session?.token))throw new Error(r.error?.message||'Sessão expirada. Entre novamente.');bearer=(r.data?.token||r.data?.session?.token);return bearer;}
 async function api(url,options={}){await token();const res=await fetch(url,{...options,headers:{'Content-Type':'application/json','Authorization':'Bearer '+bearer,...(options.headers||{})}});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(res.status===401?'Sua sessão não foi autorizada como administradora. Saia e entre novamente; se persistir, informe esta mensagem.':data.error||'Falha na operação ('+res.status+').');return data;}
 async function showPanel(user){await api('/api/admin?kind=entries');$('login').classList.add('hidden');$('panel').classList.remove('hidden');$('signed-user').textContent=user?.email||'Administradora';loadAll();}
 function showLogin(){$('panel').classList.add('hidden');$('login').classList.remove('hidden');}
