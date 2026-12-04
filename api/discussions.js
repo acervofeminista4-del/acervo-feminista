@@ -91,7 +91,11 @@ export default async function handler(req,res){try{
  if(parent){const p=await sql`SELECT entry_key FROM public.content_entries WHERE entry_key=${parent} AND metadata->>'type'='discussion-topic' AND metadata->>'status'='approved'`;if(!p.length)return res.status(400).json({error:'Tópico não disponível.'});}
  if(replyTo){const q=await sql`SELECT entry_key FROM public.content_entries WHERE entry_key=${replyTo} AND metadata->>'type'='discussion-comment' AND metadata->>'parentId'=${parent} AND metadata->>'status'='approved'`;if(!q.length)return res.status(400).json({error:'A mensagem respondida não está mais disponível.'});}
  const id='discussion-'+randomUUID();
- const metadata={type:parent?'discussion-comment':'discussion-topic',status:images.length?'uploading':'pending',parentId:parent,...(replyTo?{replyTo}:{}),authorId:user.id,authorName:String(b.authorName||'Participante').trim().slice(0,80)||'Participante',images:[]};
+ const isModerator=!!await requireAdmin(req);
+ const requestedName=String(b.authorName||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,80);
+ const reservedName=/modera|admin|acervo\s*feminista|equipe|oficial/i.test(requestedName.normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+ const authorName=isModerator?(requestedName||'Moderação'):(!requestedName||reservedName?'Participante':requestedName);
+ const metadata={type:parent?'discussion-comment':'discussion-topic',status:images.length?'uploading':'pending',parentId:parent,...(replyTo?{replyTo}:{}),authorId:user.id,authorName,images:[]};
  // Lock + counted insert run in one transaction so simultaneous requests cannot all pass the 5-per-minute check.
  const [,reserved]=await sql.transaction([
   sql`SELECT pg_advisory_xact_lock(hashtext(${'discussions:'+user.id}))`,
