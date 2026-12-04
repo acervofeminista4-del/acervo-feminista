@@ -45,7 +45,7 @@ export const ROUTES = [
   },
   {
     kind: 'secao', slug: 'audiovisual', label: 'Audiovisual', target: 'section-audiovisual',
-    description: 'Acervo audiovisual no estilo streaming: documentários, filmes, palestras, aulas, áudios, registros de manifestações e galeria de fotografias, com conteúdos do Internet Archive.',
+    description: 'Acervo audiovisual no estilo streaming: documentários, filmes, palestras, entrevistas, aulas, áudios, registros de manifestações e galeria de fotografias, com conteúdos do Internet Archive.',
   },
   {
     kind: 'secao', slug: 'biblioteca', label: 'Biblioteca', target: 'section-biblioteca',
@@ -72,6 +72,7 @@ export const ROUTES = [
   ...[
     ['documentarios-e-filmes', 'Documentários & Filmes', 'Filmes & Documentários', 'Documentários e filmes sobre feminismos, lutas das mulheres e história do movimento, com reprodução direta do Internet Archive e legendas.'],
     ['palestras-e-conferencias', 'Palestras & Conferências', 'Palestras & Conferências', 'Palestras, conferências e debates com teóricas e militantes feministas, em vídeo e áudio.'],
+    ['entrevistas', 'Entrevistas', 'Entrevistas', 'Entrevistas com teóricas, militantes e outras vozes dos feminismos, em vídeo e áudio.'],
     ['aulas', 'Aulas', 'Aulas', 'Aulas e cursos gravados sobre teoria feminista, reprodução social, história e crítica.'],
     ['audios', 'Áudios', 'Áudios', 'Áudios, audiolivros e leituras de textos feministas para ouvir online.'],
     ['registros-de-manifestacoes', 'Registros de Manifestações', 'Registros de Manifestações', 'Registros audiovisuais de manifestações, greves e atos feministas e de trabalhadoras.'],

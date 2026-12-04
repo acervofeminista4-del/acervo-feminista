@@ -83,6 +83,7 @@
     ['Título', 'Title', 'Título', 'Titre'],
     ['Categoria', 'Category', 'Categoría', 'Catégorie'],
     ['Filmes & Documentários', 'Films & Documentaries', 'Películas y documentales', 'Films et documentaires'],
+    ['Entrevistas', 'Interviews', 'Entrevistas', 'Entretiens'],
     ['Palestras & Conferências', 'Talks & Lectures', 'Charlas y conferencias', 'Conférences'],
     ['Aulas', 'Classes', 'Clases', 'Cours'],
     ['Áudios', 'Audio', 'Audios', 'Audio'],
