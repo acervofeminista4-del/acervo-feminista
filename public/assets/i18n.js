@@ -5,6 +5,9 @@
 
   // [pt, en, es, fr]
   const T = [
+    ['Ferramenta de download de mídia', 'Media download tool', 'Herramienta de descarga de medios', 'Outil de téléchargement de médias'],
+    ['A integração do “Ad Downloader” ficará pendente até identificarmos o aplicativo ou endereço oficial correto.', 'The “Ad Downloader” integration is on hold until we identify the correct official app or address.', 'La integración de “Ad Downloader” quedará pendiente hasta que identifiquemos la aplicación o la dirección oficial correcta.', 'L’intégration de « Ad Downloader » reste en attente jusqu’à ce que nous identifiions l’application ou l’adresse officielle correcte.'],
+    ['Resultados de serviços externos; disponibilidade e acesso dependem de cada catálogo.', 'Results come from external services; availability and access depend on each catalog.', 'Resultados de servicios externos; la disponibilidad y el acceso dependen de cada catálogo.', 'Résultats issus de services externes ; la disponibilité et l’accès dépendent de chaque catalogue.'],
     ['Pular para o conteúdo', 'Skip to content', 'Saltar al contenido', 'Aller au contenu'],
     ['REPOSITÓRIO ENCICLOPÉDICO ABERTO', 'OPEN ENCYCLOPEDIC REPOSITORY', 'REPOSITORIO ENCICLOPÉDICO ABIERTO', 'RÉPERTOIRE ENCYCLOPÉDIQUE OUVERT'],
     ['Indexar / Upar Texto', 'Index / Upload Text', 'Indexar / Subir texto', 'Indexer / Téléverser un texte'],

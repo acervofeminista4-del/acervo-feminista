@@ -16,7 +16,7 @@ Suporte a URLs do YouTube e recortes: https://ai-sdk.dev/providers/ai-sdk-provid
 1. Entre no administrativo, abra Audiovisual e crie ou edite uma produção.
 2. Em Arquivo de mídia, informe o link HTTPS do YouTube. O horário `t` do link é ignorado: a geração começa sempre em 00:00.
 3. Em Gerar legenda inicial pelo áudio, selecione o idioma realmente falado e informe a duração total exata do vídeo em `HH:MM:SS`. A duração não é descoberta automaticamente; se estiver errada, a cobertura será incompleta ou incluirá intervalos inexistentes.
-4. Confirme o processamento do conteúdo pelo Google e a possibilidade de cobrança. Use apenas conteúdo que você tenha autorização para processar.
+4. Confirme o processamento do conteúdo pelo Google e a possibilidade de cobrança.
 5. Mantenha a janela aberta enquanto os trechos de 3 minutos são processados em sequência. O limite do aplicativo é 2 horas, sujeito também às restrições e à disponibilidade da API/modelo. Limite de 60 chamadas por administradora por hora.
 6. Se houver falha, continue do último trecho concluído na mesma janela. Parar aguarda a chamada em andamento e não evita sua cobrança. Uma nova tentativa do trecho com falha também pode ser cobrada.
 7. Abra o rascunho no editor, confira as falas e tempos com o vídeo, salve a legenda no formulário e, por fim, salve e publique a produção. A geração não substitui legendas por conta própria.

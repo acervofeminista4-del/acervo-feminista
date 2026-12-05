@@ -6,15 +6,15 @@
   const SOURCES = {
     europeana: { name: 'Europeana', note: 'Resultados com reutilização aberta, via API da Europeana.' },
     flickr: { name: 'Flickr', note: 'Fotos publicadas com licença aberta ou sem restrições conhecidas.' },
-    internetarchive: { name: 'Internet Archive', note: 'Os direitos variam por item: confira a licença na página de origem antes de reutilizar.' },
+    internetarchive: { name: 'Internet Archive', note: 'Resultados de imagens, vídeos e áudios do Internet Archive.' },
     arquivonacional: { name: 'Arquivo Nacional', note: 'Imagens do Arquivo Nacional (Brasil) publicadas no Wikimedia Commons, pois o portal do Arquivo Nacional não permite consulta automatizada.' },
-    wikimedia: { name: 'Wikimedia Commons', note: 'Imagens do Wikimedia Commons: a licença varia por arquivo, então confira crédito e licença na página de origem antes de reutilizar.' },
+    wikimedia: { name: 'Wikimedia Commons', note: 'Imagens do Wikimedia Commons, com informações da página de origem.' },
     openverse: { name: 'Openverse', note: 'Imagens com licenças abertas (Creative Commons e domínio público) reunidas pelo Openverse; a licença varia por imagem.' },
     pixabay: { name: 'Pixabay', note: 'Imagens do Pixabay sob a Licença Pixabay, que permite uso livre com poucas restrições.' },
-    unsplash: { name: 'Unsplash', note: 'Fotos do Unsplash sob a Licença Unsplash. Credite a autoria sempre que possível.' },
-    pexels: { name: 'Pexels', note: 'Fotos do Pexels sob a Licença Pexels, que permite uso livre. Credite a autoria sempre que possível.' },
+    unsplash: { name: 'Unsplash', note: 'Fotos do Unsplash sob a Licença Unsplash.' },
+    pexels: { name: 'Pexels', note: 'Fotos do Pexels sob a Licença Pexels, que permite uso livre.' },
     dominiopublico: { name: 'Domínio Público', note: 'O portal Domínio Público (MEC) bloqueia consultas automatizadas. Use o botão para abrir a busca já preenchida.', linkOnly: true },
-    google: { name: 'Google Imagens', note: 'O Google não oferece API gratuita de imagens. A busca abre já filtrada por “licenças Creative Commons e outras”; confira a licença de cada imagem na página de origem.', linkOnly: true },
+    google: { name: 'Google Imagens', note: 'O Google não oferece API gratuita de imagens. A busca abre já filtrada por “licenças Creative Commons e outras”.', linkOnly: true },
   };
   const TYPE_LABELS = { IMAGE: 'IMAGEM', VIDEO: 'VÍDEO', SOUND: 'ÁUDIO' };
 
@@ -128,7 +128,7 @@
     meta.append(el('p', 'ex-name', item.title));
     const sub = [item.creator, item.institution].filter(Boolean).join(' · ');
     if (sub) meta.append(el('p', 'ex-sub', sub));
-    meta.append(el('p', 'ex-rights', item.rights || 'Licença: confira na origem'));
+    meta.append(el('p', 'ex-rights', item.rights || 'Licença não informada'));
     const link = el('a', 'ex-link', 'Ver no site de origem');
     link.href = item.link;
     link.target = '_blank';
@@ -267,7 +267,7 @@
       await window.acervoAdmin.saveAudiovisual({
         title: g.title,
         category: 'Galeria de imagens',
-        description: `Imagens de ${SOURCES[state.src].name} reunidas a partir da busca “${state.q}”. Direitos: confira cada registro na origem.`,
+        description: `Imagens de ${SOURCES[state.src].name} reunidas a partir da busca “${state.q}”.`,
         images: g.images.slice(0, 200),
       });
       status.textContent = 'Galeria salva no catálogo. Recarregue a página para vê-la na seção Galeria de imagens.';
