@@ -150,7 +150,7 @@
 :focus-visible{outline:3px solid #FF2A85!important;outline-offset:3px}
 .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
 .lib-card{display:flex;flex-direction:column;height:100%;border:2px solid #090507;border-radius:1rem;overflow:hidden;background:inherit;box-shadow:4px 4px 0 #090507}
-.lib-cover{aspect-ratio:2/3;background:#f1e4ea;display:flex;align-items:center;justify-content:center;overflow:hidden}.lib-cover img{width:100%;height:100%;object-fit:cover}.lib-cover i{font-size:2.5rem;opacity:.5}
+.lib-cover{position:relative;aspect-ratio:2/3;background:#f1e4ea;display:flex;align-items:center;justify-content:center;overflow:hidden}.lib-cover img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}.lib-cover i{font-size:2.5rem;opacity:.5}
 .lib-body{padding:1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}.lib-body h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.1rem;line-height:1.3}
 .lib-coll{font-size:.72rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;opacity:.75;line-height:1.4}.lib-meta{font-size:.8rem;opacity:.8}.lib-desc{font-size:.875rem;line-height:1.5}.lib-dl{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.5rem}
 .lib-dl a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.5rem .8rem;border-radius:.6rem;background:#090507;color:#fff;font-size:.8rem;font-weight:700}.lib-dl a:hover{background:#FF2A85}
@@ -1474,6 +1474,11 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
    <label class="text-xs font-semibold text-charcoal">Formato<select id="lib-format" class="mt-1 w-full sm:w-40 rounded-lg border border-plum/30 bg-paper px-3 py-2.5 text-sm"><option value="">Todos</option><option value="pdf">PDF</option><option value="epub">EPUB</option><option value="azw3">AZW3 (Kindle)</option><option value="mobi">MOBI (Kindle)</option></select></label>
    <label class="text-xs font-semibold text-charcoal">Idioma<select id="lib-lang" class="mt-1 w-full sm:w-44 rounded-lg border border-plum/30 bg-paper px-3 py-2.5 text-sm"><option value="">Todos</option></select></label>
   </form>
+  <nav aria-label="Pastas da biblioteca" class="lang-tools">
+   <button type="button" id="lib-all" class="rounded-xl border px-4 py-2" aria-pressed="true">Todas as obras</button>
+   <button type="button" id="lib-liberal-folder" class="rounded-xl border px-4 py-2" aria-pressed="false">📁 Feminismos Liberais: Críticas a corrente, Perspectivas e História</button>
+  </nav>
+  <h3 id="lib-folder-title" hidden class="font-bold mb-4">Feminismos Liberais: Críticas a corrente, Perspectivas e História</h3>
   <ul id="lib-grid" class="lib-grid" aria-label="Obras da biblioteca"></ul>
   <p class="text-xs text-muted mt-6 leading-relaxed">Como abrir: PDF abre direto no navegador. EPUB abre no Apple Livros, Google Play Livros ou Calibre. AZW3 e MOBI são para Kindle (envie pelo app Send to Kindle) ou Calibre.</p>
  </div>
@@ -3111,6 +3116,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
 <div class="a11y-row"><span>Fonte para leitura fácil</span><button type="button" data-a11y="readable" aria-pressed="false">Ativar</button></div>
 <div class="a11y-row"><span>Parar animações</span><button type="button" data-a11y="motion" aria-pressed="false">Ativar</button></div>
 <div class="a11y-row"><button type="button" id="a11y-reset">Restaurar padrão</button></div></div>
+<script src="/assets/library-collection.js?v=1"></script>
 <script id="acervo-library-a11y">
 (function(){
  const $=id=>document.getElementById(id);
@@ -3134,10 +3140,10 @@ summary: "Entrada submetida ao repositório enciclopédico."
  const LANG_NAMES={pt:'Português',en:'English',es:'Español',fr:'Français',de:'Deutsch',it:'Italiano'};
  const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  function langCode(v){const n=norm(v);if(!n)return'';if(/^(pt|portugues)/.test(n))return'pt';if(/^(en|ingles|english)/.test(n))return'en';if(/^(es|espanhol|espanol|spanish|castellano)/.test(n))return'es';if(/^(fr|frances|french)/.test(n))return'fr';if(/^(de|alemao|german|deutsch)/.test(n))return'de';return n}
- let items=[];
+ let items=[],folderOpen=false;
  function el(t,c,x){const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
  function render(){const grid=$('lib-grid');if(!grid)return;const q=norm($('lib-q').value),f=$('lib-format').value,l=$('lib-lang').value;
-  const list=items.filter(it=>(!f||it.files.some(x=>x.format===f))&&(!l||langCode(it.language)===l)&&(!q||norm([it.title,it.author,it.description,(it.tags||[]).join(' ')].join(' ')).includes(q)));
+  const list=items.filter(it=>(!folderOpen||(it.tags||[]).includes(window.acervoLibraryCollection.name))&&(!f||it.files.some(x=>x.format===f))&&(!l||langCode(it.language)===l)&&(!q||norm([it.title,it.author,it.description,(it.tags||[]).join(' ')].join(' ')).includes(q)));
   grid.replaceChildren();$('lib-count').textContent=list.length+(list.length===1?' obra':' obras')+(list.length!==items.length?' de '+items.length:'');
   if(!items.length){const li=el('li','text-sm text-muted','A biblioteca está sendo montada. As primeiras obras aparecem aqui assim que forem publicadas pela área administrativa.');grid.append(li);return}
   if(!list.length){grid.append(el('li','text-sm text-muted','Nenhuma obra encontrada com esses filtros.'));return}
@@ -3149,8 +3155,11 @@ summary: "Entrada submetida ao repositório enciclopédico."
    const dl=el('div','lib-dl');it.files.forEach(x=>{const a=el('a');a.href=x.src;if(x.format==='pdf'){a.target='_blank';a.rel='noopener'}else a.download='';const kb=x.size?(x.size>1048576?(x.size/1048576).toFixed(1)+' MB':Math.round(x.size/1024)+' KB'):'';const i=el('i','fa-solid '+(x.format==='pdf'?'fa-file-pdf':'fa-download'));i.setAttribute('aria-hidden','true');a.append(i,document.createTextNode(x.format.toUpperCase()+(kb?' · '+kb:'')));a.setAttribute('aria-label',(x.format==='pdf'?'Abrir PDF de ':'Baixar '+x.format.toUpperCase()+' de ')+it.title+(kb?', '+kb:''));dl.append(a)});
    body.append(dl);card.append(cover,body);li.append(card);grid.append(li)})}
  window.__libSetLang=code=>{const s=$('lib-lang');if(!s)return;if(![...s.options].some(o=>o.value===code)){const o=document.createElement('option');o.value=code;o.textContent=LANG_NAMES[code]||code;s.append(o)}s.value=code;render()};
- document.addEventListener('DOMContentLoaded',()=>{['lib-q','lib-format','lib-lang'].forEach(id=>$(id)?.addEventListener(id==='lib-q'?'input':'change',render));
-  fetch('/api/public',{headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).then(d=>{items=(d&&Array.isArray(d.library)?d.library:[]).filter(x=>Array.isArray(x.files)&&x.files.length);
+ document.addEventListener('DOMContentLoaded',()=>{
+  function openFolder(open){folderOpen=open;$('lib-all').setAttribute('aria-pressed',String(!open));$('lib-liberal-folder').setAttribute('aria-pressed',String(open));$('lib-folder-title').hidden=!open;render()}
+  $('lib-all').onclick=()=>openFolder(false);$('lib-liberal-folder').onclick=()=>openFolder(true);
+  ['lib-q','lib-format','lib-lang'].forEach(id=>$(id)?.addEventListener(id==='lib-q'?'input':'change',render));
+  fetch('/api/public',{headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).then(d=>{items=(d&&Array.isArray(d.library)?d.library:[]).filter(x=>Array.isArray(x.files)&&x.files.length).map(window.acervoLibraryCollection.apply);
    const s=$('lib-lang');[...new Set(items.map(x=>langCode(x.language)).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;s.append(o)});render()}).catch(()=>{$('lib-count').textContent='Biblioteca indisponível no momento.'})});
 })();
 </script>
