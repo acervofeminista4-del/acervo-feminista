@@ -42,7 +42,7 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
   let avImages = [];
   const subsBox = $('av-subs');
   const openSubtitleEditor = initSubtitleEditor({
-    $, putPublic, message,
+    $, putPublic, message, getMediaUrl: () => $('av-form-url').value,
     onSaved(code, src, subtitles) {
       subtitles[code] = src;
       if (subtitles === avSubs) renderSubs();
