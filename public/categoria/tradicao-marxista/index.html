@@ -2974,7 +2974,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   else if(source.kind==='youtube'&&subsOf(item).some(s=>s.lang==='pt')){
    const revision=playerRevision;
    wrap.textContent='Carregando player com legendas…';
-   import('/assets/youtube-captions.js').then(({mountYoutubeCaptions})=>{
+   import('/assets/youtube-captions.js?v=fullscreen-overlay-1').then(({mountYoutubeCaptions})=>{
     if(revision!==playerRevision)return;
     wrap.replaceChildren();disposeYoutubeCaptions=mountYoutubeCaptions(wrap,item,source.src);
    }).catch(()=>{if(revision===playerRevision)wrap.textContent='Não foi possível carregar o player com legendas. Recarregue a página para tentar novamente.'});
