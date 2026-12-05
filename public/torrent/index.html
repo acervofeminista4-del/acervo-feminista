@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>WebTorrent · Acervo Feminista</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff4f9;color:#090507;font:20px "Times New Roman",serif}main{max-width:1000px;margin:auto;padding:22px}h1{font-size:1.5em}p{line-height:1.45}a{color:#78163e}label{display:block;margin:14px 0 6px}input,select,button{font:inherit;max-width:100%}input[type=text],select{width:100%;padding:10px;border:1px solid #786b72;border-radius:8px}button,.button{display:inline-block;background:#090507;color:#fff4f9;border:0;border-radius:8px;padding:11px 15px;text-decoration:none;cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}button:disabled{opacity:.5;cursor:default}.check{display:flex;gap:10px;align-items:flex-start}.check input{margin-top:5px;flex:none}video{width:100%;max-height:65vh;background:#000;margin-top:16px}.status{padding:12px;border:1px solid #d9a3bd;border-radius:8px;overflow-wrap:anywhere}#torrent-stats{overflow-wrap:anywhere}small{display:block}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff2a85;outline-offset:3px}[hidden]{display:none!important}@media(max-width:600px){main{padding:14px}}
+</style></head><body><main>
+<a href="/secao/audiovisual/" target="_top">← Voltar ao audiovisual</a>
+<h1>WebTorrent — assistir dentro e fora do site</h1>
+<p>Cole um magnet ou escolha um arquivo .torrent. No site, o vídeo depende de peers WebRTC ou web seeds HTTPS acessíveis e de um formato/codec aceito pelo navegador. Não há transcodificação. MP4 e WebM são recomendados; MKV pode exigir aplicativo externo.</p>
+<form id="torrent-form">
+<label for="torrent-magnet">Link magnet (BitTorrent v1)</label><input id="torrent-magnet" type="text" maxlength="2000" placeholder="magnet:?xt=urn:btih:…" autocomplete="off" spellcheck="false">
+<label for="torrent-local">Ou arquivo .torrent (até 2 MB; tem prioridade sobre o magnet)</label><input id="torrent-local" type="file" accept=".torrent,application/x-bittorrent">
+<p id="torrent-privacy">A conexão P2P expõe seu endereço IP aos peers/trackers e compartilha trechos recebidos com outras pessoas. Consome internet e armazenamento temporário do navegador. Pausar o vídeo não encerra o compartilhamento: use “Parar P2P” ou feche esta página/player. Nenhuma conexão torrent começa automaticamente.</p>
+<label class="check"><input id="torrent-consent" type="checkbox" aria-describedby="torrent-privacy"><span>Entendo e aceito iniciar a conexão e o compartilhamento P2P nesta sessão.</span></label>
+<div class="actions"><button id="torrent-start" type="submit">Conectar e preparar vídeo</button><button id="torrent-stop" type="button" disabled>Parar P2P</button></div>
+</form>
+<div class="actions"><a id="torrent-external" class="button" hidden>Abrir em aplicativo externo</a><button id="torrent-copy" type="button" disabled>Copiar magnet</button></div>
+<p>Para assistir fora do site, é necessário um cliente torrent instalado e associado a links magnet; o aplicativo escolhido precisa oferecer reprodução ou permitir abrir o arquivo baixado em um player. O site não instala nem controla esse aplicativo. Para um arquivo .torrent local, você também pode abri-lo diretamente nele.</p>
+<label for="torrent-files">Vídeo ou áudio do torrent</label><select id="torrent-files" disabled></select>
+<video id="torrent-video" controls playsinline preload="metadata" hidden aria-label="Player WebTorrent"></video>
+<p id="torrent-status" class="status" role="status" aria-live="polite">Informe um magnet ou selecione um .torrent. Aguardando sua ação.</p><p id="torrent-stats" aria-label="Estatísticas da conexão"></p>
+</main><script type="module" src="/torrent/player.js"></script></body></html>
