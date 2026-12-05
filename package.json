@@ -19,6 +19,7 @@
     "build:seo": "node scripts/build-seo.mjs",
     "build:senha": "esbuild client/senha.js --bundle --minify --format=esm --outfile=public/assets/senha.bundle.js",
     "build:community": "esbuild client/community.js --bundle --minify --format=esm --outfile=public/assets/community.v6.bundle.js",
-    "build:editor": "esbuild client/editor.js --bundle --minify --format=esm --outfile=public/assets/editor.bundle.js"
+    "build:editor": "esbuild client/editor.js --bundle --minify --format=esm --outfile=public/assets/editor.bundle.js",
+    "build:torrent": "node scripts/build-torrent.mjs"
   }
 }
