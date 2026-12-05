@@ -102,5 +102,8 @@ console.log('PASS YouTube speed: supported rates only, confirmed speed, native c
 
 api.setCloud([]);let protest=api.read().find(x=>x.url.includes('mjhGYeKHkbQ'));assert.equal(protest.category,'Registros de Manifestações');assert.equal(protest.language,'Espanhol');
 api.setCloud([{url:'https://youtu.be/mjhGYeKHkbQ',title:'Título administrativo',poster:'/capa.jpg'}]);
-const protests=api.read().filter(x=>x.url.includes('mjhGYeKHkbQ'));assert.equal(protests.length,1);assert.equal(protests[0].poster,'/capa.jpg');assert.equal(protests[0].category,'Registros de Manifestações');
+const protests=api.read().filter(x=>x.url.includes('mjhGYeKHkbQ'));assert.equal(protests.length,1);assert.equal(protests[0].poster,'/assets/audiovisual/un-violador-en-tu-camino.png');assert.equal(protests[0].category,'Registros de Manifestações');
 console.log('PASS protest video: requested URL/category and no duplicate for managed YouTube link.');
+
+assert.match(html,/\.nf-card\{[^}]*aspect-ratio:2\/3/);assert.match(html,/\.nf-card img\{[^}]*object-fit:cover/);
+console.log('PASS protest cover: supplied local image, vertical 2:3 card, full-frame cover fit.');
