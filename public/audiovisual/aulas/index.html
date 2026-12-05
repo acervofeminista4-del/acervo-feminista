@@ -2915,9 +2915,14 @@ summary: "Entrada submetida ao repositório enciclopédico."
   return null;
  }
  const MOOLAadeItem={title:'Moolaadé (2004) — Ousmane Sembène',category:'Filmes & Documentários',year:2004,author:'Ousmane Sembène',language:'Bambara',subtitles:[{lang:'pt',src:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt'},{lang:'en',src:'/legendas/moolaade-en.vtt'},{lang:'es',src:'/legendas/moolaade-es.vtt'},{lang:'fr',src:'/legendas/moolaade-fr.vtt'},{lang:'de',src:'/legendas/moolaade-de.vtt'},{lang:'el',src:'/legendas/moolaade-el.vtt'},{lang:'ru',src:'/legendas/moolaade-ru.vtt'},{lang:'ar',src:'/legendas/moolaade-ar.vtt'},{lang:'hi',src:'/legendas/moolaade-hi.vtt'},{lang:'zh',src:'/legendas/moolaade-zh.vtt'},{lang:'ja',src:'/legendas/moolaade-ja.vtt'}],url:'https://archive.org/download/moolaade-2004/Moolaad%C3%A9%20%282004%29%20USA%20New%20Yorker%20Video%20NTSC%20DVD.mp4',description:'Filme de Ousmane Sembène, 2004. Reprodução a partir do Internet Archive. Legendas em 11 idiomas: português, inglês, espanhol, francês, alemão, grego, russo, árabe, hindi, chinês e japonês.',subtitle:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt',subtitleLang:'pt',poster:'/api/media?p=media%2Fpublic%2F63c3a390ba6b19b2.webp'};
+ const LYON_ITEM={title:'As prostitutas de Lyon falam',category:'Filmes & Documentários',year:1975,language:'Francês',url:'https://www.youtube.com/watch?v=HKFy8FT7djM',description:'Les Prostituées de Lyon parlent — documentário disponível no YouTube.',subtitleFile:'https://drive.google.com/file/d/1MZb7r8Y2_P3E9ApPY2sqSiXYPWWmdThV/view?usp=drivesdk'};
  let cloudItems=[];
  const notMoolaade=item=>!(/moolaad[eé]/i.test((item.title||'')+' '+(item.url||'')));
- function read(){return [MOOLAadeItem,...cloudItems.filter(notMoolaade)]}
+ function read(){
+  const items=cloudItems.filter(notMoolaade);
+  const isLyon=item=>videoSource(item.url)?.src===videoSource(LYON_ITEM.url).src;
+  return [MOOLAadeItem,items.find(isLyon)||LYON_ITEM,...items.filter(item=>!isLyon(item))];
+ }
  async function loadCatalog(){try{const r=await fetch('/api/public',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();cloudItems=Array.isArray(d.audiovisual)?d.audiovisual:[]}catch(e){console.warn('Catálogo audiovisual indisponível:',e)}}
  async function migrateLocal(){let local=[];try{local=JSON.parse(localStorage.getItem(STORE)||'[]')}catch{}local=(Array.isArray(local)?local:[]).filter(i=>i&&i.title&&i.url&&notMoolaade(i));if(!local.length||!window.acervoAdmin?.saveAudiovisual)return false;try{for(const i of local){await window.acervoAdmin.saveAudiovisual({title:i.title,category:i.category,url:i.url,description:i.description||'',poster:i.poster||'',subtitle:i.subtitle||''})}localStorage.removeItem(STORE);return true}catch{return false}}
  const SUB_LANGS=[['pt','Português'],['en','English'],['es','Español'],['fr','Français'],['de','Deutsch'],['el','Ελληνικά'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी'],['zh','中文'],['ja','日本語']];
@@ -2966,6 +2971,22 @@ summary: "Entrada submetida ao repositório enciclopédico."
   else if(source.kind==='mkv'){const box=el('div','p-5 text-center flex flex-col items-center gap-3');const ext=(source.src.split(/[?#]/)[0].split('.').pop()||'').toUpperCase();box.append(el('p','font-semibold','Formato '+ext+' detectado'),el('p','text-xs text-paper/75','Este formato não é reproduzido de forma consistente pelos navegadores. Abra o arquivo no VLC ou baixe-o para assistir.'));const row=el('div','flex flex-wrap items-center justify-center gap-2');const v=el('a','inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold','Abrir no VLC');v.href='vlc://'+source.src;const a=el('a','inline-block rounded-lg border border-paper/40 text-paper px-4 py-2 text-sm font-bold','Baixar arquivo');a.href=source.src;a.target='_blank';a.rel='noopener noreferrer';row.append(v,a);box.append(row);wrap.append(box)}
   else if(source.kind==='external'){const box=el('div','p-5 text-center flex flex-col items-center gap-3');box.append(el('p','font-semibold','Acervo externo: '+source.provider),el('p','text-xs text-paper/75','Esta fonte não permite ser exibida dentro de outra página. Abra o registro no site de origem.'));const a=el('a','inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold','Ver em '+source.provider);a.href=source.src;a.target='_blank';a.rel='noopener noreferrer';box.append(a);wrap.append(box)}
   else{const f=document.createElement('iframe');f.src=source.src;f.title=item.title||'Vídeo';f.className='w-full h-full';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';wrap.append(f)}
+  if(item.subtitleFile){
+   const u=safeUrl(item.subtitleFile);
+   if(u&&u.protocol==='https:'){
+    const box=el('div','bg-plum text-paper px-4 py-3 text-sm');
+    const a=el('a','underline font-semibold','Abrir legenda em português (.srt) no Google Drive');
+    a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';
+    box.append(a,el('p','mt-2 text-paper/80','Arquivo separado: a legenda ainda não está sincronizada com o vídeo neste player.'));
+    if(source.kind!=='file'&&source.kind!=='audio'){
+     wrap.classList.remove('aspect-video');wrap.style.aspectRatio='auto';
+     const frame=wrap.querySelector('iframe');
+     if(frame){frame.style.aspectRatio='16 / 9';frame.style.height='auto'}
+     wrap.classList.add('flex-col','items-stretch');
+    }
+    wrap.append(box);
+   }
+  }
   $('av-current-caption').textContent=(item.title||'Mídia')+' · '+catOf(item)+(item.description?' — '+item.description:'');
  }
  let galleryState=null;
