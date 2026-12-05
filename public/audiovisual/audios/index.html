@@ -2915,13 +2915,15 @@ summary: "Entrada submetida ao repositório enciclopédico."
   return null;
  }
  const MOOLAadeItem={title:'Moolaadé (2004) — Ousmane Sembène',category:'Filmes & Documentários',year:2004,author:'Ousmane Sembène',language:'Bambara',subtitles:[{lang:'pt',src:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt'},{lang:'en',src:'/legendas/moolaade-en.vtt'},{lang:'es',src:'/legendas/moolaade-es.vtt'},{lang:'fr',src:'/legendas/moolaade-fr.vtt'},{lang:'de',src:'/legendas/moolaade-de.vtt'},{lang:'el',src:'/legendas/moolaade-el.vtt'},{lang:'ru',src:'/legendas/moolaade-ru.vtt'},{lang:'ar',src:'/legendas/moolaade-ar.vtt'},{lang:'hi',src:'/legendas/moolaade-hi.vtt'},{lang:'zh',src:'/legendas/moolaade-zh.vtt'},{lang:'ja',src:'/legendas/moolaade-ja.vtt'}],url:'https://archive.org/download/moolaade-2004/Moolaad%C3%A9%20%282004%29%20USA%20New%20Yorker%20Video%20NTSC%20DVD.mp4',description:'Filme de Ousmane Sembène, 2004. Reprodução a partir do Internet Archive. Legendas em 11 idiomas: português, inglês, espanhol, francês, alemão, grego, russo, árabe, hindi, chinês e japonês.',subtitle:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt',subtitleLang:'pt',poster:'/api/media?p=media%2Fpublic%2F63c3a390ba6b19b2.webp'};
- const LYON_ITEM={title:'As prostitutas de Lyon falam',category:'Filmes & Documentários',year:1975,language:'Francês',url:'https://www.youtube.com/watch?v=HKFy8FT7djM',description:'Les Prostituées de Lyon parlent — documentário disponível no YouTube.',subtitleFile:'https://drive.google.com/file/d/1MZb7r8Y2_P3E9ApPY2sqSiXYPWWmdThV/view?usp=drivesdk'};
+ const LYON_ITEM={title:'As prostitutas de Lyon falam',category:'Filmes & Documentários',year:1975,language:'Francês',url:'https://www.youtube.com/watch?v=HKFy8FT7djM',description:'Les Prostituées de Lyon parlent — documentário disponível no YouTube.',subtitles:[{lang:'pt',src:'/legendas/lyon-pt.vtt'}]};
  let cloudItems=[];
  const notMoolaade=item=>!(/moolaad[eé]/i.test((item.title||'')+' '+(item.url||'')));
  function read(){
   const items=cloudItems.filter(notMoolaade);
   const isLyon=item=>videoSource(item.url)?.src===videoSource(LYON_ITEM.url).src;
-  return [MOOLAadeItem,items.find(isLyon)||LYON_ITEM,...items.filter(item=>!isLyon(item))];
+  const managed=items.find(isLyon);
+  const lyon=managed?{...LYON_ITEM,...managed,subtitles:[...(managed.subtitles||[]).filter(s=>s.lang!=='pt'),(managed.subtitles||[]).find(s=>s.lang==='pt')||LYON_ITEM.subtitles[0]]}:LYON_ITEM;
+  return [MOOLAadeItem,lyon,...items.filter(item=>!isLyon(item))];
  }
  async function loadCatalog(){try{const r=await fetch('/api/public',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();cloudItems=Array.isArray(d.audiovisual)?d.audiovisual:[]}catch(e){console.warn('Catálogo audiovisual indisponível:',e)}}
  async function migrateLocal(){let local=[];try{local=JSON.parse(localStorage.getItem(STORE)||'[]')}catch{}local=(Array.isArray(local)?local:[]).filter(i=>i&&i.title&&i.url&&notMoolaade(i));if(!local.length||!window.acervoAdmin?.saveAudiovisual)return false;try{for(const i of local){await window.acervoAdmin.saveAudiovisual({title:i.title,category:i.category,url:i.url,description:i.description||'',poster:i.poster||'',subtitle:i.subtitle||''})}localStorage.removeItem(STORE);return true}catch{return false}}
@@ -2959,6 +2961,8 @@ summary: "Entrada submetida ao repositório enciclopédico."
   wrap.append(controls);
   if(item.transcript){const d=document.createElement('details');d.className='bg-plum border-t border-white/15 px-4 py-3 text-sm text-paper';const sm=document.createElement('summary');sm.className='cursor-pointer font-semibold';sm.textContent='Transcrição completa';const tx=el('div','mt-2 whitespace-pre-line leading-relaxed text-paper/90 max-h-72 overflow-auto',item.transcript);tx.tabIndex=0;d.append(sm,tx);wrap.append(d)}
  }
+ let disposeYoutubeCaptions=null,playerRevision=0;
+ function clearYoutubeCaptions(){playerRevision++;disposeYoutubeCaptions?.();disposeYoutubeCaptions=null}
  function play(item){showPlayer();const wrap=$('av-player-wrap');
   if(catOf(item)==='Galeria de imagens'){openGallery(item,0);return}
   const url=item.url||'';const isAudio=catOf(item)==='Áudios'||AUDIO_RE.test(url);
@@ -2967,26 +2971,18 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(!source){wrap.innerHTML='<div class="text-center text-paper p-5"><i class="fa-solid fa-circle-exclamation text-3xl text-goldLight" aria-hidden="true"></i><p class="mt-2 font-semibold">Formato de link não reconhecido</p><p class="text-xs text-paper/70">Use YouTube, Vimeo, OK.ru, Internet Archive, magnet BitTorrent v1 ou um arquivo de vídeo ou áudio público.</p></div>';return;}
   wrap.innerHTML='';
   if(source.kind==='torrent'){wrap.className='w-full bg-paper rounded-xl overflow-hidden';wrap.style.aspectRatio='auto';const f=document.createElement('iframe');f.src='/torrent/#'+encodeURIComponent(source.src);f.title='Player WebTorrent — '+(item.title||'Mídia');f.style.cssText='width:100%;height:850px;max-height:85vh;border:0';f.allow='fullscreen';f.allowFullscreen=true;wrap.append(f)}
+  else if(source.kind==='youtube'&&subsOf(item).some(s=>s.lang==='pt')){
+   const revision=playerRevision;
+   wrap.textContent='Carregando player com legendas…';
+   import('/assets/youtube-captions.js').then(({mountYoutubeCaptions})=>{
+    if(revision!==playerRevision)return;
+    wrap.replaceChildren();disposeYoutubeCaptions=mountYoutubeCaptions(wrap,item,source.src);
+   }).catch(()=>{if(revision===playerRevision)wrap.textContent='Não foi possível carregar o player com legendas. Recarregue a página para tentar novamente.'});
+  }
   else if(source.kind==='file'||source.kind==='audio')buildMedia(item,source.src,source.kind==='audio');
   else if(source.kind==='mkv'){const box=el('div','p-5 text-center flex flex-col items-center gap-3');const ext=(source.src.split(/[?#]/)[0].split('.').pop()||'').toUpperCase();box.append(el('p','font-semibold','Formato '+ext+' detectado'),el('p','text-xs text-paper/75','Este formato não é reproduzido de forma consistente pelos navegadores. Abra o arquivo no VLC ou baixe-o para assistir.'));const row=el('div','flex flex-wrap items-center justify-center gap-2');const v=el('a','inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold','Abrir no VLC');v.href='vlc://'+source.src;const a=el('a','inline-block rounded-lg border border-paper/40 text-paper px-4 py-2 text-sm font-bold','Baixar arquivo');a.href=source.src;a.target='_blank';a.rel='noopener noreferrer';row.append(v,a);box.append(row);wrap.append(box)}
   else if(source.kind==='external'){const box=el('div','p-5 text-center flex flex-col items-center gap-3');box.append(el('p','font-semibold','Acervo externo: '+source.provider),el('p','text-xs text-paper/75','Esta fonte não permite ser exibida dentro de outra página. Abra o registro no site de origem.'));const a=el('a','inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold','Ver em '+source.provider);a.href=source.src;a.target='_blank';a.rel='noopener noreferrer';box.append(a);wrap.append(box)}
   else{const f=document.createElement('iframe');f.src=source.src;f.title=item.title||'Vídeo';f.className='w-full h-full';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';wrap.append(f)}
-  if(item.subtitleFile){
-   const u=safeUrl(item.subtitleFile);
-   if(u&&u.protocol==='https:'){
-    const box=el('div','bg-plum text-paper px-4 py-3 text-sm');
-    const a=el('a','underline font-semibold','Abrir legenda em português (.srt) no Google Drive');
-    a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';
-    box.append(a,el('p','mt-2 text-paper/80','Arquivo separado: a legenda ainda não está sincronizada com o vídeo neste player.'));
-    if(source.kind!=='file'&&source.kind!=='audio'){
-     wrap.classList.remove('aspect-video');wrap.style.aspectRatio='auto';
-     const frame=wrap.querySelector('iframe');
-     if(frame){frame.style.aspectRatio='16 / 9';frame.style.height='auto'}
-     wrap.classList.add('flex-col','items-stretch');
-    }
-    wrap.append(box);
-   }
-  }
   $('av-current-caption').textContent=(item.title||'Mídia')+' · '+catOf(item)+(item.description?' — '+item.description:'');
  }
  let galleryState=null;
@@ -3009,7 +3005,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function icon(cls){const i=document.createElement('i');i.className=cls;i.setAttribute('aria-hidden','true');return i}
  function setExternalLink(raw){const actions=$('av-external-actions'),link=$('av-open-external');if(!actions||!link)return;const u=raw?safeUrl(raw):null;actions.hidden=!u;if(u){link.href=u.href;link.setAttribute('aria-label','Assistir em nova guia — '+u.hostname)}else{link.removeAttribute('href');link.removeAttribute('aria-label')}}
- function showPlayer(){setExternalLink(null);const panel=$('av-player-panel');if(panel)panel.hidden=false;const wrap=$('av-player-wrap');if(wrap){wrap.className='aspect-video bg-plum rounded-xl overflow-hidden flex items-center justify-center text-paper text-center';wrap.style.aspectRatio='';wrap.style.height='';wrap.style.padding=''}}
+ function showPlayer(){clearYoutubeCaptions();setExternalLink(null);const panel=$('av-player-panel');if(panel)panel.hidden=false;const wrap=$('av-player-wrap');if(wrap){wrap.className='aspect-video bg-plum rounded-xl overflow-hidden flex items-center justify-center text-paper text-center';wrap.style.aspectRatio='';wrap.style.height='';wrap.style.padding=''}}
  function playAndFocus(item){play(item);requestAnimationFrame(()=>$('av-player-panel')?.scrollIntoView({behavior:'smooth',block:'center'}))}
  function openManage(category){const d=$('av-manage');if(!d)return;d.open=true;if(category&&$('av-category'))$('av-category').value=category;d.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('av-title')?.focus({preventScroll:true}),350)}
  function renderBillboard(items){const box=$('av-billboard');if(!box)return;box.innerHTML='';const item=items.find(i=>i.poster)||items[0];if(!item){box.hidden=true;return}box.hidden=false;
@@ -3039,7 +3035,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   
  }
  document.addEventListener('DOMContentLoaded',()=>{
-  $('av-player-close')?.addEventListener('click',()=>{setExternalLink(null);const w=$('av-player-wrap');if(w)w.innerHTML='';const p=$('av-player-panel');if(p)p.hidden=true;$('av-current-caption').textContent='Nenhum vídeo selecionado.';});
+  $('av-player-close')?.addEventListener('click',()=>{clearYoutubeCaptions();setExternalLink(null);const w=$('av-player-wrap');if(w)w.innerHTML='';const p=$('av-player-panel');if(p)p.hidden=true;$('av-current-caption').textContent='Nenhum vídeo selecionado.';});
   $('av-file')?.addEventListener('change',()=>{showPlayer();},{capture:true});
   $('av-add-form')?.addEventListener('submit',e=>{e.preventDefault();const title=$('av-title').value.trim(),url=$('av-url').value.trim();if(!title||!url||!videoSource(url)){alert('Informe um título e um link válido de YouTube, Vimeo, OK.ru, Internet Archive ou arquivo de vídeo público (MP4/WebM/OGV/MKV) ou magnet BitTorrent v1.');return;}const item={title,category:$('av-category').value,url,description:$('av-description').value.trim()};const btn=e.target.querySelector('[type=submit]');if(!window.acervoAdmin?.saveAudiovisual){alert('Entre na Área administrativa para salvar no catálogo.');return;}if(btn)btn.disabled=true;window.acervoAdmin.saveAudiovisual(item).then(d=>{cloudItems.unshift({...item,key:d.key});e.target.reset();render();play(cloudItems[0])}).catch(err=>alert(err.message||'Não foi possível salvar no catálogo.')).finally(()=>{if(btn)btn.disabled=false});});
   $('av-file')?.addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const isMkv=/\.mkv$/i.test(file.name);if(!file.type.startsWith('video/')&&!isMkv){alert('Selecione um arquivo de vídeo.');return;}const old=window.__acervoLocalVideoUrl;if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(file);window.__acervoLocalVideoUrl=url;const wrap=$('av-player-wrap');wrap.innerHTML='';if(isMkv){const box=document.createElement('div');box.className='p-5 text-center space-y-3';const msg=document.createElement('p');msg.className='font-semibold';msg.textContent='Arquivo MKV selecionado: '+file.name;const note=document.createElement('p');note.className='text-xs text-paper/75';note.textContent='O navegador pode não decodificar MKV. Use o botão abaixo para abrir o arquivo em um player compatível ou no VLC.';const a=document.createElement('a');a.href=url;a.download=file.name;a.textContent='Baixar / salvar arquivo MKV';a.className='inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold';box.append(msg,note,a);wrap.appendChild(box);}else{const v=document.createElement('video');v.src=url;v.controls=true;v.autoplay=false;v.playsInline=true;v.className='w-full h-full object-contain';wrap.appendChild(v);}$('av-current-caption').textContent=file.name+' · arquivo local (não publicado)';});
