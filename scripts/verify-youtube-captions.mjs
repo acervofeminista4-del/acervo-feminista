@@ -75,3 +75,9 @@ const api=context.api;assert.equal(api.read()[1].subtitles[0].src,'/legendas/lyo
 api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',title:'Managed',subtitles:[{lang:'en',src:'/en.vtt'}]}]);let items=api.read();assert.equal(items.length,2);assert.equal(items[1].subtitles.length,2);assert.equal(items[1].title,'Managed');
 api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',subtitles:[{lang:'pt',src:'/managed.vtt'}]}]);assert.equal(api.read()[1].subtitles[0].src,'/managed.vtt');
 console.log('PASS catalog fallback, duplicate prevention and preservation of managed captions.');
+
+const expectedPoster='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR81utcrePUdzDz3dMoxXTUn4QFnxd1csUso1ucuHEwYg&s';
+api.setCloud([]);assert.equal(api.read()[1].poster,expectedPoster);
+api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',poster:''}]);assert.equal(api.read()[1].poster,expectedPoster);
+api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',poster:'/custom.jpg'}]);assert.equal(api.read()[1].poster,'/custom.jpg');
+console.log('PASS Lyon cover: fallback, empty managed cover and administrative override.');
