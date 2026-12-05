@@ -4,7 +4,9 @@ O catálogo público vincula o vídeo `HKFy8FT7djM` ao arquivo local `/legendas/
 
 Ao clicar no documentário, o player carrega a API IFrame oficial do YouTube e o WebVTT do próprio site. A faixa **abaixo** do vídeo acompanha `getCurrentTime()` a cada 100 ms; não altera o vídeo nem envia a legenda ao YouTube. O controle permite desligá-la e há link para abrir o VTT. Não há reprodução automática.
 
-Para manter a faixa em tela cheia, use **Tela cheia com legendas**, que expande o contêiner do Acervo. A tela cheia nativa do iframe do YouTube não inclui a faixa externa. A disponibilidade depende do navegador. Se YouTube ou legenda falharem, aparece um aviso; o VTT permanece acessível pelo link.
+Use **Tela cheia com legendas** para expandir somente o player, excluindo a logo, o usuário e o restante da interface do site. Nesse modo, a legenda portuguesa aparece sobre a imagem, inicialmente 24% acima da base do vídeo, para ficar acima da legenda embutida. O controle **Altura da legenda em tela cheia** permite ajustar essa posição entre 10% e 45%. A imagem preserva a proporção 16:9, inclusive em telas verticais. Os controles ficam no topo e se ocultam após 2,5 segundos; passe o ponteiro no topo ou navegue com Tab para acessá-los. Use **Sair da tela cheia** ou Esc para sair. O botão nativo de tela cheia do YouTube fica desativado porque perderia a legenda externa. A disponibilidade depende do navegador. Se YouTube ou legenda falharem, aparece um aviso; o VTT permanece acessível pelo link.
+
+A marca e as informações do canal dentro do iframe seguem as regras do YouTube e não são removidas ou encobertas; `modestbranding` e `showinfo` não funcionam mais (https://developers.google.com/youtube/player_parameters).
 
 Fechar o player, trocar de produção ou carregar arquivo local cancela o carregamento anterior, limpa o temporizador e destrói a instância YouTube. Registros administrativos do mesmo vídeo continuam tendo precedência; a legenda local portuguesa é usada somente quando não há uma faixa portuguesa administrativa.
 

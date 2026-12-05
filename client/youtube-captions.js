@@ -1,5 +1,20 @@
 import { parseSubtitle, subtitleCues } from './subtitle-format.js';
 
+// Scope these rules to this player; native fullscreen excludes all site chrome.
+const playerCss = `
+.av-youtube-stage{position:relative;background:#000}
+.av-youtube-stage iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.av-youtube-caption{white-space:pre-line;text-align:center;padding:12px 16px;min-height:4em;background:#000;color:#fff;line-height:1.5}
+#av-player-wrap.av-youtube-player:fullscreen{position:relative;display:block!important;background:#000;width:100vw;height:100vh;padding:0}
+#av-player-wrap.av-youtube-player:fullscreen>.av-youtube-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.777778vh);height:min(56.25vw,100vh);aspect-ratio:16/9!important}
+#av-player-wrap.av-youtube-player:fullscreen iframe{height:100%}
+#av-player-wrap.av-youtube-player:fullscreen .av-youtube-caption{position:absolute;left:5%;right:5%;bottom:var(--caption-bottom,24%);min-height:0;padding:8px 12px;background:rgba(0,0,0,.88);font-size:clamp(20px,3vw,42px)!important;font-weight:bold;line-height:1.35;pointer-events:none}
+#av-player-wrap.av-youtube-player:fullscreen .av-youtube-caption:empty{display:none}
+#av-player-wrap.av-youtube-player:fullscreen .av-youtube-tools{position:absolute;inset:0 0 auto;z-index:2;background:rgba(0,0,0,.9);opacity:0;transition:opacity .2s;max-height:35vh;overflow:auto}
+#av-player-wrap.av-youtube-player:fullscreen .av-youtube-tools:hover,#av-player-wrap.av-youtube-player:fullscreen .av-youtube-tools:focus-within,#av-player-wrap.av-youtube-player:fullscreen.av-youtube-tools-visible .av-youtube-tools{opacity:1}
+#av-player-wrap.av-youtube-player:fullscreen>.av-youtube-status{display:none}
+`;
+
 let apiPromise;
 function youtubeApi() {
   if (window.YT?.Player) return Promise.resolve(window.YT);
@@ -34,33 +49,44 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
   let player;
   let interval;
   let cues = [];
+  let toolsTimer;
+  if (!document.getElementById('av-youtube-player-style')) {
+    const style = document.createElement('style');
+    style.id = 'av-youtube-player-style';
+    style.textContent = playerCss;
+    document.head.append(style);
+  }
   const controller = new AbortController();
   const make = (tag, text) => {
     const node = document.createElement(tag);
     if (text) node.textContent = text;
     return node;
   };
-  container.className = 'w-full bg-plum rounded-xl overflow-hidden flex flex-col items-stretch text-paper';
+  container.className = 'av-youtube-player w-full bg-plum rounded-xl overflow-hidden flex flex-col items-stretch text-paper';
   container.style.aspectRatio = 'auto';
+  container.style.height = '';
+  container.style.padding = '';
+  const stage = make('div');
+  stage.className = 'av-youtube-stage';
   const iframe = make('iframe');
   const url = new URL(embedUrl);
   url.searchParams.set('enablejsapi', '1');
   url.searchParams.set('origin', location.origin);
   url.searchParams.set('playsinline', '1');
+  // Native iframe fullscreen would lose the external Portuguese captions.
+  url.searchParams.set('fs', '0');
   iframe.src = url.href;
   iframe.title = item.title || 'Documentário';
-  iframe.style.cssText = 'width:100%;aspect-ratio:16/9;border:0;flex-shrink:1;min-height:0';
   iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   const caption = make('div');
   caption.className = 'av-youtube-caption';
   caption.dir = 'auto';
-  caption.style.cssText = 'white-space:pre-line;text-align:center;padding:12px 16px;min-height:4em;background:#000;color:#fff;line-height:1.5';
   caption.setAttribute('aria-label', 'Legenda em português');
   // Not an aria-live region: rapidly changing cues would interrupt screen readers.
   const controls = make('div');
-  controls.className = 'flex flex-wrap items-center gap-3 px-4 py-3';
+  controls.className = 'av-youtube-tools flex flex-wrap items-center gap-3 px-4 py-3';
   const label = make('label', 'Legendas ');
   const select = make('select');
   select.id = 'av-youtube-subtitles';
@@ -76,10 +102,41 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
   const fullscreen = make('button', 'Tela cheia com legendas');
   fullscreen.type = 'button';
   fullscreen.className = 'rounded-md bg-paper text-plum px-3 py-2';
-  fullscreen.onclick = () => {
-    const result = document.fullscreenElement ? document.exitFullscreen?.() : container.requestFullscreen?.();
-    result?.catch(() => { status.textContent = 'Tela cheia indisponível neste navegador. As legendas continuam abaixo do vídeo.'; });
+  fullscreen.onclick = async () => {
+    try {
+      if (document.fullscreenElement === container) await document.exitFullscreen();
+      else if (container.requestFullscreen) await container.requestFullscreen();
+      else throw new Error('Fullscreen unavailable');
+    } catch {
+      status.textContent = 'Tela cheia indisponível neste navegador. As legendas continuam abaixo do vídeo.';
+    }
   };
+  function revealTools() {
+    clearTimeout(toolsTimer);
+    container.classList.add('av-youtube-tools-visible');
+    toolsTimer = setTimeout(() => container.classList.remove('av-youtube-tools-visible'), 2500);
+  }
+  function syncFullscreen() {
+    const active = document.fullscreenElement === container;
+    fullscreen.textContent = active ? 'Sair da tela cheia' : 'Tela cheia com legendas';
+    fullscreen.setAttribute('aria-pressed', String(active));
+    if (active) revealTools();
+  }
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  container.addEventListener('pointermove', revealTools);
+  const positionLabel = make('label', 'Altura da legenda em tela cheia ');
+  const position = make('input');
+  position.type = 'range';
+  position.min = '10';
+  position.max = '45';
+  position.value = '24';
+  position.setAttribute('aria-label', 'Altura da legenda em tela cheia');
+  position.oninput = () => {
+    container.style.setProperty('--caption-bottom', position.value + '%');
+    position.setAttribute('aria-valuetext', position.value + '% acima da base do vídeo');
+  };
+  position.oninput();
+  positionLabel.append(position);
   const download = make('a', 'Abrir legenda em português (VTT)');
   download.href = item.subtitles.find(sub => sub.lang === 'pt').src;
   download.target = '_blank';
@@ -87,9 +144,10 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
   download.className = 'underline';
   const status = make('p', 'Carregando legenda em português…');
   status.setAttribute('role', 'status');
-  status.className = 'px-4 pb-3 text-sm';
-  controls.append(label, fullscreen, download);
-  container.append(iframe, caption, controls, status);
+  status.className = 'av-youtube-status px-4 pb-3 text-sm';
+  controls.append(label, fullscreen, download, positionLabel);
+  stage.append(iframe, caption);
+  container.append(stage, controls, status);
   function update() {
     if (disposed || failed) return;
     const time = player?.getCurrentTime?.() ?? 0;
@@ -114,7 +172,7 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
         events: {
           onReady() {
             if (disposed) return;
-            status.textContent = 'Português disponível. As legendas acompanham o vídeo na faixa abaixo. Para mantê-las em tela cheia, use “Tela cheia com legendas”.';
+            status.textContent = 'Português disponível. As legendas acompanham o vídeo na faixa abaixo. Use “Tela cheia com legendas” para sobrepô-las acima da legenda embutida, sem os elementos do site. Ajuste a altura se necessário; controles no topo e Esc para sair.';
             update();
             interval = setInterval(update, 100);
           },
@@ -136,6 +194,11 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
   return () => {
     disposed = true;
     controller.abort();
+    clearTimeout(toolsTimer);
+    document.removeEventListener('fullscreenchange', syncFullscreen);
+    container.removeEventListener('pointermove', revealTools);
+    container.classList.remove('av-youtube-player', 'av-youtube-tools-visible');
+    container.style.removeProperty('--caption-bottom');
     clearInterval(interval);
     player?.destroy();
     caption.textContent = '';
