@@ -2,6 +2,11 @@ import { torrentMagnet } from '../lib/torrent-link.js';
 
 const $ = id => document.getElementById(id);
 const video = $('torrent-video');
+const rate = $('torrent-rate');
+const applyRate = () => { video.playbackRate = Number(rate.value); };
+rate.onchange = applyRate;
+video.addEventListener('loadedmetadata', applyRate);
+video.addEventListener('ratechange', () => { rate.value = String(video.playbackRate); });
 const files = $('torrent-files');
 const input = $('torrent-magnet');
 const status = $('torrent-status');

@@ -44,6 +44,7 @@ function youtubeApi() {
 // Captions stay outside the YouTube iframe: no video download or re-upload.
 // A synchronous disposer lets callers cancel even while the API/VTT is loading.
 export function mountYoutubeCaptions(container, item, embedUrl) {
+  const subtitle = item.subtitles?.find(sub => sub.lang === 'pt');
   let disposed = false;
   let failed = false;
   let player;
@@ -99,7 +100,7 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
   }
   select.value = 'pt';
   label.append(select);
-  const fullscreen = make('button', 'Tela cheia com legendas');
+  const fullscreen = make('button', subtitle ? 'Tela cheia com legendas' : 'Tela cheia');
   fullscreen.type = 'button';
   fullscreen.className = 'rounded-md bg-paper text-plum px-3 py-2';
   fullscreen.onclick = async () => {
@@ -108,7 +109,7 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
       else if (container.requestFullscreen) await container.requestFullscreen();
       else throw new Error('Fullscreen unavailable');
     } catch {
-      status.textContent = 'Tela cheia indisponível neste navegador. As legendas continuam abaixo do vídeo.';
+      status.textContent = 'Tela cheia indisponível neste navegador.' + (subtitle ? ' As legendas continuam abaixo do vídeo.' : '');
     }
   };
   function revealTools() {
@@ -118,7 +119,7 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
   }
   function syncFullscreen() {
     const active = document.fullscreenElement === container;
-    fullscreen.textContent = active ? 'Sair da tela cheia' : 'Tela cheia com legendas';
+    fullscreen.textContent = active ? 'Sair da tela cheia' : (subtitle ? 'Tela cheia com legendas' : 'Tela cheia');
     fullscreen.setAttribute('aria-pressed', String(active));
     if (active) revealTools();
   }
@@ -138,14 +139,42 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
   position.oninput();
   positionLabel.append(position);
   const download = make('a', 'Abrir legenda em português (VTT)');
-  download.href = item.subtitles.find(sub => sub.lang === 'pt').src;
+  download.href = subtitle?.src || '';
+  label.hidden = download.hidden = positionLabel.hidden = caption.hidden = !subtitle;
   download.target = '_blank';
   download.rel = 'noopener noreferrer';
   download.className = 'underline';
-  const status = make('p', 'Carregando legenda em português…');
+  const status = make('p', subtitle ? 'Carregando legenda em português…' : 'Carregando player…');
   status.setAttribute('role', 'status');
   status.className = 'av-youtube-status px-4 pb-3 text-sm';
   controls.append(label, fullscreen, download, positionLabel);
+  const rateLabel = make('label', 'Velocidade ');
+  const rate = make('select');
+  rate.id = 'av-youtube-rate';
+  rate.className = 'rounded-md bg-paper text-plum px-3 py-2';
+  rateLabel.htmlFor = rate.id;
+  rate.disabled = true;
+  rateLabel.append(rate);
+  controls.append(rateLabel);
+  function syncRate() {
+    if (disposed || failed || !player) return;
+    const rates = player.getAvailablePlaybackRates();
+    const current = player.getPlaybackRate();
+    rate.replaceChildren();
+    for (const value of rates) {
+      const option = make('option', value === 1 ? '1× (Normal)' : value + '×');
+      option.value = String(value);
+      rate.append(option);
+    }
+    rate.value = String(current);
+    rate.disabled = rates.length < 2;
+  }
+  rate.onchange = () => {
+    if (disposed || failed || rate.disabled) return;
+    player.setPlaybackRate(Number(rate.value));
+    // A request is only a suggestion; display the actual rate until YouTube confirms it.
+    rate.value = String(player.getPlaybackRate());
+  };
   stage.append(iframe, caption);
   container.append(stage, controls, status);
   function update() {
@@ -161,33 +190,36 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
     try {
       const [YT, text] = await Promise.all([
         youtubeApi(),
-        fetch(download.href, { signal: controller.signal }).then(response => {
+        subtitle ? fetch(download.href, { signal: controller.signal }).then(response => {
           if (!response.ok) throw new Error('Não foi possível carregar o arquivo de legenda.');
           return response.text();
-        }),
+        }) : Promise.resolve(null),
       ]);
       if (disposed) return;
-      cues = subtitleCues(parseSubtitle(text));
+      cues = text ? subtitleCues(parseSubtitle(text)) : [];
       player = new YT.Player(iframe, {
         events: {
           onReady() {
             if (disposed) return;
-            status.textContent = 'Português disponível. As legendas acompanham o vídeo na faixa abaixo. Use “Tela cheia com legendas” para sobrepô-las acima da legenda embutida, sem os elementos do site. Ajuste a altura se necessário; controles no topo e Esc para sair.';
+            status.textContent = subtitle ? 'Português disponível. As legendas acompanham o vídeo na faixa abaixo. Use “Tela cheia com legendas” para sobrepô-las acima da legenda embutida, sem os elementos do site. Ajuste a altura se necessário; controles no topo e Esc para sair.' : 'Use Velocidade para ajustar a reprodução. As opções disponíveis dependem do vídeo.';
+            syncRate();
             update();
             interval = setInterval(update, 100);
           },
-          onStateChange: update,
+          onStateChange() { update(); syncRate(); },
+          onPlaybackRateChange() { syncRate(); update(); },
           onError() {
             if (disposed) return;
             failed = true;
+            rate.disabled = true;
             clearInterval(interval);
             caption.textContent = '';
-            status.textContent = 'O YouTube não permitiu a reprodução. O arquivo de legenda continua disponível no link acima.';
+            status.textContent = 'O YouTube não permitiu a reprodução.' + (subtitle ? ' O arquivo de legenda continua disponível no link acima.' : '');
           },
         },
       });
     } catch (error) {
-      if (!disposed) status.textContent = error.message + ' Você ainda pode abrir a legenda pelo link acima.';
+      if (!disposed) status.textContent = error.message + (subtitle ? ' Você ainda pode abrir a legenda pelo link acima.' : '');
     }
   }
   load();
