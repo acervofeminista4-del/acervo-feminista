@@ -8,7 +8,7 @@
     "aliases": [
       "Enemy Feminisms"
     ],
-    "cover": "/assets/library-covers/enemy-feminisms.png"
+    "cover": "/assets/library-covers/enemy-feminisms-v2.png"
   },
   {
     "title": "Contra o feminismo branco",

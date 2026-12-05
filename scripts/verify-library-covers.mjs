@@ -48,3 +48,7 @@ nodes['lib-q'].value='Friedan';nodes['lib-liberal-folder'].onclick();assert.equa
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'].children.length,20);
 for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=1'));}
 console.log('PASS: real renderer applies covers; folder filters 19/20 books, combines with search, returns all books, generated section pages include the feature.');
+
+assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:cover;object-position:center/);
+assert.equal(match({title:'Enemy Feminisms',author:'Sophie Lewis'}).cover,'/assets/library-covers/enemy-feminisms-v2.png');
+console.log('PASS: all library covers fill their frame and Enemy Feminisms uses the replacement image.');
