@@ -52,7 +52,7 @@ export function initYoutubeSubtitles({ $, api, message, getSubtitles, openSubtit
       const url = youtubeVideoUrl($('av-form-url').value.trim());
       const duration = videoDuration($('av-transcribe-duration').value.trim());
       const select = $('av-transcribe-language');
-      if (!confirm('O áudio será enviado ao Google Gemini e pode gerar cobrança na sua conta da API. Você confirma que tem autorização para processar este vídeo?')) return;
+      if (!confirm('O áudio será enviado ao Google Gemini e pode gerar cobrança na sua conta da API. Deseja continuar com o processamento?')) return;
       job = { url, duration, code: select.value, label: select.selectedOptions[0].textContent, subtitles: getSubtitles(), next: 0, cues: [] };
       dialog.showModal();
       process();
