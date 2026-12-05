@@ -30,6 +30,7 @@ function youtubeApi() {
 // A synchronous disposer lets callers cancel even while the API/VTT is loading.
 export function mountYoutubeCaptions(container, item, embedUrl) {
   let disposed = false;
+  let failed = false;
   let player;
   let interval;
   let cues = [];
@@ -90,7 +91,7 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
   controls.append(label, fullscreen, download);
   container.append(iframe, caption, controls, status);
   function update() {
-    if (disposed) return;
+    if (disposed || failed) return;
     const time = player?.getCurrentTime?.() ?? 0;
     const active = select.value === 'off' ? [] : cues.filter(cue => cue.start <= time && time < cue.end);
     // Strip subtitle markup and assign textContent: imported captions are never HTML.
@@ -120,6 +121,7 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
           onStateChange: update,
           onError() {
             if (disposed) return;
+            failed = true;
             clearInterval(interval);
             caption.textContent = '';
             status.textContent = 'O YouTube não permitiu a reprodução. O arquivo de legenda continua disponível no link acima.';

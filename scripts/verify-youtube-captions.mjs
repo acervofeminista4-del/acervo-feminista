@@ -39,6 +39,8 @@ current=2754;tick();assert.equal(caption.textContent,'Não vou.');
 current=2755.05;tick();assert.equal(caption.textContent,'');
 assert.equal(controls.children[2].href,'/legendas/lyon-pt.vtt');
 assert.equal(caption.attrs['aria-live'],undefined);
+current=0;tick();assert.equal(caption.textContent,cues[0].text);
+events.onError();assert.equal(caption.textContent,'');events.onStateChange();assert.equal(caption.textContent,'','Errors must not restore stale captions');
 dispose();assert.equal(destroyed,1);assert.equal(tick,null);assert.equal(signal.aborted,true);
 console.log('PASS synchronization: start/end boundaries, time jumps, gaps, last cue, off/on, fallback link and disposal.');
 const wrap2=new Element('div');globalThis.fetch=async()=>({ok:false});const dispose2=mountYoutubeCaptions(wrap2,item,'https://www.youtube-nocookie.com/embed/HKFy8FT7djM');await settle();assert.match(wrap2.children[3].textContent,/Não foi possível carregar o arquivo/);dispose2();
