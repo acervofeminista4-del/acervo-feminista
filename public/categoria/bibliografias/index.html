@@ -2921,6 +2921,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  }
  const MOOLAadeItem={title:'Moolaadé (2004) — Ousmane Sembène',category:'Filmes & Documentários',year:2004,author:'Ousmane Sembène',language:'Bambara',subtitles:[{lang:'pt',src:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt'},{lang:'en',src:'/legendas/moolaade-en.vtt'},{lang:'es',src:'/legendas/moolaade-es.vtt'},{lang:'fr',src:'/legendas/moolaade-fr.vtt'},{lang:'de',src:'/legendas/moolaade-de.vtt'},{lang:'el',src:'/legendas/moolaade-el.vtt'},{lang:'ru',src:'/legendas/moolaade-ru.vtt'},{lang:'ar',src:'/legendas/moolaade-ar.vtt'},{lang:'hi',src:'/legendas/moolaade-hi.vtt'},{lang:'zh',src:'/legendas/moolaade-zh.vtt'},{lang:'ja',src:'/legendas/moolaade-ja.vtt'}],url:'https://archive.org/download/moolaade-2004/Moolaad%C3%A9%20%282004%29%20USA%20New%20Yorker%20Video%20NTSC%20DVD.mp4',description:'Filme de Ousmane Sembène, 2004. Reprodução a partir do Internet Archive. Legendas em 11 idiomas: português, inglês, espanhol, francês, alemão, grego, russo, árabe, hindi, chinês e japonês.',subtitle:'/api/media?p=media%2Fpublic%2Fmoolaade-pt.vtt',subtitleLang:'pt',poster:'/api/media?p=media%2Fpublic%2F63c3a390ba6b19b2.webp'};
  const LYON_ITEM={title:'As prostitutas de Lyon falam',poster:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR81utcrePUdzDz3dMoxXTUn4QFnxd1csUso1ucuHEwYg&s',category:'Filmes & Documentários',year:1975,language:'Francês',url:'https://www.youtube.com/watch?v=HKFy8FT7djM',description:'Les Prostituées de Lyon parlent — documentário disponível no YouTube.',subtitles:[{lang:'pt',src:'/legendas/lyon-pt.vtt'}]};
+ const PROTEST_ITEM={title:"'Un violador en tu camino', el himno global feminista que nació en Chile",category:'Registros de Manifestações',language:'Espanhol',url:'https://www.youtube.com/watch?v=mjhGYeKHkbQ',description:'Registro audiovisual de “Un violador en tu camino”, disponível no YouTube.'};
  let cloudItems=[];
  const notMoolaade=item=>!(/moolaad[eé]/i.test((item.title||'')+' '+(item.url||'')));
  function read(){
@@ -2928,7 +2929,9 @@ summary: "Entrada submetida ao repositório enciclopédico."
   const isLyon=item=>videoSource(item.url)?.src===videoSource(LYON_ITEM.url).src;
   const managed=items.find(isLyon);
   const lyon=managed?{...LYON_ITEM,...managed,poster:managed.poster||LYON_ITEM.poster,subtitles:[...(managed.subtitles||[]).filter(s=>s.lang!=='pt'),(managed.subtitles||[]).find(s=>s.lang==='pt')||LYON_ITEM.subtitles[0]]}:LYON_ITEM;
-  return [MOOLAadeItem,lyon,...items.filter(item=>!isLyon(item))];
+  const isProtest=item=>videoSource(item.url)?.src===videoSource(PROTEST_ITEM.url).src;
+  const protest={...PROTEST_ITEM,...items.find(isProtest),category:PROTEST_ITEM.category};
+  return [MOOLAadeItem,lyon,protest,...items.filter(item=>!isLyon(item)&&!isProtest(item))];
  }
  async function loadCatalog(){try{const r=await fetch('/api/public',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();cloudItems=Array.isArray(d.audiovisual)?d.audiovisual:[]}catch(e){console.warn('Catálogo audiovisual indisponível:',e)}}
  async function migrateLocal(){let local=[];try{local=JSON.parse(localStorage.getItem(STORE)||'[]')}catch{}local=(Array.isArray(local)?local:[]).filter(i=>i&&i.title&&i.url&&notMoolaade(i));if(!local.length||!window.acervoAdmin?.saveAudiovisual)return false;try{for(const i of local){await window.acervoAdmin.saveAudiovisual({title:i.title,category:i.category,url:i.url,description:i.description||'',poster:i.poster||'',subtitle:i.subtitle||''})}localStorage.removeItem(STORE);return true}catch{return false}}
