@@ -18,3 +18,7 @@ Fechar o player, trocar de produção ou carregar arquivo local cancela o carreg
 - Conferir no preview: iniciar reprodução; avançar, pausar e voltar; desativar/reativar a faixa; usar tela cheia com legendas; fechar/reabrir e trocar para outro filme. Revisão linguística e de todos os tempos continua sendo humana.
 
 Referência: https://developers.google.com/youtube/iframe_api_reference
+
+## Velocidade de reprodução
+
+O controle **Velocidade** também está disponível nos vídeos YouTube sem faixa portuguesa externa. As opções vêm de `getAvailablePlaybackRates()`; o seletor mostra a velocidade efetivamente aplicada via `getPlaybackRate()`/`onPlaybackRateChange`, e não apenas a solicitada. A legenda segue o relógio do vídeo e permanece sincronizada em velocidades diferentes. O controle continua acessível na barra de tela cheia. Vídeos de arquivo direto e WebTorrent oferecem de 0,25× até 2×; embeds de outros provedores mantêm os controles oferecidos pelo serviço.

@@ -13,15 +13,17 @@ class Element {
  removeEventListener(k,fn){if(this.listeners[k]===fn)delete this.listeners[k];}
  append(...nodes){this.children.push(...nodes);}
  setAttribute(k,v){this.attrs[k]=v;}
+ replaceChildren(...nodes){this.children=nodes;}
  remove(){}
 }
 globalThis.document=new Element('document');document.createElement=t=>new Element(t);document.head=new Element('head');document.getElementById=id=>document.head.children.find(e=>e.id===id);
 globalThis.location={origin:'https://preview.test'};
+let playbackRate=1,requestedRate=null,supportedRates=[0.5,1,1.5,2];
 let current=0,events,destroyed=0,instances=0,tick;
 const realSetInterval=globalThis.setInterval, realClearInterval=globalThis.clearInterval;
 globalThis.setInterval=fn=>{tick=fn;return 5;};
 globalThis.clearInterval=()=>{tick=null;};
-globalThis.window={YT:{Player:class {constructor(iframe,opts){events=opts.events;instances++;}getCurrentTime(){return current;}destroy(){destroyed++;}}}};
+globalThis.window={YT:{Player:class {constructor(iframe,opts){events=opts.events;instances++;}getCurrentTime(){return current;}getAvailablePlaybackRates(){return supportedRates;}getPlaybackRate(){return playbackRate;}setPlaybackRate(value){requestedRate=value;}destroy(){destroyed++;}}}};
 let signal;
 globalThis.fetch=async (url,opts)=>{signal=opts.signal;return {ok:true,text:async()=>vtt};};
 const item={title:'As prostitutas de Lyon falam',subtitles:[{lang:'pt',src:'/legendas/lyon-pt.vtt'}]};
@@ -52,6 +54,13 @@ assert.equal(caption.textContent,cues[0].text);
 current=5;tick();assert.equal(caption.textContent,cues[1].text);
 current=40;tick();assert.equal(caption.textContent,'');
 current=1000;tick();const cue=cues.filter(c=>c.start<=1000&&c.end>1000).map(c=>c.text).join('\n');assert.equal(caption.textContent,cue);
+const rate=controls.children[4].children[0];
+assert.deepEqual(rate.children.map(o=>o.value),['0.5','1','1.5','2']);assert.equal(rate.value,'1');assert.equal(rate.disabled,false);
+rate.value='2';rate.onchange();assert.equal(requestedRate,2);assert.equal(rate.value,'1','Do not display an unconfirmed speed');
+playbackRate=2;events.onPlaybackRateChange();assert.equal(rate.value,'2');
+current=5;tick();assert.equal(caption.textContent,cues[1].text,'Captions still use media time at 2x');
+playbackRate=1.5;events.onPlaybackRateChange();assert.equal(rate.value,'1.5','Changes in native YouTube settings sync to selector');
+current=1000;tick();
 const select=controls.children[0].children[0];select.value='off';select.onchange();assert.equal(caption.textContent,'');
 select.value='pt';select.onchange();assert.equal(caption.textContent,cue);
 current=2754;tick();assert.equal(caption.textContent,'Não vou.');
@@ -59,7 +68,7 @@ current=2755.05;tick();assert.equal(caption.textContent,'');
 assert.equal(controls.children[2].href,'/legendas/lyon-pt.vtt');
 assert.equal(caption.attrs['aria-live'],undefined);
 current=0;tick();assert.equal(caption.textContent,cues[0].text);
-events.onError();assert.equal(caption.textContent,'');events.onStateChange();assert.equal(caption.textContent,'','Errors must not restore stale captions');
+events.onError();assert.equal(rate.disabled,true);assert.equal(caption.textContent,'');events.onStateChange();assert.equal(caption.textContent,'','Errors must not restore stale captions');
 dispose();assert.equal(destroyed,1);assert.equal(tick,null);assert.equal(signal.aborted,true);assert.equal(document.listeners.fullscreenchange,undefined);assert.equal(wrap.listeners.pointermove,undefined);assert.equal(wrap.style['--caption-bottom'],undefined);
 console.log('PASS synchronization: start/end boundaries, time jumps, gaps, last cue, off/on, fallback link and disposal.');
 const wrap2=new Element('div');globalThis.fetch=async()=>({ok:false});const dispose2=mountYoutubeCaptions(wrap2,item,'https://www.youtube-nocookie.com/embed/HKFy8FT7djM');await settle();assert.match(wrap2.children[2].textContent,/Não foi possível carregar o arquivo/);dispose2();
@@ -81,3 +90,12 @@ api.setCloud([]);assert.equal(api.read()[1].poster,expectedPoster);
 api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',poster:''}]);assert.equal(api.read()[1].poster,expectedPoster);
 api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',poster:'/custom.jpg'}]);assert.equal(api.read()[1].poster,'/custom.jpg');
 console.log('PASS Lyon cover: fallback, empty managed cover and administrative override.');
+
+let fetchCount=0;globalThis.fetch=async()=>{fetchCount++;throw Error('Unexpected subtitle fetch');};
+supportedRates=[1];playbackRate=1;
+globalThis.setInterval=fn=>{tick=fn;return 5;};globalThis.clearInterval=()=>{tick=null;};
+const noSubs=new Element('div');const disposeNoSubs=mountYoutubeCaptions(noSubs,{title:'Video sem legenda'},'https://www.youtube-nocookie.com/embed/abcdefghijk');await settle();events.onReady();
+assert.equal(fetchCount,0);assert.equal(noSubs.children[0].children[1].hidden,true);
+assert.equal(noSubs.children[1].children[0].hidden,true);assert.equal(noSubs.children[1].children[4].children[0].disabled,true);
+disposeNoSubs();
+console.log('PASS YouTube speed: supported rates only, confirmed speed, native changes, captions at 2x, errors and video without subtitles.');
