@@ -81,7 +81,7 @@ let script=html.match(/<script id="acervo-audiovisual-script">([\s\S]*?)<\/scrip
 script=script.replace(/\}\)\(\);\s*$/, 'globalThis.api={read,setCloud(v){cloudItems=v}};})();');
 const context={URL,location,document:{getElementById:()=>null,addEventListener(){}},window:{}};vm.createContext(context);vm.runInContext(script,context);
 const api=context.api;assert.equal(api.read()[1].subtitles[0].src,'/legendas/lyon-pt.vtt');
-api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',title:'Managed',subtitles:[{lang:'en',src:'/en.vtt'}]}]);let items=api.read();assert.equal(items.length,2);assert.equal(items[1].subtitles.length,2);assert.equal(items[1].title,'Managed');
+api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',title:'Managed',subtitles:[{lang:'en',src:'/en.vtt'}]}]);let items=api.read();assert.equal(items.length,3);assert.equal(items[1].subtitles.length,2);assert.equal(items[1].title,'Managed');
 api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',subtitles:[{lang:'pt',src:'/managed.vtt'}]}]);assert.equal(api.read()[1].subtitles[0].src,'/managed.vtt');
 console.log('PASS catalog fallback, duplicate prevention and preservation of managed captions.');
 
@@ -99,3 +99,8 @@ assert.equal(fetchCount,0);assert.equal(noSubs.children[0].children[1].hidden,tr
 assert.equal(noSubs.children[1].children[0].hidden,true);assert.equal(noSubs.children[1].children[4].children[0].disabled,true);
 disposeNoSubs();
 console.log('PASS YouTube speed: supported rates only, confirmed speed, native changes, captions at 2x, errors and video without subtitles.');
+
+api.setCloud([]);let protest=api.read().find(x=>x.url.includes('mjhGYeKHkbQ'));assert.equal(protest.category,'Registros de Manifestações');assert.equal(protest.language,'Espanhol');
+api.setCloud([{url:'https://youtu.be/mjhGYeKHkbQ',title:'Título administrativo',poster:'/capa.jpg'}]);
+const protests=api.read().filter(x=>x.url.includes('mjhGYeKHkbQ'));assert.equal(protests.length,1);assert.equal(protests[0].poster,'/capa.jpg');assert.equal(protests[0].category,'Registros de Manifestações');
+console.log('PASS protest video: requested URL/category and no duplicate for managed YouTube link.');
