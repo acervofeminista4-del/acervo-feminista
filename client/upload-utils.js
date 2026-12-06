@@ -6,7 +6,7 @@ export const fileType = file => (!file.type || ['application/octet-stream', 'app
   : file.type;
 export function validateUpload(file, contentType = fileType(file)) {
   if (!file.size) throw new Error('O arquivo está vazio.');
-  if (file.size > MAX_UPLOAD_BYTES) throw new Error('O limite é de 2 GB por arquivo.');
+  if (file.size > MAX_UPLOAD_BYTES) throw new Error('O limite é de 5 GB por arquivo.');
   if (!UPLOAD_TYPES.some(type => type.endsWith('/*') ? contentType.startsWith(type.slice(0, -1)) : contentType === type)) {
     throw new Error('Formato não aceito. Use imagem, vídeo, áudio, documento, livro ou legenda SRT/VTT.');
   }
