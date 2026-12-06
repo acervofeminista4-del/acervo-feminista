@@ -13,8 +13,10 @@ for (const sub of item.subtitles) {
 }
 const pt = subtitleCues(parseSubtitle(fs.readFileSync('public/legendas/moolaade-pt.vtt', 'utf8')));
 assert.equal(pt[0].start, 3.97); assert.equal(pt[0].text, 'Empurrem crianças,\nempurrem com força!');
-// This fix restores access; it does not invent the missing Portuguese translation.
-assert.equal(pt.at(-1).end, 3289.05);
+// Preserve the supplied Portuguese edition, including its final cue and timing.
+assert.equal(pt.length, 903);
+assert.equal(pt.at(-1).end, 6992.483);
+assert.equal(pt.at(-1).text, 'Eu sou e continuarei\na ser uma Bilakoro!');
 class Element {
   constructor(tag) { this.tag = tag; this.children = []; this.style = {}; this.listeners = {}; this.hidden = false; this.textContent = ''; this.textTracks = []; }
   append(...children) { this.children.push(...children); }
@@ -48,4 +50,4 @@ for (const page of ['public/secao/audiovisual/index.html','public/audiovisual/do
   assert.ok(generated.includes('/assets/media/selo-acervo-v3.webp'));
   assert.ok(!generated.includes('media%2Fpublic%2Fmoolaade-pt.vtt'));
 }
-console.log('PASS Moolaadé: 11 static VTTs valid, Portuguese selected/showing, errors visible and cleared on recovery/off, new seal in generated pages. Portuguese coverage remains partial through 54:49.050.');
+console.log('PASS Moolaadé: 11 static VTTs valid, Portuguese selected/showing, errors visible and cleared on recovery/off, new seal in generated pages. Supplied Portuguese edition: 903 cues through 01:56:32.483.');
