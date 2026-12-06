@@ -4,6 +4,10 @@ import { MAX_UPLOAD_BYTES } from '../lib/files.js';
 assert.equal(MAX_UPLOAD_BYTES, 5 * 1024 ** 3);
 const file = (name, type, size = 100) => ({ name, type, size, lastModified: 1 });
 assert.equal(validateUpload(file('video.MP4', '')), 'video/mp4');
+for (const [name, type] of [['filme.mkv', 'video/x-matroska'], ['audio.flac', 'audio/flac'], ['entrevista.opus', 'audio/ogg'], ['filme.avi', 'video/x-msvideo']]) {
+  assert.equal(validateUpload(file(name, '')), type);
+  assert.equal(validateUpload(file(name, 'application/octet-stream')), type);
+}
 assert.equal(fileType(file('legenda.srt', 'application/x-subrip')), 'text/plain');
 assert.equal(validateUpload(file('audio.mp3', 'application/octet-stream')), 'audio/mpeg');
 assert.equal(validateUpload(file('video-grande.mp4', 'video/mp4', 3 * 1024 ** 3)), 'video/mp4');

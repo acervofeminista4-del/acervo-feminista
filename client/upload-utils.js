@@ -1,6 +1,6 @@
 import { MAX_UPLOAD_BYTES, UPLOAD_TYPES } from '../lib/files.js';
 
-const TYPES = { mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', vtt: 'text/vtt', srt: 'text/plain', pdf: 'application/pdf', epub: 'application/epub+zip', azw3: 'application/vnd.amazon.mobi8-ebook', mobi: 'application/x-mobipocket-ebook' };
+const TYPES = { mp4: 'video/mp4', m4v: 'video/mp4', mkv: 'video/x-matroska', avi: 'video/x-msvideo', mpeg: 'video/mpeg', mpg: 'video/mpeg', flac: 'audio/flac', aac: 'audio/aac', opus: 'audio/ogg', oga: 'audio/ogg', ogv: 'video/ogg', webm: 'video/webm', mov: 'video/quicktime', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', vtt: 'text/vtt', srt: 'text/plain', pdf: 'application/pdf', epub: 'application/epub+zip', azw3: 'application/vnd.amazon.mobi8-ebook', mobi: 'application/x-mobipocket-ebook' };
 export const fileType = file => (!file.type || ['application/octet-stream', 'application/x-subrip'].includes(file.type))
   ? TYPES[file.name?.split('.').pop().toLowerCase()] || file.type || ''
   : file.type;
