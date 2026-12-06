@@ -12,6 +12,6 @@ assert.equal(base,'https://acervofeminista.org/api/auth');
 $('email').value=' test@example.invalid ';$('password').value='fixture-only';
 const button={disabled:false};await $('login-form').listeners.submit({preventDefault(){},submitter:button});
 assert.equal(button.disabled,false);assert.equal(signIn.email,'test@example.invalid');assert.match($('auth-message').textContent,/domínios confiáveis/);
-await $('forgot').listeners.click();assert.equal(request.redirectTo,'https://acervofeminista.org/admin.html?reset=1');assert.equal($('forgot').disabled,false);assert.match($('auth-message').textContent,/domínios confiáveis/);
+await $('forgot').listeners.click();assert.equal(request.redirectTo,'https://acervofeminista.org/senha.html');assert.equal($('forgot').disabled,false);assert.match($('auth-message').textContent,/domínios confiáveis/);
 assert.ok(!fs.readFileSync('public/assets/admin.bundle.js','utf8').includes('ep-floral-mode'));
 console.log('PASS admin auth: configured same-origin proxy; login/reset errors translated; controls restored; old endpoint removed from bundle.');
