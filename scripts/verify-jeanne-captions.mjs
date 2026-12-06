@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {parseSubtitle,subtitleCues} from '../client/subtitle-format.js';
+const text=fs.readFileSync('public/legendas/jeanne-dielman-pt.vtt','utf8');
+const cues=subtitleCues(parseSubtitle(text));assert.equal(cues.length,246);assert.equal(cues.at(-1).end,10983.343);assert.ok(text.includes('Vejo você'));assert.ok(text.includes('Não'));assert.ok(!text.includes('\uFFFD'));
+const html=fs.readFileSync('public/index.html','utf8');const start=html.indexOf('  const items=cloudItems.filter(notMoolaade).map');const end=html.indexOf('  const isLyon=',start);
+const original={title:'Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles',url:'https://video.example.invalid/film.mp4',poster:'/cover.png',subtitles:[{lang:'en',src:'/english.vtt'},{lang:'pt',src:'/old.vtt'}]};
+const context={cloudItems:[original,{title:'Outro filme',url:'/other.mp4'}],notMoolaade:()=>true};
+const items=vm.runInNewContext(html.slice(start,end)+';items',context);
+assert.equal(items[0].url,original.url);assert.equal(items[0].poster,original.poster);assert.equal(items[0].subtitles.length,2);assert.equal(items[0].subtitles.find(s=>s.lang==='pt').src,'/legendas/jeanne-dielman-pt.vtt');assert.equal(original.subtitles[1].src,'/old.vtt');assert.equal(items[1],context.cloudItems[1]);
+console.log('PASS Jeanne Dielman: 246 UTF-8 cues, matching catalog item gets Portuguese track only, other metadata/languages/items unchanged.');

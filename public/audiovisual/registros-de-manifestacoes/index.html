@@ -2926,7 +2926,11 @@ summary: "Entrada submetida ao repositório enciclopédico."
  let cloudItems=[];
  const notMoolaade=item=>!(/moolaad[eé]/i.test((item.title||'')+' '+(item.url||'')));
  function read(){
-  const items=cloudItems.filter(notMoolaade);
+  const items=cloudItems.filter(notMoolaade).map(item=>{
+   if(!/\bjeanne[\s._-]+dielman\b/i.test(item.title||''))return item;
+   const src='/legendas/jeanne-dielman-pt.vtt';
+   return {...item,subtitle:src,subtitleLang:'pt',subtitles:[...(item.subtitles||[]).filter(sub=>sub.lang!=='pt'),{lang:'pt',src}]};
+  });
   const isLyon=item=>videoSource(item.url)?.src===videoSource(LYON_ITEM.url).src;
   const managed=items.find(isLyon);
   const lyon=managed?{...LYON_ITEM,...managed,poster:managed.poster||LYON_ITEM.poster,subtitles:[...(managed.subtitles||[]).filter(s=>s.lang!=='pt'),(managed.subtitles||[]).find(s=>s.lang==='pt')||LYON_ITEM.subtitles[0]]}:LYON_ITEM;
