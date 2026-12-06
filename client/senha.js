@@ -1,11 +1,13 @@
 import { createAuthClient } from '@neon/auth';
 
-const auth = createAuthClient('https://ep-floral-mode-bdo78d85.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth');
+const auth = createAuthClient(location.origin + '/api/auth');
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const resetToken = params.get('token');
 
 const ERRORS = {
+  'invalid origin': 'Este domínio ainda não foi autorizado no Neon Auth. Autorize https://acervofeminista.org e https://www.acervofeminista.org na branch usada pelo site.',
+  'invalid redirecturl': 'O endereço de recuperação precisa ser autorizado nos domínios confiáveis do Neon Auth.',
   'invalid email or password': 'Senha atual incorreta.',
   'invalid password': 'Senha atual incorreta.',
   'password too short': 'A nova senha precisa ter pelo menos 10 caracteres.',
@@ -61,6 +63,7 @@ $('reset-form').addEventListener('submit', (e) => {
     const r = await auth.resetPassword({ newPassword: $('reset-new').value, token: resetToken });
     if (r.error) throw new Error(r.error.message);
     history.replaceState(null, '', '/senha');
+    showSection('request');
     e.target.reset();
     show('Nova senha definida. Você já pode entrar com ela.', 'ok');
   });
