@@ -33,3 +33,17 @@ Referência da API de reprodução: https://developers.google.com/youtube/iframe
 ### Roteiro de aceite autenticado
 
 No preview, abra uma produção com YouTube público e outra com arquivo direto. Carregue cada prévia, reproduza, altere tempos/texto e confira a faixa no início e fim de uma fala; teste seek e captura da posição. Repita em tela estreita, importe SRT, exporte ambos os formatos e reabra o VTT. Confira uma legenda RTL. Cancele uma edição e verifique que nada mudou no formulário. Salve outra no formulário e publique somente um registro de teste autorizado. Feche a janela durante o carregamento do player e reabra para conferir a limpeza da sessão anterior.
+
+## Organização das opções no painel
+
+- **Opção 1 — Gerar legenda pelo áudio do YouTube**: abre os controles existentes de transcrição, sem iniciar processamento automaticamente.
+- **Opção 2 — Traduzir uma legenda existente**: escolha a origem e marque os destinos. Só os idiomas selecionados e sem legenda são traduzidos, após confirmação de possível cobrança. Legendas já adicionadas não são substituídas.
+- **Opção 3 — Criar, importar ou revisar por idioma**: lista os 11 idiomas, com contador e filtro de idiomas com/sem legenda. Cada legenda adicionada tem acesso ao VTT, revisão e remoção com confirmação. Remover só muda o formulário até salvar a produção.
+
+### Envio de mídia
+
+Em Audiovisual, arraste um único vídeo/áudio ou escolha um arquivo. O painel valida formato e tamanho antes de enviar, mostra progresso e permite cancelar durante a transferência. Enquanto envia, o formulário fica bloqueado para evitar publicar um link incompleto. Falha ou cancelamento preservam o link anterior. Depois do envio, ainda é necessário salvar a produção. Arquivos acima de 50 MB usam envio multipart; o limite do servidor continua em 2 GB. O formato aceito para armazenamento não garante reprodução em todos os navegadores/codecs.
+
+Na aba Arquivos, novas seleções são acrescentadas à fila sem duplicatas idênticas. É possível remover itens antes de enviar. O painel mostra tamanhos, progresso e erros por arquivo; uma falha não impede os demais envios. Apenas arquivos pendentes continuam na fila para nova tentativa. Se a transferência terminou, mas o registro no catálogo falhou, a tentativa seguinte reutiliza o upload na mesma sessão (desde que a opção de privacidade não mude). Vídeos/áudios enviados nesta aba continuam privados; use Audiovisual para publicá-los em uma produção. Não há retomada da fila após recarregar a página.
+
+Verificação adicional: `node scripts/verify-admin-uploads.mjs` cobre validação, inferência de MIME, limite de tamanho e deduplicação. Também foram exercitados localmente com DOM e serviços simulados: filtros/contador dos 11 idiomas, seleção de destinos, progresso multipart, falha/cancelamento mantendo o link, fila aditiva, falha parcial e repetição do registro sem novo upload. Isso não substitui o aceite autenticado no preview nem um envio real ao armazenamento.

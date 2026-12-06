@@ -1,6 +1,7 @@
 
 import { createAuthClient } from '@neon/auth';
 import { upload } from '@vercel/blob/client';
+import { validateUpload, fileType, formatBytes, mergeFiles } from './upload-utils.js';
 import { initCatalogAdmin } from './catalog-admin.js';
 import { attachListSearch } from './list-search.js';
 const auth=createAuthClient('https://ep-floral-mode-bdo78d85.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth');
@@ -37,10 +38,58 @@ const publicUrl=p=>'/api/media?p='+encodeURIComponent(p);
 const isPublicImage=x=>x.storage_key.startsWith('media/public/')&&IMAGE_TYPES.includes(x.content_type);
 let allFiles=[];let fileFilter='all';let selectedFiles=[];
 function safeName(name){return name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/-+/g,'-').toLowerCase()||'arquivo';}
-async function uploadOne(f,{makePublic,alt}){const pub=makePublic&&IMAGE_TYPES.includes(f.type);const blob=await upload((pub?'media/public/':'media/')+safeName(f.name),f,{access:'private',handleUploadUrl:'/api/upload-token',headers:{Authorization:'Bearer '+await token()}});await api('/api/admin',{method:'POST',body:JSON.stringify({action:'registerFile',pathname:blob.pathname,name:f.name,alt})});return {pathname:blob.pathname,url:pub?publicUrl(blob.pathname):null};}
-function renderQueue(){const q=$('upload-queue');q.replaceChildren();selectedFiles.forEach(f=>{const fig=document.createElement('figure');if(f.type.startsWith('image/')){const img=document.createElement('img');img.src=URL.createObjectURL(f);img.alt='';img.onload=()=>URL.revokeObjectURL(img.src);fig.append(img);}else{const d=document.createElement('div');d.className='doc';d.textContent=(f.name.split('.').pop()||'').toUpperCase();fig.append(d);}const c=document.createElement('figcaption');c.textContent=f.name;fig.append(c);q.append(fig);});}
-$('file-input').addEventListener('change',()=>{selectedFiles=[...$('file-input').files];renderQueue();});
-const dz=$('dropzone');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over');}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over');}));dz.addEventListener('drop',e=>{selectedFiles=[...e.dataTransfer.files];renderQueue();});
+let uploading = false;
+const queueErrors = new Map();
+const pendingRegistration = new WeakMap();
+async function uploadOne(f,{makePublic,alt,onUploadProgress}) {
+  const contentType = validateUpload(f);
+  const pub = makePublic && IMAGE_TYPES.includes(contentType);
+  const prefix = pub ? 'media/public/' : 'media/';
+  let blob = pendingRegistration.get(f);
+  if (!blob || !blob.pathname.startsWith(prefix) || (!pub && blob.pathname.startsWith('media/public/'))) {
+    blob = await upload(prefix + safeName(f.name), f, {
+      access:'private', contentType, multipart:f.size > 50 * 1024 * 1024,
+      handleUploadUrl:'/api/upload-token', headers:{Authorization:'Bearer '+await token()}, onUploadProgress,
+    });
+    pendingRegistration.set(f, blob);
+  }
+  await api('/api/admin',{method:'POST',body:JSON.stringify({action:'registerFile',pathname:blob.pathname,name:f.name,alt})});
+  pendingRegistration.delete(f);
+  return {pathname:blob.pathname,url:pub?publicUrl(blob.pathname):null};
+}
+function renderQueue() {
+  const q = $('upload-queue'); q.replaceChildren();
+  selectedFiles.forEach(f => {
+    const fig = document.createElement('figure');
+    if (fileType(f).startsWith('image/')) {
+      const img = document.createElement('img'); const url = URL.createObjectURL(f);
+      img.src = url; img.alt = ''; img.onload = img.onerror = () => URL.revokeObjectURL(url); fig.append(img);
+    } else {
+      const d = document.createElement('div'); d.className = 'doc'; d.textContent = (f.name.split('.').pop() || 'Arquivo').toUpperCase(); fig.append(d);
+    }
+    const c = document.createElement('figcaption'); c.textContent = f.name;
+    const size = document.createElement('small'); size.textContent = formatBytes(f.size);
+    fig.append(c, size);
+    if (queueErrors.has(f)) { const error = document.createElement('small'); error.textContent = queueErrors.get(f); error.className = 'status error'; fig.append(error); }
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn light'; remove.textContent = 'Remover';
+    remove.disabled = uploading; remove.setAttribute('aria-label', 'Remover ' + f.name);
+    remove.onclick = () => { selectedFiles = selectedFiles.filter(item => item !== f); queueErrors.delete(f); renderQueue(); };
+    fig.append(remove); q.append(fig);
+  });
+  $('upload-files').textContent = queueErrors.size ? 'Tentar enviar arquivos pendentes' : `Enviar arquivos selecionados (${selectedFiles.length})`;
+}
+function addFiles(files) {
+  if (uploading) return;
+  const valid = []; const errors = [];
+  for (const f of files) { try { validateUpload(f); valid.push(f); } catch (err) { errors.push(`${f.name}: ${err.message}`); } }
+  selectedFiles = mergeFiles(selectedFiles, valid); renderQueue();
+  if (errors.length) message('upload-progress', errors.join(' · '), 'error');
+}
+$('file-input').addEventListener('change', () => { addFiles($('file-input').files); $('file-input').value = ''; });
+const dz = $('dropzone');
+['dragenter','dragover'].forEach(t => dz.addEventListener(t,e => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave','drop'].forEach(t => dz.addEventListener(t,e => { e.preventDefault(); dz.classList.remove('over'); }));
+dz.addEventListener('drop', e => addFiles(e.dataTransfer.files));
 async function openPrivate(x){try{const w=window.open('','_blank');const res=await fetch('/api/file?pathname='+encodeURIComponent(x.storage_key),{headers:{Authorization:'Bearer '+await token()}});if(!res.ok)throw new Error('Arquivo indisponível.');const url=URL.createObjectURL(await res.blob());if(w)w.location=url;else location.href=url;}catch(err){message('panel-message',err.message,'error');}}
 function tile(x,{pick}={}){const pub=isPublicImage(x);const div=document.createElement('div');div.className='tile';const thumb=document.createElement('div');thumb.className='thumb';if(pub){const img=document.createElement('img');img.src=publicUrl(x.storage_key);img.alt=x.alt_text||'';img.loading='lazy';thumb.append(img);}else thumb.textContent=(x.content_type||'arquivo').split('/').pop().toUpperCase();const meta=document.createElement('div');meta.className='meta';meta.innerHTML='<strong title="'+esc(x.original_filename)+'">'+esc(x.original_filename)+'</strong><small>'+Math.round((x.size_bytes||0)/1024)+' KB · '+new Date(x.uploaded_at).toLocaleDateString('pt-BR')+'</small><span class="badge'+(pub?'':' private')+'">'+(pub?'Pública':'Privado')+'</span>';const actions=document.createElement('div');actions.className='actions';const btn=(label,fn,cls='light')=>{const b=document.createElement('button');b.type='button';b.className='btn '+cls;b.textContent=label;b.onclick=fn;actions.append(b);};
  if(pick){btn('Usar esta',()=>pick(x),'pink');}else{if(pub){btn('Copiar link',async()=>{await navigator.clipboard.writeText(location.origin+publicUrl(x.storage_key));message('panel-message','Link da imagem copiado.');});btn('Usar como capa',()=>{setCover(publicUrl(x.storage_key),x.alt_text);document.querySelector('[data-tab="entries"]').click();$('entry-image').scrollIntoView({block:'center'});message('panel-message','Imagem aplicada ao registro em edição. Lembre de salvar.');});}else btn('Abrir',()=>openPrivate(x));btn('Excluir',async()=>{if(!confirm('Excluir "'+x.original_filename+'"? Se a imagem estiver em uso no site, ela deixará de aparecer.'))return;try{await api('/api/admin',{method:'POST',body:JSON.stringify({action:'deleteFile',pathname:x.storage_key})});await loadFiles();}catch(err){message('panel-message',err.message,'error');}},'danger');}
@@ -48,7 +97,40 @@ function tile(x,{pick}={}){const pub=isPublicImage(x);const div=document.createE
 function renderFiles(){const list=$('files-list');list.replaceChildren();const items=allFiles.filter(x=>fileFilter==='all'||(fileFilter==='public')===isPublicImage(x));if(!items.length){const p=document.createElement('p');p.className='muted';p.textContent='Nenhum arquivo aqui ainda.';list.append(p);}items.forEach(x=>list.append(tile(x)));}
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));fileFilter=b.dataset.filter;renderFiles();});
 async function loadFiles(){const d=await api('/api/admin?kind=files');allFiles=d.files;renderFiles();}
-$('upload-files').onclick=async()=>{const files=selectedFiles;if(!files.length)return message('upload-progress','Selecione ao menos um arquivo.','error');const b=$('upload-files');b.disabled=true;try{let i=0;for(const f of files){i++;message('upload-progress','Enviando '+i+' de '+files.length+': '+f.name+'…','info');await uploadOne(f,{makePublic:$('upload-public').checked,alt:$('upload-alt').value.trim()});}message('upload-progress','Upload concluído.');$('file-input').value='';$('upload-alt').value='';selectedFiles=[];renderQueue();await loadFiles();}catch(err){message('upload-progress',err.message,'error');}finally{b.disabled=false;}};
+$('upload-files').onclick = async () => {
+  if (uploading) return;
+  const files = [...selectedFiles];
+  if (!files.length) return message('upload-progress','Selecione ao menos um arquivo.','error');
+  uploading = true;
+  const controls = ['upload-files', 'file-input', 'upload-public', 'upload-alt'].map($);
+  controls.forEach(control => { control.disabled = true; });
+  const makePublic = $('upload-public').checked, alt = $('upload-alt').value.trim();
+  const meter = $('upload-meter'); meter.classList.remove('hidden');
+  let done = 0;
+  try {
+    renderQueue();
+    for (const [i, f] of files.entries()) {
+      meter.value = 0; queueErrors.delete(f);
+      const label = `Arquivo ${i + 1} de ${files.length}: ${f.name}`;
+      message('upload-progress', label + ' — preparando…', 'info');
+      try {
+        await uploadOne(f, { makePublic, alt, onUploadProgress({percentage}) {
+          meter.value = percentage;
+          message('upload-progress', label + ` — ${Math.round(percentage)}%` + (percentage >= 100 ? ' — finalizando registro…' : ''), 'info');
+        } });
+        done++;
+        selectedFiles = selectedFiles.filter(item => item !== f);
+      } catch (err) { queueErrors.set(f, err.message); }
+      renderQueue();
+    }
+    message('upload-progress', `${done} de ${files.length} arquivo(s) enviado(s).` + (selectedFiles.length ? ' Os arquivos com falha continuam na fila; tente novamente.' : ''), selectedFiles.length ? 'error' : 'ok');
+    if (!selectedFiles.length) $('upload-alt').value = '';
+    try { await loadFiles(); } catch (err) { message('panel-message', 'Envio processado, mas não foi possível atualizar a galeria: ' + err.message, 'error'); }
+  } finally {
+    uploading = false; controls.forEach(control => { control.disabled = false; });
+    meter.classList.add('hidden'); renderQueue();
+  }
+};
 function setCover(url,alt){$('entry-image').value=url||'';if(alt!==undefined&&!$('entry-image-alt').value)$('entry-image-alt').value=alt||'';updateCoverPreview();}
 function updateCoverPreview(){const url=$('entry-image').value.trim();const img=$('entry-image-preview');img.classList.toggle('hidden',!url);if(url)img.src=url;else img.removeAttribute('src');}
 $('entry-image').addEventListener('input',updateCoverPreview);
