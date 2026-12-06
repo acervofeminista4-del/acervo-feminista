@@ -65,7 +65,7 @@ $('reset-form').addEventListener('submit', (e) => {
     history.replaceState(null, '', '/senha.html');
     showSection('request');
     e.target.reset();
-    show('Nova senha definida. Você já pode entrar com ela.', 'ok');
+    location.replace('https://acervofeminista.org/');
   });
 });
 
