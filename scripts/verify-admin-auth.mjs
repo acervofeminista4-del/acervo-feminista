@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync('client/admin.js','utf8').replace(/^import .*;$/gm,'');
+const nodes=new Map();
+const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',disabled:false,listeners:{},classList:{add(){},remove(){}},addEventListener(type,fn){this.listeners[type]=fn;}});return nodes.get(id);};
+let base,request,signIn;
+const auth={getSession:async()=>({data:null}),signOut:async()=>{},signIn:{email:async data=>{signIn=data;return{error:{message:'Invalid origin'}};}},requestPasswordReset:async data=>{request=data;return{error:{message:'Invalid origin'}};}};
+const context=vm.createContext({createAuthClient:url=>{base=url;return auth;},document:{getElementById:$,querySelectorAll:()=>[]},attachListSearch(){},location:{origin:'https://acervofeminista.org',search:''},URLSearchParams});
+await vm.runInContext('(async()=>{'+source+'})()',context);
+assert.equal(base,'https://acervofeminista.org/api/auth');
+$('email').value=' test@example.invalid ';$('password').value='fixture-only';
+const button={disabled:false};await $('login-form').listeners.submit({preventDefault(){},submitter:button});
+assert.equal(button.disabled,false);assert.equal(signIn.email,'test@example.invalid');assert.match($('auth-message').textContent,/domínios confiáveis/);
+await $('forgot').listeners.click();assert.equal(request.redirectTo,'https://acervofeminista.org/admin.html?reset=1');assert.equal($('forgot').disabled,false);assert.match($('auth-message').textContent,/domínios confiáveis/);
+assert.ok(!fs.readFileSync('public/assets/admin.bundle.js','utf8').includes('ep-floral-mode'));
+console.log('PASS admin auth: configured same-origin proxy; login/reset errors translated; controls restored; old endpoint removed from bundle.');
