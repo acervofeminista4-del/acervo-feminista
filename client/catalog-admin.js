@@ -1,5 +1,6 @@
 import { upload } from '@vercel/blob/client';
-import { validateUpload, formatBytes } from './upload-utils.js';
+import { validateUpload } from './upload-utils.js';
+import { initMediaUpload } from './media-upload.js';
 import { initSubtitleEditor, prepareSubtitle } from './subtitle-editor.js';
 import { initYoutubeSubtitles } from './youtube-subtitles.js';
 
@@ -25,18 +26,25 @@ function imageSize(file) {
 }
 
 export function initCatalogAdmin({ $, api, token, message, esc }) {
+  // Keep completed transfers during this session when only registration needs retrying.
+  const pendingRegistration = new WeakMap();
   async function putPublic(fileOrBlob, name, contentType, alt = '', options = {}) {
     validateUpload(fileOrBlob, contentType);
-    const blob = await upload('media/public/' + safeName(name), fileOrBlob, {
-      access: 'private',
-      handleUploadUrl: '/api/upload-token',
-      contentType,
-      multipart: fileOrBlob.size > 50 * 1024 * 1024,
-      abortSignal: options.abortSignal,
-      onUploadProgress: options.onUploadProgress,
-      headers: { Authorization: 'Bearer ' + (await token()) },
-    });
+    const pathname = 'media/public/' + safeName(name);
+    let blob = pendingRegistration.get(fileOrBlob);
+    if (!blob || blob.requestedPath !== pathname || blob.type !== contentType) {
+      const uploaded = await upload(pathname, fileOrBlob, {
+        access: 'private', handleUploadUrl: '/api/upload-token', contentType,
+        multipart: fileOrBlob.size > 50 * 1024 * 1024,
+        abortSignal: options.abortSignal, onUploadProgress: options.onUploadProgress,
+        headers: { Authorization: 'Bearer ' + (await token()) },
+      });
+      blob = { ...uploaded, requestedPath: pathname, type: contentType };
+      pendingRegistration.set(fileOrBlob, blob);
+    }
+    options.onRegister?.();
     await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'registerFile', pathname: blob.pathname, name, alt }) });
+    pendingRegistration.delete(fileOrBlob);
     return publicUrl(blob.pathname);
   }
 
@@ -184,11 +192,12 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
     $('av-media-fields').classList.toggle('hidden', gallery);
     $('av-form-jellyfin-url').disabled = gallery;
     $('av-gallery-fields').classList.toggle('hidden', !gallery);
-    $('av-media-file').accept = cat === 'Áudios' ? 'audio/*' : 'video/*,audio/*';
+    $('av-media-file').accept = cat === 'Áudios' ? 'audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus' : 'video/*,audio/*,.mp4,.webm,.mov,.m4v,.mkv,.avi,.mpeg,.mpg,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus';
   }
 
   function editAv(x) {
-    if (mediaController) return;
+    if (mediaUploader.isBusy()) return;
+    mediaUploader.reset();
     $('av-key').value = x?.key || '';
     $('av-form-title').value = x?.title || '';
     $('av-form-category').value = x?.category || 'Filmes & Documentários';
@@ -235,51 +244,10 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
   $('av-form-category').onchange = syncAvForm;
   $('av-translate').onclick = translateMissing;
   $('av-new').onclick = () => editAv(null);
-  let mediaController = null;
-  async function sendMedia(f) {
-    if (!f || mediaController) return;
-    let contentType;
-    try {
-      contentType = validateUpload(f);
-      if (!/^(audio|video)\//.test(contentType)) throw new Error('Escolha um arquivo de vídeo ou áudio.');
-    } catch (err) { message('av-status', err.message, 'error'); return; }
-    mediaController = new AbortController();
-    const controls = [...$('av-form').querySelectorAll('input,button,select,textarea'), $('av-new')];
-    const disabled = controls.map(control => control.disabled);
-    controls.forEach(control => { control.disabled = true; });
-    const cancel = $('av-media-cancel');
-    cancel.disabled = false;
-    cancel.onclick = () => { mediaController?.abort(); cancel.disabled = true; };
-    $('av-media-progress-box').classList.remove('hidden');
-    $('av-media-progress').value = 0;
-    $('av-media-progress-text').textContent = `Preparando ${f.name} (${formatBytes(f.size)})…`;
-    try {
-      const src = await putPublic(f, f.name, contentType, '', {
-        abortSignal: mediaController.signal,
-        onUploadProgress({ percentage }) {
-          $('av-media-progress').value = percentage;
-          $('av-media-progress-text').textContent = `${f.name}: ${Math.round(percentage)}%` + (percentage >= 100 ? ' — finalizando registro…' : '');
-          if (percentage >= 100) cancel.disabled = true;
-        },
-      });
-      $('av-form-url').value = src;
-      message('av-status', 'Mídia enviada e registrada. Salve a produção para publicar.');
-    } catch (err) {
-      message('av-status', mediaController.signal.aborted ? 'Envio cancelado. O link anterior foi mantido. Selecione o arquivo para tentar novamente.' : `Falha no envio: ${err.message} O link anterior foi mantido. Selecione o arquivo para tentar novamente.`, 'error');
-    } finally {
-      controls.forEach((control, i) => { control.disabled = disabled[i]; });
-      $('av-media-progress-box').classList.add('hidden');
-      $('av-media-file').value = '';
-      mediaController = null;
-    }
-  }
-  $('av-media-file').onchange = e => sendMedia(e.target.files[0]);
-  const mediaDropzone = $('av-media-dropzone');
-  ['dragenter', 'dragover'].forEach(type => mediaDropzone.addEventListener(type, e => { e.preventDefault(); mediaDropzone.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach(type => mediaDropzone.addEventListener(type, e => { e.preventDefault(); mediaDropzone.classList.remove('over'); }));
-  mediaDropzone.addEventListener('drop', e => {
-    if (e.dataTransfer.files.length !== 1) return message('av-status', 'Envie uma mídia por produção.', 'error');
-    sendMedia(e.dataTransfer.files[0]);
+  const mediaUploader = initMediaUpload({
+    $, message, getCategory: () => $('av-form-category').value,
+    send: (file, contentType, options) => putPublic(file, file.name, contentType, '', options),
+    onUploaded: url => { $('av-form-url').value = url; },
   });
   $('av-poster-file').onchange = async (e) => {
     const f = e.target.files[0];
@@ -307,7 +275,8 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
   };
   $('av-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (mediaController) return;
+    if (mediaUploader.isBusy()) return;
+    if (mediaUploader.hasSelection()) return message('av-media-status', 'Há uma mídia selecionada que ainda não foi enviada. Clique em “Enviar mídia” ou limpe a seleção antes de publicar.', 'error');
     const category = $('av-form-category').value;
     if (category === 'Galeria de imagens' && avImages.some((i) => !i.alt.trim())) return message('av-status', 'Escreva a descrição de todas as imagens: ela é lida por pessoas cegas ou com baixa visão.', 'error');
     try {
