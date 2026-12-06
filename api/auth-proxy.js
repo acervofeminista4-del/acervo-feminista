@@ -1,11 +1,11 @@
-const SITE_ORIGINS=new Set(['https://acervofeminista.site','https://www.acervofeminista.site']);
+const SITE_ORIGINS=new Set(['https://acervofeminista.org','https://www.acervofeminista.org','https://acervofeminista.site','https://www.acervofeminista.site']);
 const SAFE_PATH=/^[a-zA-Z0-9/_-]{1,80}$/;
 
 const siteOrigin=(req)=>{
  const origin=String(req.headers.origin||'');
- if(SITE_ORIGINS.has(origin))return origin;
- const configured=String(process.env.NEXT_PUBLIC_SITE_URL||'').replace(/\/+$/,'');
- return configured||'https://www.acervofeminista.site';
+ if(origin)return SITE_ORIGINS.has(origin)?origin:null;
+ // Requests without Origin (for example session reads) use the current site.
+ return 'https://acervofeminista.org';
 };
 
 // Mantém o cookie de sessão no domínio do próprio site para não depender de cookies de terceiros.
@@ -26,7 +26,9 @@ export default async function handler(req,res){
  const qs=search.toString();
  const target=`${base.replace(/\/+$/,'')}/${path}${qs?`?${qs}`:''}`;
 
- const headers={Origin:siteOrigin(req)};
+ const origin=siteOrigin(req);
+ if(!origin)return res.status(403).json({error:'Origem não autorizada.'});
+ const headers={Origin:origin};
  if(req.headers.cookie)headers.Cookie=req.headers.cookie;
  if(req.headers.authorization)headers.Authorization=req.headers.authorization;
  let body;
