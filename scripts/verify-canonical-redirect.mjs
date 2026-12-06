@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const config = JSON.parse(fs.readFileSync('vercel.json','utf8'));
+const rule = config.redirects[0];
+assert.equal(rule.source, '/:path*');
+assert.equal(rule.destination, 'https://acervofeminista.org/:path*');
+assert.equal(rule.permanent, true);
+assert.equal(rule.has[0].type, 'host');
+const host = new RegExp('^(?:' + rule.has[0].value + ')$');
+for (const value of ['v0-project-two-black-51.vercel.app','acervo-feminista-kappa.vercel.app','v0-project-git-main-team.vercel.app']) assert.ok(host.test(value));
+for (const value of ['acervofeminista.org','www.acervofeminista.org','vercel.app.evil.invalid','evilvercel.app']) assert.ok(!host.test(value));
+for (const path of ['', 'admin', 'secao/audiovisual/', 'legendas/moolaade-pt.vtt']) assert.equal(rule.destination.replace(':path*', path), 'https://acervofeminista.org/' + path);
+assert.ok(config.rewrites.some(rule => rule.source === '/admin'));
+console.log('PASS canonical redirect: Vercel hosts matched, custom domains excluded, destination paths preserved, existing admin rewrite retained.');
