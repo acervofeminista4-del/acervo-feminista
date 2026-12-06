@@ -62,7 +62,7 @@ $('reset-form').addEventListener('submit', (e) => {
     checkMatch('reset-new', 'reset-confirm');
     const r = await auth.resetPassword({ newPassword: $('reset-new').value, token: resetToken });
     if (r.error) throw new Error(r.error.message);
-    history.replaceState(null, '', '/senha');
+    history.replaceState(null, '', '/senha.html');
     showSection('request');
     e.target.reset();
     show('Nova senha definida. Você já pode entrar com ela.', 'ok');
@@ -74,7 +74,7 @@ $('request-form').addEventListener('submit', (e) => {
   withButton(e.target, async () => {
     const r = await auth.requestPasswordReset({
       email: $('request-email').value.trim(),
-      redirectTo: location.origin + '/senha',
+      redirectTo: 'https://acervofeminista.org/senha.html',
     });
     if (r.error) throw new Error(r.error.message);
     show('Se este e-mail estiver cadastrado, você vai receber um link seguro para criar uma nova senha. Confira também a caixa de spam.', 'ok');
