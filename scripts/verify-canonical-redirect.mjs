@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const config = JSON.parse(fs.readFileSync('vercel.json','utf8'));
-const rule = config.redirects[0];
+const rule = config.redirects.find(rule => rule.has?.[0]?.value === '.*\\.vercel\\.app');
 assert.equal(rule.source, '/:path*');
 assert.equal(rule.destination, 'https://acervofeminista.org/:path*');
 assert.equal(rule.permanent, true);

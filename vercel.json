@@ -16,6 +16,28 @@
   "outputDirectory": "public",
   "redirects": [
     {
+      "source": "/admin/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?acervofeminista\\.site"
+        }
+      ],
+      "destination": "https://acervofeminista.org/admin/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/admin.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?acervofeminista\\.site"
+        }
+      ],
+      "destination": "https://acervofeminista.org/admin",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
