@@ -26,8 +26,12 @@ export default async function handler(req,res){
  const qs=search.toString();
  const target=`${base.replace(/\/+$/,'')}/${path}${qs?`?${qs}`:''}`;
 
+ const logPath=['request-password-reset','sign-in/email','get-session','reset-password'].includes(path)?path:'other-auth-route';
  const origin=siteOrigin(req);
- if(!origin)return res.status(403).json({error:'Origem não autorizada.'});
+ if(!origin){
+  console.warn('auth_proxy_denied',{stage:'proxy-origin',path:logPath});
+  return res.status(403).json({error:'Origem não autorizada.'});
+ }
  const headers={Origin:origin};
  if(req.headers.cookie)headers.Cookie=req.headers.cookie;
  if(req.headers.authorization)headers.Authorization=req.headers.authorization;
@@ -45,7 +49,20 @@ export default async function handler(req,res){
   if(token)res.setHeader('set-auth-token',token);
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Content-Type',upstream.headers.get('content-type')||'application/json');
-  res.status(upstream.status).send(Buffer.from(await upstream.arrayBuffer()));
+  const responseBody=Buffer.from(await upstream.arrayBuffer());
+  if(upstream.status>=400){
+   // Log only explicitly selected metadata, never credentials, tokens or full URLs.
+   let code='UNSPECIFIED';
+   try{const data=JSON.parse(responseBody.toString());const candidate=data.code||data.error?.code;if(typeof candidate==='string'&&/^[A-Z][A-Z0-9_]{0,79}$/.test(candidate))code=candidate;}catch{}
+   let authHost='invalid';
+   try{authHost=new URL(base).hostname;}catch{}
+   let returnTarget='none';
+   if(path==='request-password-reset'){
+    try{const data=typeof req.body==='string'?JSON.parse(req.body):req.body;const url=new URL(data?.redirectTo);returnTarget=SITE_ORIGINS.has(url.origin)?url.origin+(url.pathname==='/senha.html'?'/senha.html':url.pathname==='/senha'?'/senha':url.pathname==='/admin.html'?'/admin.html':'/[other-path]'):'untrusted-origin';}catch{returnTarget='invalid';}
+   }
+   console.warn('auth_proxy_denied',{stage:'upstream',path:logPath,status:upstream.status,code,origin,authHost,returnTarget});
+  }
+  res.status(upstream.status).send(responseBody);
  }catch{
   res.status(502).json({error:'Não foi possível falar com o serviço de contas.'});
  }
