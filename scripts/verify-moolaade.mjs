@@ -6,6 +6,8 @@ const html = fs.readFileSync('public/index.html', 'utf8');
 const item = vm.runInNewContext(html.match(/const MOOLAadeItem=([\s\S]*?);\n/)[0] + ';MOOLAadeItem;');
 assert.equal(item.subtitles.find(s => s.lang === 'pt').src, '/legendas/moolaade-pt.vtt');
 assert.equal(item.subtitle, '/legendas/moolaade-pt.vtt');
+assert.equal(item.poster, '/assets/audiovisual/moolaade-cover.png');
+assert.ok(fs.statSync('public' + item.poster).size > 0);
 for (const sub of item.subtitles) {
   assert.ok(sub.src.startsWith('/legendas/'));
   const cues = subtitleCues(parseSubtitle(fs.readFileSync('public' + sub.src, 'utf8')));
