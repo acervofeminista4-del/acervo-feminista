@@ -31,13 +31,14 @@ class Element {
  setAttribute(k,v){this.attrs[k]=v}
  addEventListener(){}
 }
-const nodes=Object.fromEntries(['lib-grid','lib-count','lib-q','lib-format','lib-lang','lib-all','lib-liberal-folder','lib-folder-title'].map(id=>[id,new Element()]));
+const nodes=Object.fromEntries(['lib-grid','lib-count','lib-q','lib-format','lib-lang','lib-all','lib-liberal-folder','lib-trans-folder','lib-folder-title'].map(id=>[id,new Element()]));
+vm.runInContext(fs.readFileSync('public/assets/transfeminismos-library.js','utf8'),context);
 const callbacks=[];
 const html=fs.readFileSync('public/index.html','utf8');
 const inline=html.match(/<script id="acervo-library-a11y">([\s\S]*?)<\/script>/)[1];
 context.document={getElementById:id=>nodes[id],addEventListener:(event,cb)=>{if(event==='DOMContentLoaded')callbacks.push(cb)},createElement:()=>new Element(),createTextNode:text=>({textContent:text})};
 context.localStorage={getItem:()=>null};
-context.fetch=async()=>({ok:true,json:async()=>({library:[...covers.map(c=>({...c,files:[{format:'pdf',src:'/book.pdf'}]})),{...unrelated,files:[{format:'pdf',src:'/other.pdf'}]}]})});
+context.fetch=async(url)=>url.includes('transfeminismos-data')?({ok:true,json:async()=>[]}):({ok:true,json:async()=>({library:[...covers.map(c=>({...c,files:[{format:'pdf',src:'/book.pdf'}]})),{...unrelated,files:[{format:'pdf',src:'/other.pdf'}]}]})});
 vm.runInContext(inline,context);
 callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
 assert.equal(nodes['lib-grid'].children.length,20);
@@ -49,6 +50,17 @@ nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'
 for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=1'));}
 console.log('PASS: real renderer applies covers; folder filters 19/20 books, combines with search, returns all books, generated section pages include the feature.');
 
-assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:cover;object-position:center/);
+assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:contain;object-position:center/);
 assert.equal(match({title:'Enemy Feminisms',author:'Sophie Lewis'}).cover,'/assets/library-covers/enemy-feminisms-v2.png');
 console.log('PASS: all library covers fill their frame and Enemy Feminisms uses the replacement image.');
+
+// Real library renderer: local collection must survive managed-catalog downtime.
+const localBooks=JSON.parse(fs.readFileSync('public/assets/transfeminismos-data.json','utf8'));
+context.fetch=async url=>url.includes('transfeminismos-data')?({ok:true,json:async()=>localBooks}):Promise.reject(new Error('offline'));
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,20);assert.equal(nodes['lib-folder-title'].textContent,context.window.acervoTransfeminismos.name);
+nodes['lib-q'].value='Marquis Bey';nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
+const frame=nodes['lib-grid'].children[0].children[0].children[0];assert.equal(frame.children.length,2);assert.equal(frame.children[0].attrs['aria-hidden'],'true');assert.ok(frame.children[1].alt.includes('Black Trans Feminism'));
+nodes['lib-q'].value='';nodes['lib-lang'].value='pt';nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,6);
+nodes['lib-lang'].value='';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
+console.log('PASS local collection UI: 20 books even if API fails; folder/search/language combine; two-layer cover with decorative background.');
