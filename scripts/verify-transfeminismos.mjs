@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const data=JSON.parse(fs.readFileSync('public/assets/transfeminismos-data.json','utf8'));
-assert.equal(data.length,20);assert.equal(new Set(data.map(b=>b.key)).size,20);
+assert.equal(data.length,21);assert.equal(new Set(data.map(b=>b.key)).size,21);
 for(const book of data){
  assert.ok(book.title&&book.author&&book.language);assert.equal(book.tags[0],'Transfeminismos: História, Perspectiva e Crítica');
  assert.ok(fs.statSync('public'+book.cover).size>0);
@@ -10,10 +10,10 @@ for(const book of data){
 }
 const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync('public/assets/transfeminismos-library.js','utf8'),c);
 const merge=c.window.acervoTransfeminismos.merge;
-assert.equal(merge([],data).length,20);
+assert.equal(merge([],data).length,21);
 const managed={...data[0],key:'managed',files:[{format:'epub',src:'/existing.epub'}],tags:['existing'],cover:'/old.png'};
-const mixed=merge([managed],data);assert.equal(mixed.length,20);assert.equal(mixed[0].key,'managed');assert.equal(mixed[0].files.length,2);assert.ok(mixed[0].tags.includes('existing'));assert.equal(managed.cover,'/old.png');
-console.log('PASS collection: 20 individual PDFs/covers present, size/signatures, merging preserves other formats, tags and source objects.');
+const mixed=merge([managed],data);assert.equal(mixed.length,21);assert.equal(mixed[0].key,'managed');assert.equal(mixed[0].files.length,2);assert.ok(mixed[0].tags.includes('existing'));assert.equal(managed.cover,'/old.png');
+console.log('PASS collection: 21 individual PDFs/covers present, size/signatures, merging preserves other formats, tags and source objects.');
 
 // The separately supplied cover must enrich only the Jaqueline Gomes de Jesus book.
 const coverPath='/assets/library-covers/transfeminismos/transfeminismo-teorias-praticas.png';
@@ -70,3 +70,15 @@ const whippingGirl=data.find(book=>book.key==='trans-whipping-girl');
 assert.equal(whippingGirl.coverBackground,'#bc0787');
 assert.equal(merge([{...whippingGirl,coverBackground:undefined}],[whippingGirl])[0].coverBackground,'#bc0787');
 console.log('PASS Whipping Girl: border-matched background survives managed-record merge.');
+
+// TSQ issue supplied as a compressed PDF and a separate editorial cover.
+const tsq=data.find(book=>book.key==='trans-trans-exclusionary-feminisms-global-new-right');
+assert.equal(tsq.title,'Trans-Exclusionary Feminisms and the Global New Right');
+assert.equal(tsq.author,'Serena Bassi e Greta LaFleur (orgs.)');
+assert.equal(tsq.year,2022);assert.equal(tsq.language,'English');
+assert.match(tsq.description,/TSQ.*volume 9, nº 3/);
+assert.equal(tsq.files[0].src,'/livros/transfeminismos/trans-exclusionary-feminisms-global-new-right.pdf');
+assert.equal(tsq.files[0].size,1633509);
+assert.equal(fs.readFileSync('public'+tsq.cover).subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+assert.equal(data.filter(book=>book.title===tsq.title).length,1);
+console.log('PASS TSQ: one issue in the requested folder, confirmed metadata, supplied PDF and PNG cover.');
