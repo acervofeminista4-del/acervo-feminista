@@ -64,3 +64,7 @@ const frame=nodes['lib-grid'].children[0].children[0].children[0];assert.equal(f
 nodes['lib-q'].value='';nodes['lib-lang'].value='pt';nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,6);
 nodes['lib-lang'].value='';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 console.log('PASS local collection UI: 20 books even if API fails; folder/search/language combine; two-layer cover with decorative background.');
+
+assert.match(html,/\.lib-cover\{[^}]*background:#fff;/);
+assert.match(html,/\.lib-cover \.lib-cover-backdrop\{display:none\}/);
+console.log('PASS white cover margins: decorative backdrop hidden, full cover preserved.');
