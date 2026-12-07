@@ -129,3 +129,9 @@ assert.deepEqual(blackCovers.map(cover=>cover.children[1].src).sort(),[
  '/assets/library-covers/transfeminismos/transfeminismo-o-barbarie.jpg'
 ].sort());
 console.log('PASS actual renderer: only Las degeneradas and Transfeminismo o barbarie have black cover backgrounds; original images and contain layout preserved.');
+
+const matchingCovers=renderedCovers.filter(cover=>cover.attrs.style==='background-color:#100810');
+assert.equal(matchingCovers.length,1);
+assert.equal(matchingCovers[0].children[1].src,'/assets/library-covers/transfeminismos/transfeminismo-nascimento.jpg');
+assert.ok(matchingCovers[0].children[1].alt.includes('Letícia Nascimento'));
+console.log('PASS real renderer: only Transfeminismo by Letícia Nascimento receives the border-matched tone; black backgrounds remain intact.');

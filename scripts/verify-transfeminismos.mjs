@@ -36,7 +36,7 @@ console.log('PASS supplied cover: title/author matching including ampersand, imm
 
 const degeneradas=data.find(book=>book.key==='trans-las-degeneradas-trans');
 assert.equal(degeneradas.coverBackground,'#000');
-assert.equal(data.filter(book=>book.coverBackground).length,2);
+assert.equal(data.filter(book=>book.coverBackground==='#000').length,2);
 const managedDegeneradas={...degeneradas,key:'managed-degeneradas',coverBackground:undefined,files:[{format:'epub',src:'/original.epub'}]};
 const enrichedDegeneradas=merge([managedDegeneradas],[degeneradas])[0];
 assert.equal(enrichedDegeneradas.coverBackground,'#000');
@@ -49,3 +49,9 @@ const barbarie=data.find(book=>book.key==='trans-transfeminismo-o-barbarie');
 assert.equal(barbarie.coverBackground,'#000');
 assert.equal(merge([{...barbarie,coverBackground:undefined}],[barbarie])[0].coverBackground,'#000');
 console.log('PASS Transfeminismo o barbarie: black cover background also survives managed-record merge.');
+
+const nascimento=data.find(book=>book.key==='trans-transfeminismo-nascimento');
+assert.equal(nascimento.coverBackground,'#100810');
+assert.equal(merge([{...nascimento,coverBackground:undefined}],[nascimento])[0].coverBackground,'#100810');
+assert.equal(data.filter(book=>book.coverBackground).length,3);
+console.log('PASS Transfeminismo Nascimento: dark border-matched background survives managed-record merge.');
