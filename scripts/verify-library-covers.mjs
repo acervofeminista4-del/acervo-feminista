@@ -47,7 +47,7 @@ assert.equal(nodes['lib-grid'].children.length,20);assert.equal(nodes['lib-folde
 assert.equal(nodes['lib-liberal-folder'].attrs['aria-pressed'],'true');
 nodes['lib-q'].value='Friedan';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,2);
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'].children.length,21);
-for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=5'));}
+for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=6'));}
 console.log('PASS: real renderer applies covers; folder filters 20/21 books, combines with search, returns all books, generated section pages include the feature.');
 
 assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:contain;object-position:center/);
@@ -153,3 +153,14 @@ assert.equal(whippingCovers.length,1);
 assert.equal(whippingCovers[0].children[1].src,'/assets/library-covers/transfeminismos/whipping-girl.jpg');
 assert.ok(whippingCovers[0].children[1].alt.includes('Julia Serano'));
 console.log('PASS real renderer: only Whipping Girl receives its border-matched tone; previous backgrounds preserved.');
+
+const selectedBackground=apply({title:selectedTitle,author:'Ann D. Gordon',files:[]});
+assert.equal(selectedBackground.coverBackground,'#ad9e9a');
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[selected]}});
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+const selectedBackgroundCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(selectedBackgroundCard.children[0].attrs.style,'background-color:#ad9e9a');
+assert.equal(selectedBackgroundCard.children[0].children[1].src,'/assets/library-covers/selected-papers-volume-v-v2.png');
+assert.equal(selectedBackgroundCard.children[1].children.at(-1).children[0].href,'/existing-selected.pdf');
+assert.equal(apply({title:'Outro livro',author:'Outra pessoa'}).coverBackground,undefined);
+console.log('PASS Volume V: matching background in actual renderer, original cover and PDF preserved, unrelated books unchanged.');
