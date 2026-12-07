@@ -53,7 +53,7 @@ console.log('PASS Transfeminismo o barbarie: black cover background also survive
 const nascimento=data.find(book=>book.key==='trans-transfeminismo-nascimento');
 assert.equal(nascimento.coverBackground,'#100810');
 assert.equal(merge([{...nascimento,coverBackground:undefined}],[nascimento])[0].coverBackground,'#100810');
-assert.equal(data.filter(book=>book.coverBackground).length,5);
+assert.equal(data.filter(book=>book.coverBackground).length,6);
 console.log('PASS Transfeminismo Nascimento: dark border-matched background survives managed-record merge.');
 
 const transgenderIssue=data.find(book=>book.key==='trans-the-transgender-issue');
@@ -65,3 +65,8 @@ const shortHistory=data.find(book=>book.key==='trans-short-history-trans-misogyn
 assert.equal(shortHistory.coverBackground,'#b29a21');
 assert.equal(merge([{...shortHistory,coverBackground:undefined}],[shortHistory])[0].coverBackground,'#b29a21');
 console.log('PASS A Short History: border-matched background survives managed-record merge.');
+
+const whippingGirl=data.find(book=>book.key==='trans-whipping-girl');
+assert.equal(whippingGirl.coverBackground,'#bc0787');
+assert.equal(merge([{...whippingGirl,coverBackground:undefined}],[whippingGirl])[0].coverBackground,'#bc0787');
+console.log('PASS Whipping Girl: border-matched background survives managed-record merge.');

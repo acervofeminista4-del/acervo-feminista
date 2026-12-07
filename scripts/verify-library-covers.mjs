@@ -147,3 +147,9 @@ assert.equal(historyCovers.length,1);
 assert.equal(historyCovers[0].children[1].src,'/assets/library-covers/transfeminismos/short-history-trans-misogyny.jpg');
 assert.ok(historyCovers[0].children[1].alt.includes('Jules Gill-Peterson'));
 console.log('PASS real renderer: A Short History alone receives its border-matched tone; other backgrounds preserved.');
+
+const whippingCovers=renderedCovers.filter(cover=>cover.attrs.style==='background-color:#bc0787');
+assert.equal(whippingCovers.length,1);
+assert.equal(whippingCovers[0].children[1].src,'/assets/library-covers/transfeminismos/whipping-girl.jpg');
+assert.ok(whippingCovers[0].children[1].alt.includes('Julia Serano'));
+console.log('PASS real renderer: only Whipping Girl receives its border-matched tone; previous backgrounds preserved.');
