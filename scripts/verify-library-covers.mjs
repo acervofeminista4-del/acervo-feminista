@@ -124,7 +124,8 @@ vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>se
 nodes['lib-trans-folder'].onclick();
 const renderedCovers=nodes['lib-grid'].children.map(li=>li.children[0].children[0]);
 const blackCovers=renderedCovers.filter(cover=>cover.attrs.style==='background-color:#000');
-assert.equal(blackCovers.length,1);
-assert.equal(blackCovers[0].children[1].src,'/assets/library-covers/transfeminismos/las-degeneradas-trans.jpg');
-assert.ok(blackCovers[0].children[1].alt.includes('Las degeneradas'));
-console.log('PASS actual renderer: Las degeneradas alone has black cover background; original image and contain layout preserved.');
+assert.deepEqual(blackCovers.map(cover=>cover.children[1].src).sort(),[
+ '/assets/library-covers/transfeminismos/las-degeneradas-trans.jpg',
+ '/assets/library-covers/transfeminismos/transfeminismo-o-barbarie.jpg'
+].sort());
+console.log('PASS actual renderer: only Las degeneradas and Transfeminismo o barbarie have black cover backgrounds; original images and contain layout preserved.');
