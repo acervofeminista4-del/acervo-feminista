@@ -129,7 +129,8 @@
     "aliases": [
       "The Selected Papers of Elizabeth Cady Stanton and Susan B Anthony"
     ],
-    "cover": "/assets/library-covers/selected-papers-volume-v-v2.png"
+    "cover": "/assets/library-covers/selected-papers-volume-v-v2.png",
+    "coverBackground": "#ad9e9a"
   },
   {
     "title": "Sobre a liberdade e A sujeição das mulheres",
@@ -186,7 +187,7 @@
   function apply(item) {
     const entry = match(item);
     if (!entry) return item;
-    return { ...item, cover: entry.cover, coverAlt: 'Capa de ' + entry.title + ' — ' + entry.author,
+    return { ...item, ...(entry.coverBackground ? { coverBackground: entry.coverBackground } : {}), cover: entry.cover, coverAlt: 'Capa de ' + entry.title + ' — ' + entry.author,
       tags: [name, ...(item.tags || []).filter(tag => tag !== name)] };
   }
   window.acervoLibraryCollection = { name, covers, match, apply };
