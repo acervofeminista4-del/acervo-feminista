@@ -47,7 +47,7 @@ assert.equal(nodes['lib-grid'].children.length,20);assert.equal(nodes['lib-folde
 assert.equal(nodes['lib-liberal-folder'].attrs['aria-pressed'],'true');
 nodes['lib-q'].value='Friedan';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,2);
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'].children.length,21);
-for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=6'));}
+for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=7'));}
 console.log('PASS: real renderer applies covers; folder filters 20/21 books, combines with search, returns all books, generated section pages include the feature.');
 
 assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:contain;object-position:center/);
@@ -164,3 +164,14 @@ assert.equal(selectedBackgroundCard.children[0].children[1].src,'/assets/library
 assert.equal(selectedBackgroundCard.children[1].children.at(-1).children[0].href,'/existing-selected.pdf');
 assert.equal(apply({title:'Outro livro',author:'Outra pessoa'}).coverBackground,undefined);
 console.log('PASS Volume V: matching background in actual renderer, original cover and PDF preserved, unrelated books unchanged.');
+
+const freeWomen={key:'free-women',title:'Free Women, Free Men',author:'Camille Paglia',files:[{format:'pdf',src:'/existing-free-women.pdf'}]};
+assert.equal(apply(freeWomen).coverBackground,'#ec1e2c');
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[freeWomen]}});
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+const freeWomenCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(freeWomenCard.children[0].attrs.style,'background-color:#ec1e2c');
+assert.equal(freeWomenCard.children[0].children[1].src,'/assets/library-covers/free-women-free-men.png');
+assert.equal(freeWomenCard.children[1].children.at(-1).children[0].href,'/existing-free-women.pdf');
+assert.equal(freeWomen.coverBackground,undefined);
+console.log('PASS Free Women, Free Men: border-matched background, image and PDF preserved, source unchanged.');
