@@ -20,6 +20,7 @@
       else {
         const item = result[index];
         result[index] = { ...item, cover: book.cover, coverAlt: book.coverAlt,
+          ...(book.coverBackground ? { coverBackground: book.coverBackground } : {}),
           tags: [name, ...(item.tags || []).filter(tag => tag !== name)],
           files: [...(item.files || []).filter(file => file.format !== 'pdf'), ...book.files] };
       }

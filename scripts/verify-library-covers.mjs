@@ -118,3 +118,13 @@ assert.equal(selectedCard.children[0].children[1].src,'/assets/library-covers/se
 assert.ok(selectedCard.children[0].children[1].alt.includes('Volume V'));
 assert.equal(selectedCard.children[1].children.at(-1).children[0].href,'/existing-selected.pdf');
 console.log('PASS confirmed volume V: exact catalog title and volume variants receive supplied image; other volumes/set rejected; real renderer preserves PDF.');
+
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?localBooks:{library:[]}});
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+nodes['lib-trans-folder'].onclick();
+const renderedCovers=nodes['lib-grid'].children.map(li=>li.children[0].children[0]);
+const blackCovers=renderedCovers.filter(cover=>cover.attrs.style==='background-color:#000');
+assert.equal(blackCovers.length,1);
+assert.equal(blackCovers[0].children[1].src,'/assets/library-covers/transfeminismos/las-degeneradas-trans.jpg');
+assert.ok(blackCovers[0].children[1].alt.includes('Las degeneradas'));
+console.log('PASS actual renderer: Las degeneradas alone has black cover background; original image and contain layout preserved.');

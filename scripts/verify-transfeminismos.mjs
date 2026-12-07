@@ -33,3 +33,14 @@ for(const book of [
 ])assert.equal(merge([book],[])[0],book);
 assert.equal(merge([],[]).length,0);
 console.log('PASS supplied cover: title/author matching including ampersand, immutable enrichment, original files/tags preserved, other books unchanged, no placeholder records.');
+
+const degeneradas=data.find(book=>book.key==='trans-las-degeneradas-trans');
+assert.equal(degeneradas.coverBackground,'#000');
+assert.equal(data.filter(book=>book.coverBackground).length,1);
+const managedDegeneradas={...degeneradas,key:'managed-degeneradas',coverBackground:undefined,files:[{format:'epub',src:'/original.epub'}]};
+const enrichedDegeneradas=merge([managedDegeneradas],[degeneradas])[0];
+assert.equal(enrichedDegeneradas.coverBackground,'#000');
+assert.equal(enrichedDegeneradas.key,'managed-degeneradas');
+assert.equal(enrichedDegeneradas.files[0].src,'/original.epub');
+assert.equal(managedDegeneradas.coverBackground,undefined);
+console.log('PASS Las degeneradas: only requested cover has black background, including merged managed record.');
