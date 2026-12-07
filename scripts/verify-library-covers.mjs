@@ -135,3 +135,9 @@ assert.equal(matchingCovers.length,1);
 assert.equal(matchingCovers[0].children[1].src,'/assets/library-covers/transfeminismos/transfeminismo-nascimento.jpg');
 assert.ok(matchingCovers[0].children[1].alt.includes('Letícia Nascimento'));
 console.log('PASS real renderer: only Transfeminismo by Letícia Nascimento receives the border-matched tone; black backgrounds remain intact.');
+
+const issueCovers=renderedCovers.filter(cover=>cover.attrs.style==='background-color:#8c1c06');
+assert.equal(issueCovers.length,1);
+assert.equal(issueCovers[0].children[1].src,'/assets/library-covers/transfeminismos/the-transgender-issue.jpg');
+assert.ok(issueCovers[0].children[1].alt.includes('Shon Faye'));
+console.log('PASS real renderer: The Transgender Issue alone uses its exact border color; other backgrounds preserved.');
