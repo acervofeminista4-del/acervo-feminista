@@ -47,12 +47,14 @@ assert.equal(uploader.isBusy(), false); assert.equal($('av-title').disabled, tru
 $('av-media-clear').onclick(); assert.equal($('av-media-send').disabled, true);
 const drop = files => { const e = { dataTransfer: { types: ['Files'], files }, preventDefault() {} }; $('av-media-dropzone').listeners.drop(e); };
 drop([file]); assert.equal(count, before); assert.equal($('av-media-send').disabled, false);
-choose([{...file, size: 5 * 1024 ** 3 + 1}]); assert.match($('av-media-status').textContent, /5 GB/);
+choose([{...file, size: 15 * 1024 ** 3}]); assert.equal($('av-media-send').disabled, false);
+assert.match($('av-media-selection').textContent, /15.00 GB/);
+choose([{...file, size: 15 * 1024 ** 3 + 1}]); assert.match($('av-media-status').textContent, /15 GB/);
 const event = { dataTransfer: { types: ['Files'], files: [file] }, preventDefault() {} };
 $('av-media-dropzone').listeners.dragenter(event); $('av-media-dropzone').listeners.dragenter(event);
 $('av-media-dropzone').listeners.dragleave(event); assert.equal($('av-media-dropzone').classList.contains('over'), true);
 $('av-media-dropzone').listeners.dragleave(event); assert.equal($('av-media-dropzone').classList.contains('over'), false);
-console.log('PASS media controller: explicit send, cancel picker, multiple files, category revalidation, local errors, retry, progress, cancellation, lock restoration, drag/drop and 5 GB limit.');
+console.log('PASS media controller: explicit send, cancel picker, multiple files, category revalidation, local errors, retry, progress, cancellation, lock restoration, drag/drop and 15 GB video limit.');
 
 // Exercise the catalog's actual transfer/registration function without contacting Blob.
 const { readFile } = await import('node:fs/promises');
@@ -64,7 +66,7 @@ let transfers = 0, registrations = 0, failRegistration = true;
 const context = {
   pendingRegistration: new WeakMap(), validateUpload, safeName: name => name, publicUrl: path => path,
   token: async () => 'test',
-  upload: async (pathname, f, options) => { transfers++; assert.equal(options.multipart, true); return {pathname}; },
+  upload: async (pathname, f, options) => { transfers++; assert.equal(options.multipart, true); assert.equal(JSON.parse(options.clientPayload).contentType,'video/x-matroska'); return {pathname}; },
   api: async () => { registrations++; if (failRegistration) throw new Error('registro falhou'); },
 };
 runInNewContext(body + ';globalThis.putPublic = putPublic;', context);
@@ -74,3 +76,10 @@ failRegistration = false;
 await context.putPublic(file, file.name, 'video/x-matroska');
 assert.equal(transfers, 1); assert.equal(registrations, 2);
 console.log('PASS catalog recovery: registration retry reuses completed transfer.');
+
+const largeVideo = {...file, size: 15 * 1024 ** 3};
+await context.putPublic(largeVideo, largeVideo.name, 'video/x-matroska');
+assert.equal(transfers,2);
+await assert.rejects(context.putPublic({...largeVideo,size:largeVideo.size+1},largeVideo.name,'video/x-matroska'),/15 GB/);
+assert.equal(transfers,2);
+console.log('PASS catalog: 15 GiB video uses multipart with video token payload; above-limit file never starts transfer.');

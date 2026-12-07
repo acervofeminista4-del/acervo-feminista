@@ -35,6 +35,7 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
     if (!blob || blob.requestedPath !== pathname || blob.type !== contentType) {
       const uploaded = await upload(pathname, fileOrBlob, {
         access: 'private', handleUploadUrl: '/api/upload-token', contentType,
+        clientPayload: JSON.stringify({ contentType }),
         multipart: fileOrBlob.size > 50 * 1024 * 1024,
         abortSignal: options.abortSignal, onUploadProgress: options.onUploadProgress,
         headers: { Authorization: 'Bearer ' + (await token()) },

@@ -1,6 +1,6 @@
 import { handleUpload } from '@vercel/blob/client';
 import { sql, requireAdmin } from '../lib/auth.js';
-import { UPLOAD_TYPES, MAX_UPLOAD_BYTES } from '../lib/files.js';
+import { uploadPolicy } from '../lib/files.js';
 import { mirrorBlob } from '../lib/mirror.js';
 
 export default async function handler(req, res) {
@@ -9,13 +9,13 @@ export default async function handler(req, res) {
     const result = await handleUpload({
       body: req.body,
       request: req,
-      onBeforeGenerateToken: async (pathname) => {
+      onBeforeGenerateToken: async (pathname, clientPayload) => {
         const user = await requireAdmin(req);
         if (!user) throw new Error('Não autorizado.');
         if (!pathname.startsWith('media/') || pathname.includes('..')) throw new Error('Caminho inválido.');
+        const { contentType } = JSON.parse(clientPayload || '{}');
         return {
-          allowedContentTypes: UPLOAD_TYPES,
-          maximumSizeInBytes: MAX_UPLOAD_BYTES,
+          ...uploadPolicy(contentType),
           addRandomSuffix: true,
           tokenPayload: JSON.stringify({ email: user.email }),
         };
