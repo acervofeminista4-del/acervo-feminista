@@ -31,3 +31,7 @@ A imagem enviada separadamente pela administradora para a obra de Jaqueline Gome
 ## TSQ: Trans-Exclusionary Feminisms and the Global New Right
 
 Edição especial de *TSQ: Transgender Studies Quarterly*, volume 9, nº 3 (agosto de 2022), organizada por Serena Bassi e Greta LaFleur, em inglês. O PDF compactado enviado pela administradora (231 páginas, 1.633.509 bytes) foi preservado sem alteração em `public/livros/transfeminismos/trans-exclusionary-feminisms-global-new-right.pdf`. A capa PNG enviada separadamente foi preservada em `public/assets/library-covers/transfeminismos/trans-exclusionary-feminisms-global-new-right.png`. O registro integra a mesma pasta, busca e filtros da coleção.
+
+### Fundo do cartão TSQ
+
+O cartão usa `coverBackground: "#363335"`, cinza-escuro calculado pela mediana RGB dos pixels nas faixas de cinco pixels das quatro bordas da capa fornecida. O ajuste usa a propriedade já existente e fica restrito a essa edição, inclusive ao combinar um registro gerenciado. A capa segue inteira em `object-fit: contain`; imagem, PDF e demais cartões não são modificados.
