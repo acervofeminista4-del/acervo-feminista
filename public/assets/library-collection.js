@@ -80,7 +80,8 @@
     "aliases": [
       "Free Women Free Men"
     ],
-    "cover": "/assets/library-covers/free-women-free-men.png"
+    "cover": "/assets/library-covers/free-women-free-men.png",
+    "coverBackground": "#ec1e2c"
   },
   {
     "title": "Varieties of Feminist Liberalism",
