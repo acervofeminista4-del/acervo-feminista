@@ -384,5 +384,25 @@
         "size": 1528197
       }
     ]
+  },
+  {
+    "key": "trans-trans-exclusionary-feminisms-global-new-right",
+    "title": "Trans-Exclusionary Feminisms and the Global New Right",
+    "author": "Serena Bassi e Greta LaFleur (orgs.)",
+    "year": 2022,
+    "language": "English",
+    "description": "Edição especial de TSQ: Transgender Studies Quarterly, volume 9, nº 3 (agosto de 2022).",
+    "cover": "/assets/library-covers/transfeminismos/trans-exclusionary-feminisms-global-new-right.png",
+    "coverAlt": "Capa de Trans-Exclusionary Feminisms and the Global New Right — TSQ, volume 9, nº 3",
+    "tags": [
+      "Transfeminismos: História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/transfeminismos/trans-exclusionary-feminisms-global-new-right.pdf",
+        "size": 1633509
+      }
+    ]
   }
 ]

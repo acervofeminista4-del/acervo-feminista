@@ -58,12 +58,12 @@ console.log('PASS: all library covers fill their frame and Enemy Feminisms uses 
 const localBooks=JSON.parse(fs.readFileSync('public/assets/transfeminismos-data.json','utf8'));
 context.fetch=async url=>url.includes('transfeminismos-data')?({ok:true,json:async()=>localBooks}):Promise.reject(new Error('offline'));
 vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
-nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,20);assert.equal(nodes['lib-folder-title'].textContent,context.window.acervoTransfeminismos.name);
+nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,21);assert.equal(nodes['lib-folder-title'].textContent,context.window.acervoTransfeminismos.name);
 nodes['lib-q'].value='Marquis Bey';nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
 const frame=nodes['lib-grid'].children[0].children[0].children[0];assert.equal(frame.children.length,2);assert.equal(frame.children[0].attrs['aria-hidden'],'true');assert.ok(frame.children[1].alt.includes('Black Trans Feminism'));
 nodes['lib-q'].value='';nodes['lib-lang'].value='pt';nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,6);
 nodes['lib-lang'].value='';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
-console.log('PASS local collection UI: 20 books even if API fails; folder/search/language combine; two-layer cover with decorative background.');
+console.log('PASS local collection UI: 21 books even if API fails; folder/search/language combine; two-layer cover with decorative background.');
 
 assert.match(html,/\.lib-cover\{[^}]*background:#fff;/);
 assert.match(html,/\.lib-cover \.lib-cover-backdrop\{display:none\}/);
@@ -175,3 +175,21 @@ assert.equal(freeWomenCard.children[0].children[1].src,'/assets/library-covers/f
 assert.equal(freeWomenCard.children[1].children.at(-1).children[0].href,'/existing-free-women.pdf');
 assert.equal(freeWomen.coverBackground,undefined);
 console.log('PASS Free Women, Free Men: border-matched background, image and PDF preserved, source unchanged.');
+
+// The new TSQ issue remains discoverable with folder, title/author, language and PDF filters.
+context.fetch=async url=>url.includes('transfeminismos-data')?({ok:true,json:async()=>localBooks}):Promise.reject(new Error('offline'));
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+nodes['lib-lang'].value='en';nodes['lib-format'].value='pdf';
+for(const query of ['Trans-Exclusionary Feminisms','Greta LaFleur','TSQ']){
+ nodes['lib-q'].value=query;nodes['lib-trans-folder'].onclick();
+ assert.equal(nodes['lib-grid'].children.length,1);
+ const card=nodes['lib-grid'].children[0].children[0];
+ assert.equal(card.children[0].children[1].src,'/assets/library-covers/transfeminismos/trans-exclusionary-feminisms-global-new-right.png');
+ assert.ok(card.children[0].children[1].alt.includes('TSQ'));
+ const link=card.children[1].children.at(-1).children[0];
+ assert.equal(link.href,'/livros/transfeminismos/trans-exclusionary-feminisms-global-new-right.pdf');
+ assert.equal(link.target,'_blank');
+}
+nodes['lib-lang'].value='pt';nodes['lib-trans-folder'].onclick();
+assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
+console.log('PASS TSQ renderer: folder, title/author/series search, English/PDF filters, supplied cover and local PDF link work with API offline.');
