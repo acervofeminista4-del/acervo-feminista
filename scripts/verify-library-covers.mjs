@@ -68,3 +68,14 @@ console.log('PASS local collection UI: 20 books even if API fails; folder/search
 assert.match(html,/\.lib-cover\{[^}]*background:#fff;/);
 assert.match(html,/\.lib-cover \.lib-cover-backdrop\{display:none\}/);
 console.log('PASS white cover margins: decorative backdrop hidden, full cover preserved.');
+
+// Actual renderer: the separately supplied Jaqueline cover preserves the managed downloads.
+const jaqueline={key:'jaqueline',title:'Transfeminismo: teorias & práticas',author:'Jaqueline Gomes de Jesus & colaboradores',cover:'',files:[{format:'pdf',src:'/existing-jaqueline.pdf'}]};
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[jaqueline]}});
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+assert.equal(nodes['lib-grid'].children.length,1);
+const jaquelineCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(jaquelineCard.children[0].children[1].src,'/assets/library-covers/transfeminismos/transfeminismo-teorias-praticas.png');
+assert.ok(jaquelineCard.children[0].children[1].alt.includes('Jaqueline Gomes de Jesus'));
+assert.equal(jaquelineCard.children[1].children.at(-1).children[0].href,'/existing-jaqueline.pdf');
+console.log('PASS real renderer: Jaqueline cover and alt text applied, existing PDF link unchanged.');

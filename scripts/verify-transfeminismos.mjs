@@ -14,3 +14,22 @@ assert.equal(merge([],data).length,20);
 const managed={...data[0],key:'managed',files:[{format:'epub',src:'/existing.epub'}],tags:['existing'],cover:'/old.png'};
 const mixed=merge([managed],data);assert.equal(mixed.length,20);assert.equal(mixed[0].key,'managed');assert.equal(mixed[0].files.length,2);assert.ok(mixed[0].tags.includes('existing'));assert.equal(managed.cover,'/old.png');
 console.log('PASS collection: 20 individual PDFs/covers present, size/signatures, merging preserves other formats, tags and source objects.');
+
+// The separately supplied cover must enrich only the Jaqueline Gomes de Jesus book.
+const coverPath='/assets/library-covers/transfeminismos/transfeminismo-teorias-praticas.png';
+assert.equal(fs.readFileSync('public'+coverPath).subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+for(const title of ['Transfeminismo: teorias e práticas','TRANSFEMINISMOS: TEORIAS E PRÁTICAS','Transfeminismo: teorias & práticas']){
+ const book={key:'managed-jaqueline',title,author:'Jaqueline Gomes de Jesus (org.)',cover:'/old.png',tags:['Original'],files:[{format:'pdf',src:'/original.pdf'},{format:'epub',src:'/original.epub'}]};
+ const [result]=merge([book],data);
+ assert.equal(result.cover,coverPath);assert.ok(result.coverAlt.includes('Jaqueline Gomes de Jesus'));
+ for(const key of ['key','title','author','tags','files'])assert.equal(result[key],book[key]);
+ assert.equal(book.cover,'/old.png');assert.equal(merge([book],[]).length,1);
+}
+for(const book of [
+ {title:'Transfeminismo',author:'Letícia Nascimento'},
+ {title:'Transfeminismo: teorias e práticas',author:'Outra pessoa'},
+ {title:'Outro livro',author:'Jaqueline Gomes de Jesus'},
+ {title:'Feminismo transgênero e movimentos de mulheres transexuais',author:'Jaqueline Gomes de Jesus e Hailey Alves'}
+])assert.equal(merge([book],[])[0],book);
+assert.equal(merge([],[]).length,0);
+console.log('PASS supplied cover: title/author matching including ampersand, immutable enrichment, original files/tags preserved, other books unchanged, no placeholder records.');
