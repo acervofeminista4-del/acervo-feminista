@@ -186,6 +186,7 @@ for(const query of ['Trans-Exclusionary Feminisms','Greta LaFleur','TSQ']){
  const card=nodes['lib-grid'].children[0].children[0];
  assert.equal(card.children[0].children[1].src,'/assets/library-covers/transfeminismos/trans-exclusionary-feminisms-global-new-right.png');
  assert.ok(card.children[0].children[1].alt.includes('TSQ'));
+ assert.equal(card.children[0].attrs.style,'background-color:#363335');
  const link=card.children[1].children.at(-1).children[0];
  assert.equal(link.href,'/livros/transfeminismos/trans-exclusionary-feminisms-global-new-right.pdf');
  assert.equal(link.target,'_blank');

@@ -53,7 +53,7 @@ console.log('PASS Transfeminismo o barbarie: black cover background also survive
 const nascimento=data.find(book=>book.key==='trans-transfeminismo-nascimento');
 assert.equal(nascimento.coverBackground,'#100810');
 assert.equal(merge([{...nascimento,coverBackground:undefined}],[nascimento])[0].coverBackground,'#100810');
-assert.equal(data.filter(book=>book.coverBackground).length,6);
+assert.equal(data.filter(book=>book.coverBackground).length,7);
 console.log('PASS Transfeminismo Nascimento: dark border-matched background survives managed-record merge.');
 
 const transgenderIssue=data.find(book=>book.key==='trans-the-transgender-issue');
@@ -82,3 +82,13 @@ assert.equal(tsq.files[0].size,1633509);
 assert.equal(fs.readFileSync('public'+tsq.cover).subarray(0,8).toString('hex'),'89504e470d0a1a0a');
 assert.equal(data.filter(book=>book.title===tsq.title).length,1);
 console.log('PASS TSQ: one issue in the requested folder, confirmed metadata, supplied PDF and PNG cover.');
+
+assert.equal(tsq.coverBackground,'#363335');
+const managedTsq={...tsq,key:'managed-tsq',coverBackground:undefined,files:[{format:'epub',src:'/existing-tsq.epub'}]};
+const mergedTsq=merge([managedTsq],[tsq])[0];
+assert.equal(mergedTsq.coverBackground,'#363335');
+assert.equal(mergedTsq.key,'managed-tsq');assert.equal(mergedTsq.cover,tsq.cover);
+assert.equal(mergedTsq.files[0].src,'/existing-tsq.epub');
+assert.equal(mergedTsq.files[1].src,tsq.files[0].src);
+assert.equal(managedTsq.coverBackground,undefined);
+console.log('PASS TSQ background: border-matched gray survives managed-record merge without changing original record or files.');
