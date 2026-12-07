@@ -141,3 +141,9 @@ assert.equal(issueCovers.length,1);
 assert.equal(issueCovers[0].children[1].src,'/assets/library-covers/transfeminismos/the-transgender-issue.jpg');
 assert.ok(issueCovers[0].children[1].alt.includes('Shon Faye'));
 console.log('PASS real renderer: The Transgender Issue alone uses its exact border color; other backgrounds preserved.');
+
+const historyCovers=renderedCovers.filter(cover=>cover.attrs.style==='background-color:#b29a21');
+assert.equal(historyCovers.length,1);
+assert.equal(historyCovers[0].children[1].src,'/assets/library-covers/transfeminismos/short-history-trans-misogyny.jpg');
+assert.ok(historyCovers[0].children[1].alt.includes('Jules Gill-Peterson'));
+console.log('PASS real renderer: A Short History alone receives its border-matched tone; other backgrounds preserved.');
