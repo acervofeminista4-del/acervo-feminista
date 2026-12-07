@@ -96,7 +96,7 @@
     "aliases": [
       "A Mística Feminina"
     ],
-    "cover": "/assets/library-covers/mistica-feminina.png"
+    "cover": "/assets/library-covers/mistica-feminina-v2.png"
   },
   {
     "title": "The Feminine Mystique",

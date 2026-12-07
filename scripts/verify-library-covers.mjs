@@ -16,7 +16,7 @@ for(const cover of covers){
  assert.deepEqual(Array.from(result.tags),[name,'Original']);assert.equal(book.cover,'/old.jpg');
 }
 assert.equal(match({title:'THE FEMININE MYSTIQUE: 50th Anniversary',author:'Betty Friedan'}).cover,'/assets/library-covers/feminine-mystique.png');
-assert.equal(match({title:'A Mística Feminina',author:'Betty Friedan'}).cover,'/assets/library-covers/mistica-feminina.png');
+assert.equal(match({title:'A Mística Feminina',author:'Betty Friedan'}).cover,'/assets/library-covers/mistica-feminina-v2.png');
 assert.equal(match({title:'Enemy Feminisms',author:'Outra pessoa'}),undefined);
 assert.equal(match({title:'The Selected Papers of Elizabeth Cady Stanton and Susan B. Anthony — Volume IV',author:'Ann Gordon'}),undefined);
 const unrelated={title:'Outro livro',author:'Outra pessoa',cover:'/other.jpg'};
@@ -47,7 +47,7 @@ assert.equal(nodes['lib-grid'].children.length,19);assert.equal(nodes['lib-folde
 assert.equal(nodes['lib-liberal-folder'].attrs['aria-pressed'],'true');
 nodes['lib-q'].value='Friedan';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,2);
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'].children.length,20);
-for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=1'));}
+for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=2'));}
 console.log('PASS: real renderer applies covers; folder filters 19/20 books, combines with search, returns all books, generated section pages include the feature.');
 
 assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:contain;object-position:center/);
