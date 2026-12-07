@@ -19,3 +19,7 @@ Todas as capas da biblioteca usam `object-fit: contain` no primeiro plano. Uma s
 - `npm run build:seo`: regenera as 23 páginas de seções/categorias.
 
 Verificação visual no preview não executável com a configuração atual: todos os hosts .vercel.app redirecionam para produção. Não foi removida essa regra. Conferir visualmente o cartão largo de Transfeminist International! e o artigo de Sandy Stone depois da publicação, em desktop e celular, e abrir os PDFs.
+
+## Fundo branco solicitado
+
+As áreas excedentes dos cartões agora usam fundo branco (#fff), e a camada decorativa desfocada fica oculta. A capa principal continua inteira em object-fit:contain, sem alterações nos arquivos de imagem ou PDFs. Isso não remove áreas cinzas que façam parte da arte original da capa.
