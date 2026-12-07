@@ -5,7 +5,7 @@ const context={window:{}};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('public/assets/library-collection.js','utf8'),context);
 const {covers,match,apply,name}=context.window.acervoLibraryCollection;
-assert.equal(covers.length,19);
+assert.equal(covers.length,20);
 for(const cover of covers){
  assert.ok(fs.statSync('public'+cover.cover).size>0);
  assert.equal(match(cover),cover,cover.title);
@@ -21,8 +21,8 @@ assert.equal(match({title:'Enemy Feminisms',author:'Outra pessoa'}),undefined);
 assert.equal(match({title:'The Selected Papers of Elizabeth Cady Stanton and Susan B. Anthony — Volume IV',author:'Ann Gordon'}),undefined);
 const unrelated={title:'Outro livro',author:'Outra pessoa',cover:'/other.jpg'};
 assert.equal(apply(unrelated),unrelated);
-assert.equal(new Set(covers.map(c=>c.cover)).size,19);
-console.log('PASS: 19 local covers; title/author matching, language editions, volume safety, immutable enrichment, original files/tags preserved.');
+assert.equal(new Set(covers.map(c=>c.cover)).size,20);
+console.log('PASS: 20 local covers; title/author matching, language editions, volume safety, immutable enrichment, original files/tags preserved.');
 // Exercise actual inline library renderer against a simulated public catalog.
 class Element {
  constructor(){this.children=[];this.value='';this.attrs={};this.textContent='';this.hidden=false;}
@@ -41,14 +41,14 @@ context.localStorage={getItem:()=>null};
 context.fetch=async(url)=>url.includes('transfeminismos-data')?({ok:true,json:async()=>[]}):({ok:true,json:async()=>({library:[...covers.map(c=>({...c,files:[{format:'pdf',src:'/book.pdf'}]})),{...unrelated,files:[{format:'pdf',src:'/other.pdf'}]}]})});
 vm.runInContext(inline,context);
 callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
-assert.equal(nodes['lib-grid'].children.length,20);
+assert.equal(nodes['lib-grid'].children.length,21);
 nodes['lib-liberal-folder'].onclick();
-assert.equal(nodes['lib-grid'].children.length,19);assert.equal(nodes['lib-folder-title'].hidden,false);
+assert.equal(nodes['lib-grid'].children.length,20);assert.equal(nodes['lib-folder-title'].hidden,false);
 assert.equal(nodes['lib-liberal-folder'].attrs['aria-pressed'],'true');
 nodes['lib-q'].value='Friedan';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,2);
-nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'].children.length,20);
-for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=3'));}
-console.log('PASS: real renderer applies covers; folder filters 19/20 books, combines with search, returns all books, generated section pages include the feature.');
+nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'].children.length,21);
+for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=4'));}
+console.log('PASS: real renderer applies covers; folder filters 20/21 books, combines with search, returns all books, generated section pages include the feature.');
 
 assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:contain;object-position:center/);
 assert.equal(match({title:'Enemy Feminisms',author:'Sophie Lewis'}).cover,'/assets/library-covers/enemy-feminisms-v2.png');
@@ -90,3 +90,16 @@ const misticaCard=nodes['lib-grid'].children[0].children[0];
 assert.equal(misticaCard.children[0].children[1].src,'/assets/library-covers/mistica-feminina-v2.png');
 assert.equal(misticaCard.children[1].children.at(-1).children[0].href,'/existing-mistica.pdf');
 console.log('PASS exact catalog title from screenshot: Mística feminina receives supplied cover; author safety and PDF link preserved.');
+
+const individualistTitle='Individualist Feminism of the Nineteenth Century: Collected Writings and Biographical Profiles';
+const individualistCover='/assets/library-covers/individualist-feminism-nineteenth-century.png';
+for(const title of [individualistTitle,'Individualist Feminism of the Nineteenth Century'])assert.equal(match({title,author:'Wendy McElroy'}).cover,individualistCover);
+assert.equal(match({title:individualistTitle,author:'Outra pessoa'}),undefined);
+const individualist={key:'individualist',title:individualistTitle,author:'Wendy McElroy',cover:'',files:[{format:'pdf',src:'/existing-individualist.pdf'}]};
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[individualist]}});
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+const individualistCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(individualistCard.children[0].children[1].src,individualistCover);
+assert.ok(individualistCard.children[0].children[1].alt.includes('Wendy McElroy'));
+assert.equal(individualistCard.children[1].children.at(-1).children[0].href,'/existing-individualist.pdf');
+console.log('PASS Individualist Feminism: full/short titles, author safety, supplied cover and alt text in real renderer, existing PDF preserved.');

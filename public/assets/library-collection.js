@@ -3,6 +3,14 @@
   const name = 'Feminismos Liberais: Críticas a corrente, Perspectivas e História';
   const covers = [
   {
+    "title": "Individualist Feminism of the Nineteenth Century: Collected Writings and Biographical Profiles",
+    "author": "Wendy McElroy",
+    "aliases": [
+      "Individualist Feminism of the Nineteenth Century"
+    ],
+    "cover": "/assets/library-covers/individualist-feminism-nineteenth-century.png"
+  },
+  {
     "title": "Enemy Feminisms",
     "author": "Sophie Lewis",
     "aliases": [
