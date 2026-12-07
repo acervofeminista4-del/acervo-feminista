@@ -48,7 +48,7 @@ async function uploadOne(f,{makePublic,alt,onUploadProgress}) {
   let blob = pendingRegistration.get(f);
   if (!blob || !blob.pathname.startsWith(prefix) || (!pub && blob.pathname.startsWith('media/public/'))) {
     blob = await upload(prefix + safeName(f.name), f, {
-      access:'private', contentType, multipart:f.size > 50 * 1024 * 1024,
+      access:'private', contentType, clientPayload:JSON.stringify({contentType}), multipart:f.size > 50 * 1024 * 1024,
       handleUploadUrl:'/api/upload-token', headers:{Authorization:'Bearer '+await token()}, onUploadProgress,
     });
     pendingRegistration.set(f, blob);
