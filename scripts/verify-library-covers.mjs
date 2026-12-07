@@ -47,7 +47,7 @@ assert.equal(nodes['lib-grid'].children.length,20);assert.equal(nodes['lib-folde
 assert.equal(nodes['lib-liberal-folder'].attrs['aria-pressed'],'true');
 nodes['lib-q'].value='Friedan';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,2);
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'].children.length,21);
-for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=4'));}
+for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=5'));}
 console.log('PASS: real renderer applies covers; folder filters 20/21 books, combines with search, returns all books, generated section pages include the feature.');
 
 assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:contain;object-position:center/);
@@ -103,3 +103,18 @@ assert.equal(individualistCard.children[0].children[1].src,individualistCover);
 assert.ok(individualistCard.children[0].children[1].alt.includes('Wendy McElroy'));
 assert.equal(individualistCard.children[1].children.at(-1).children[0].href,'/existing-individualist.pdf');
 console.log('PASS Individualist Feminism: full/short titles, author safety, supplied cover and alt text in real renderer, existing PDF preserved.');
+
+const selectedTitle='The Selected Papers of Elizabeth Cady Stanton and Susan B. Anthony';
+assert.equal(match({title:selectedTitle,author:'Ann D. Gordon'}).cover,'/assets/library-covers/selected-papers-volume-v-v2.png');
+
+for(const suffix of [' — Volume V',' — Vol. 5',' — Their Place Inside the Body-Politic, 1887–1895'])assert.equal(match({title:selectedTitle+suffix,author:'Ann D. Gordon'}).cover,'/assets/library-covers/selected-papers-volume-v-v2.png');
+for(const suffix of [' — Volume IV',' — Volume VI',' — Volume 4, 1887–1895',' — Complete set'])assert.equal(match({title:selectedTitle+suffix,author:'Ann D. Gordon'}),undefined);
+assert.equal(match({title:selectedTitle,author:'Outra pessoa'}),undefined);
+const selected={key:'selected',title:selectedTitle,author:'Ann D. Gordon',cover:'',files:[{format:'pdf',src:'/existing-selected.pdf'}]};
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[selected]}});
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+const selectedCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(selectedCard.children[0].children[1].src,'/assets/library-covers/selected-papers-volume-v-v2.png');
+assert.ok(selectedCard.children[0].children[1].alt.includes('Volume V'));
+assert.equal(selectedCard.children[1].children.at(-1).children[0].href,'/existing-selected.pdf');
+console.log('PASS confirmed volume V: exact catalog title and volume variants receive supplied image; other volumes/set rejected; real renderer preserves PDF.');

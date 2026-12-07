@@ -129,7 +129,7 @@
     "aliases": [
       "The Selected Papers of Elizabeth Cady Stanton and Susan B Anthony"
     ],
-    "cover": "/assets/library-covers/selected-papers-volume-v.png"
+    "cover": "/assets/library-covers/selected-papers-volume-v-v2.png"
   },
   {
     "title": "Sobre a liberdade e A sujeição das mulheres",
@@ -171,8 +171,13 @@
     const author = normalize(item.author);
     return covers.find(entry => {
       if (!entry.aliases.some(alias => title === normalize(alias) || title.startsWith(normalize(alias) + ' '))) return false;
-      // Do not attach volume V's cover to another volume or an unspecified set.
-      if (entry.cover.includes('selected-papers') && !/\b(volume|vol) (v|5)\b/.test(title) && !/1887.*1895/.test(title)) return false;
+      if (entry.cover.includes('selected-papers')) {
+        // The administrator confirmed the exact unqualified catalog title is volume V.
+        const confirmedCatalogTitle = title === normalize(entry.aliases[0]);
+        const volume = title.match(/\b(?:volume|vol) ([a-z0-9]+)\b/);
+        if (volume && !['v', '5'].includes(volume[1])) return false;
+        if (!confirmedCatalogTitle && !volume && !/1887.*1895/.test(title)) return false;
+      }
       if (!author) return true;
       if (entry.cover.includes('selected-papers')) return /gordon|stanton|anthony/.test(author);
       return author.includes(normalize(entry.author).split(' ').at(-1));
