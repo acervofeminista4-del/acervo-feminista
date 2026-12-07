@@ -2907,6 +2907,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  const $=id=>document.getElementById(id);
  const safeUrl=value=>{try{const u=new URL(value,location.origin);return ['https:','http:'].includes(u.protocol)?u:null}catch{return null}};
  function videoSource(raw){if(typeof raw==='string'&&raw.length<=2000&&/^magnet:\?/.test(raw)){try{const u=new URL(raw);if(u.searchParams.getAll('xt').some(x=>/^urn:btih:(?:[a-f\d]{40}|[a-z2-7]{32})$/i.test(x)))return {kind:'torrent',src:raw}}catch{}}const u=safeUrl(raw);if(!u)return null;const host=u.hostname.replace(/^www\./,'');let id='';
+  if(host==='drive.google.com'&&u.protocol==='https:'&&!u.username&&!u.password){const m=u.pathname.match(/^\/file\/d\/([\w-]+)\/(?:view|preview)\/?$/);const driveId=m?.[1]||(/^\/(?:open|uc)\/?$/.test(u.pathname)?u.searchParams.get('id'):'');if(driveId&&/^[\w-]{10,}$/.test(driveId)){const base='https://drive.google.com/file/d/'+encodeURIComponent(driveId);return {kind:'drive',src:base+'/preview',open:base+'/view'};}}
   if(host==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||'';
   if(host.endsWith('youtube.com')){id=u.searchParams.get('v')||((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||'');}
   if(id&&/^[\w-]{6,}$/.test(id))return {kind:'youtube',src:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)};
@@ -2925,9 +2926,12 @@ summary: "Entrada submetida ao repositório enciclopédico."
  const LYON_ITEM={title:'As prostitutas de Lyon falam',poster:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR81utcrePUdzDz3dMoxXTUn4QFnxd1csUso1ucuHEwYg&s',category:'Filmes & Documentários',year:1975,language:'Francês',url:'https://www.youtube.com/watch?v=HKFy8FT7djM',description:'Les Prostituées de Lyon parlent — documentário disponível no YouTube.',subtitles:[{lang:'pt',src:'/legendas/lyon-pt.vtt'}]};
  const PROTEST_ITEM={poster:'/assets/audiovisual/un-violador-en-tu-camino.png',title:"'Un violador en tu camino', el himno global feminista que nació en Chile",category:'Registros de Manifestações',language:'Espanhol',url:'https://www.youtube.com/watch?v=mjhGYeKHkbQ',description:'Registro audiovisual de “Un violador en tu camino”, disponível no YouTube.'};
  let cloudItems=[];
+ // Playback-source correction requested for the managed Watermelon Woman record.
+ const WATERMELON_DRIVE='https://drive.google.com/file/d/176fA4wNcEpm0rDqnljopElrQ00J3i4VH/view';
+ function withWatermelonDrive(item){return /\bwatermelon[\s._-]+woman\b/i.test(item.title||'')?{...item,url:WATERMELON_DRIVE}:item}
  const notMoolaade=item=>!(/moolaad[eé]/i.test((item.title||'')+' '+(item.url||'')));
  function read(){
-  const items=cloudItems.filter(notMoolaade).map(item=>{
+  const items=cloudItems.filter(notMoolaade).map(withWatermelonDrive).map(item=>{
    if(!/\bjeanne[\s._-]+dielman\b/i.test(item.title||''))return item;
    const src='/legendas/jeanne-dielman-pt.vtt';
    return {...item,subtitle:src,subtitleLang:'pt',subtitles:[...(item.subtitles||[]).filter(sub=>sub.lang!=='pt'),{lang:'pt',src}]};
@@ -2983,7 +2987,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   const url=item.url||'';const isAudio=catOf(item)==='Áudios'||AUDIO_RE.test(url);
   const detected=videoSource(url);const source=detected?.kind==='torrent'?detected:isAudio?{kind:'audio',src:url}:detected;
   setExternalLink(item.jellyfinUrl||null);
-  if(!source){wrap.innerHTML='<div class="text-center text-paper p-5"><i class="fa-solid fa-circle-exclamation text-3xl text-goldLight" aria-hidden="true"></i><p class="mt-2 font-semibold">Formato de link não reconhecido</p><p class="text-xs text-paper/70">Use YouTube, Vimeo, OK.ru, Internet Archive, magnet BitTorrent v1 ou um arquivo de vídeo ou áudio público.</p></div>';return;}
+  if(!source){wrap.innerHTML='<div class="text-center text-paper p-5"><i class="fa-solid fa-circle-exclamation text-3xl text-goldLight" aria-hidden="true"></i><p class="mt-2 font-semibold">Formato de link não reconhecido</p><p class="text-xs text-paper/70">Use YouTube, Vimeo, Google Drive, OK.ru, Internet Archive, magnet BitTorrent v1 ou um arquivo de vídeo ou áudio público.</p></div>';return;}
   wrap.innerHTML='';
   if(source.kind==='torrent'){wrap.className='w-full bg-paper rounded-xl overflow-hidden';wrap.style.aspectRatio='auto';const f=document.createElement('iframe');f.src='/torrent/#'+encodeURIComponent(source.src);f.title='Player WebTorrent — '+(item.title||'Mídia');f.style.cssText='width:100%;height:850px;max-height:85vh;border:0';f.allow='fullscreen';f.allowFullscreen=true;wrap.append(f)}
   else if(source.kind==='youtube'){
@@ -2993,6 +2997,13 @@ summary: "Entrada submetida ao repositório enciclopédico."
     if(revision!==playerRevision)return;
     wrap.replaceChildren();disposeYoutubeCaptions=mountYoutubeCaptions(wrap,item,source.src);
    }).catch(()=>{if(revision===playerRevision)wrap.textContent='Não foi possível carregar o player. Recarregue a página para tentar novamente.'});
+  }
+  else if(source.kind==='drive'){
+   wrap.className='w-full bg-plum rounded-xl overflow-hidden flex flex-col text-paper';wrap.style.aspectRatio='auto';
+   const stage=el('div','aspect-video w-full');const f=document.createElement('iframe');
+   f.src=source.src;f.title='Google Drive — '+(item.title||'Vídeo');f.className='w-full h-full';f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';stage.append(f);
+   const note=el('p','p-3 text-sm','Player do Google Drive. Se pedir acesso ou não carregar, abra no Drive. Legendas e controles são os disponibilizados pelo Drive. ');
+   const link=el('a','underline','Abrir no Google Drive');link.href=source.open;link.target='_blank';link.rel='noopener noreferrer';note.append(link);wrap.append(stage,note);
   }
   else if(source.kind==='file'||source.kind==='audio')buildMedia(item,source.src,source.kind==='audio');
   else if(source.kind==='mkv'){const box=el('div','p-5 text-center flex flex-col items-center gap-3');const ext=(source.src.split(/[?#]/)[0].split('.').pop()||'').toUpperCase();box.append(el('p','font-semibold','Formato '+ext+' detectado'),el('p','text-xs text-paper/75','Este formato não é reproduzido de forma consistente pelos navegadores. Abra o arquivo no VLC ou baixe-o para assistir.'));const row=el('div','flex flex-wrap items-center justify-center gap-2');const v=el('a','inline-block rounded-lg bg-goldLight text-plum px-4 py-2 text-sm font-bold','Abrir no VLC');v.href='vlc://'+source.src;const a=el('a','inline-block rounded-lg border border-paper/40 text-paper px-4 py-2 text-sm font-bold','Baixar arquivo');a.href=source.src;a.target='_blank';a.rel='noopener noreferrer';row.append(v,a);box.append(row);wrap.append(box)}
