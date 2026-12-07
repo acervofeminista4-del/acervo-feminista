@@ -23,3 +23,7 @@ Verificação visual no preview não executável com a configuração atual: tod
 ## Fundo branco solicitado
 
 As áreas excedentes dos cartões agora usam fundo branco (#fff), e a camada decorativa desfocada fica oculta. A capa principal continua inteira em object-fit:contain, sem alterações nos arquivos de imagem ou PDFs. Isso não remove áreas cinzas que façam parte da arte original da capa.
+
+## Capa de Transfeminismo: teorias & práticas
+
+A imagem enviada separadamente pela administradora para a obra de Jaqueline Gomes de Jesus & colaboradores fica em `public/assets/library-covers/transfeminismos/transfeminismo-teorias-praticas.png`, sem recorte nem alteração. A associação em `transfeminismos-library.js` exige o título completo (singular/plural, com “e” ou “&”) e o nome de Jaqueline Gomes de Jesus na autoria. Apenas a capa e seu texto alternativo são substituídos na exibição do registro gerenciado; arquivos, chave, tags e demais metadados são mantidos. Não é criado um novo registro nem um link de PDF, e a capa de “Transfeminismo”, de Letícia Nascimento, não é alterada.
