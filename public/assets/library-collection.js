@@ -94,7 +94,8 @@
     "title": "A Mística Feminina",
     "author": "Betty Friedan",
     "aliases": [
-      "A Mística Feminina"
+      "A Mística Feminina",
+      "Mística feminina"
     ],
     "cover": "/assets/library-covers/mistica-feminina-v2.png"
   },
