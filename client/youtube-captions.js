@@ -74,6 +74,11 @@ export function mountYoutubeCaptions(container, item, embedUrl) {
   url.searchParams.set('enablejsapi', '1');
   url.searchParams.set('origin', location.origin);
   url.searchParams.set('playsinline', '1');
+  // Use the existing corrected YouTube track for this production only.
+  if (url.pathname === '/embed/9MlqEoCFtPM') {
+    url.searchParams.set('cc_load_policy', '1');
+    url.searchParams.set('cc_lang_pref', 'pt');
+  }
   // Native iframe fullscreen would lose the external Portuguese captions.
   url.searchParams.set('fs', '0');
   iframe.src = url.href;
