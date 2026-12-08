@@ -71,9 +71,9 @@ export const ROUTES = [
   },
   ...[
     ['documentarios-e-filmes', 'Documentários & Filmes', 'Filmes & Documentários', 'Documentários e filmes sobre feminismos, lutas das mulheres e história do movimento, com reprodução direta do Internet Archive e legendas.'],
-    ['conferencias-e-debates', 'Palestras e Debates', 'Palestras e Debates', 'Conferências e debates sobre feminismos, teoria e lutas sociais, em vídeo e áudio.'],
+    ['conferencias-e-debates', 'Palestras & Debates', 'Palestras & Debates', 'Conferências e debates sobre feminismos, teoria e lutas sociais, em vídeo e áudio.'],
     ['entrevistas', 'Entrevistas', 'Entrevistas', 'Entrevistas com teóricas, militantes e outras vozes dos feminismos, em vídeo e áudio.'],
-    ['aulas', 'Aulas e Conferências', 'Aulas e Conferências', 'Aulas e cursos gravados sobre teoria feminista, reprodução social, história e crítica.'],
+    ['aulas', 'Aulas & Conferências', 'Aulas & Conferências', 'Aulas e cursos gravados sobre teoria feminista, reprodução social, história e crítica.'],
     ['audios', 'Áudios', 'Áudios', 'Áudios, audiolivros e leituras de textos feministas para ouvir online.'],
     ['registros-de-manifestacoes', 'Registros de Manifestações', 'Registros de Manifestações', 'Registros audiovisuais de manifestações, greves e atos feministas e de trabalhadoras.'],
     ['galeria-de-fotografias-e-imagens', 'Galeria de Fotografias & Imagens', 'Galeria de imagens', 'Galeria de fotografias e imagens históricas dos movimentos de mulheres, em alta resolução.'],
