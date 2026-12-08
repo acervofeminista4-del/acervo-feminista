@@ -21,3 +21,7 @@ O PDF `claudiajones.pdf` enviado contém nove páginas digitalizadas, sem camada
 ## The Combahee River Collective Statement
 
 Declaração do Combahee River Collective, 1977, em inglês. Título, autoria e ano conferidos na primeira página original do PDF enviado, utilizada integralmente como imagem do cartão, sem recriação nem recorte. O mesmo renderizador da biblioteca mantém a imagem inteira em `object-fit: contain`, com fundo branco. PDF de dez páginas preservado byte a byte (51.191 bytes; SHA-256 `f083bed8f5cb9020b5acc89e2d82fc2b466d6a052b16a9f4ae51e452487fc807`). Integra pasta, busca e filtros de formato e idioma.
+
+## Pensamento feminista negro
+
+**Pensamento feminista negro: conhecimento, consciência e a política do empoderamento**, de **Patricia Hill Collins**, tradução de **Jamille Pinheiro Dias**, Boitempo, 1ª edição, 2019. Dados conferidos na ficha catalográfica e créditos do PDF enviado. A capa original, creditada a Flávia Bomfim, é a primeira página do arquivo e foi renderizada integralmente, sem arte criada ou recorte, com o mesmo `object-fit: contain` das demais obras. PDF preservado byte a byte: 589 páginas, 3.738.998 bytes, SHA-256 `f98c88912c63bfc7e5de2329cd67045d18206f907930e4142a8a48b52917439b`. Obra integrada à pasta, busca, idioma e formato.
