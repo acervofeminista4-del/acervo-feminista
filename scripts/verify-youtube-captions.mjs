@@ -81,7 +81,7 @@ let script=html.match(/<script id="acervo-audiovisual-script">([\s\S]*?)<\/scrip
 script=script.replace(/\}\)\(\);\s*$/, 'globalThis.api={read,setCloud(v){cloudItems=v}};})();');
 const context={URL,location,document:{getElementById:()=>null,addEventListener(){}},window:{}};vm.createContext(context);vm.runInContext(script,context);
 const api=context.api;assert.equal(api.read()[1].subtitles[0].src,'/legendas/lyon-pt.vtt');
-api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',title:'Managed',subtitles:[{lang:'en',src:'/en.vtt'}]}]);let items=api.read();assert.equal(items.length,3);assert.equal(items[1].subtitles.length,2);assert.equal(items[1].title,'Managed');
+api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',title:'Managed',subtitles:[{lang:'en',src:'/en.vtt'}]}]);let items=api.read();assert.equal(items.length,4);assert.equal(items[1].subtitles.length,2);assert.equal(items[1].title,'Managed');
 api.setCloud([{url:'https://youtu.be/HKFy8FT7djM',subtitles:[{lang:'pt',src:'/managed.vtt'}]}]);assert.equal(api.read()[1].subtitles[0].src,'/managed.vtt');
 console.log('PASS catalog fallback, duplicate prevention and preservation of managed captions.');
 
@@ -209,3 +209,11 @@ assert.equal(ccUrl.pathname,'/embed/9MlqEoCFtPM');assert.equal(fetchCount,0);
 assert.equal(new URL(iframe.src).searchParams.has('cc_load_policy'),false);
 disposeCc();
 console.log('PASS native CC: existing Portuguese YouTube captions requested for exact video only; no subtitle downloads or changes to other videos.');
+
+
+api.setCloud([]);const vessel=api.read().find(x=>x.title==='Vessel (2014)');
+assert.equal(vessel.category,'Filmes & Documentários');assert.equal(vessel.author,'Diana Whitten');
+assert.equal(new URL(vessel.url).hostname,'watch.plex.tv');assert.equal(vessel.subtitles,undefined);
+api.setCloud([{key:'managed-vessel',title:'Vessel (2014)',url:'https://watch.plex.tv/movie/vessel-2014-3'}]);
+assert.equal(api.read().filter(x=>x.url.includes('vessel-2014-3')).length,1);
+console.log('PASS Vessel: external Plex access, metadata, no invented subtitle tracks, managed duplicate prevention.');
