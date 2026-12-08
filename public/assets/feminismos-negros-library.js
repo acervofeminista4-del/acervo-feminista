@@ -95,6 +95,18 @@
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/um-fim-a-negligencia.pdf', size: 85848 }]
+  }, {
+    key: 'negros-e-eu-nao-sou-uma-mulher',
+    title: 'E eu não sou uma mulher? Mulheres negras e feminismo',
+    author: 'bell hooks',
+    year: 2019,
+    language: 'Português',
+    translator: 'Bhuvi Libanio',
+    description: 'Rosa dos Tempos, 1ª edição, 2019. Capa original presente no PDF enviado. Imagem de capa: Rosa Bell, mãe de bell hooks; © bell hooks.',
+    cover: '/assets/library-covers/feminismos-negros/e-eu-nao-sou-uma-mulher.png',
+    coverAlt: 'Capa original de E eu não sou uma mulher? Mulheres negras e feminismo — bell hooks',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/e-eu-nao-sou-uma-mulher.pdf', size: 1571529 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
