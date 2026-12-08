@@ -73,3 +73,7 @@ Angela Davis, tradução de Heci Regina Candiani, Boitempo, 1ª edição, 2016. 
 ## Sojourning for Freedom
 
 **Sojourning for Freedom: Black Women, American Communism, and the Making of Black Left Feminism**, Erik S. McDuffie, Duke University Press, 2011. Título, autoria e ano conferidos na folha de rosto e créditos do PDF enviado. Capa original renderizada integralmente da primeira página, sem recriação nem cortes, usando o mesmo `object-fit: contain` das outras obras. PDF preservado byte a byte: 327 páginas, 2.301.710 bytes, SHA-256 `c9f5026459160b3bb6e48ae3033be40b99d4ab46875afa152890276c572c9187`. Integra pasta, busca e filtros English/PDF.
+
+## The Afterlife of Reproductive Slavery
+
+**The Afterlife of Reproductive Slavery: Biocapitalism and Black Feminism’s Philosophy of History**, Alys Eve Weinbaum, Duke University Press, 2019. Dados conferidos na folha de rosto e créditos do PDF enviado. Capa original renderizada integralmente da primeira página, sem recriação nem cortes, no mesmo `object-fit: contain` das outras obras. Arte: Senga Nengudi, *Performance Piece* (1978), fotografia de Harmon Outlaw. PDF preservado byte a byte: 297 páginas, 2.855.699 bytes, SHA-256 `ecc097d722d368c6f705b7965b69953e717d212ba94f8b94e357c4c2c7d0cab2`. Integra pasta, busca e filtros English/PDF.
