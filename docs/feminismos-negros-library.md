@@ -40,7 +40,7 @@ Claudia Jones, *Estudos Feministas*, 25(3), 2017, p. 1001–1016. Tradução de 
 
 ## E eu não sou uma mulher? Mulheres negras e feminismo
 
-bell hooks, tradução de Bhuvi Libanio, Rosa dos Tempos, 1ª edição, 2019. Dados conferidos nos créditos e ficha catalográfica do PDF enviado. Capa original renderizada integralmente da primeira página, sem recriação nem cortes, no mesmo `object-fit: contain` das outras obras. Crédito da imagem de capa: Rosa Bell, mãe de bell hooks; © bell hooks. PDF preservado byte a byte: 286 páginas, 1.571.529 bytes, SHA-256 `3947e35ad3f5d4a59fdb36b125adbf240d1ab7609c034a04c08c81a3ad684713`. Integra pasta, busca e filtros Português/PDF.
+bell hooks, tradução de Bhuvi Libanio, Rosa dos Tempos, 1ª edição, 2019. Dados conferidos nos créditos e ficha catalográfica do PDF enviado. Capa substituída pela imagem enviada separadamente pela administradora (181 × 279 px), preservada byte a byte em `e-eu-nao-sou-uma-mulher-v2.png`. Apenas este cartão usa `coverFit: cover`: preenche toda a área 2:3, centralizado, sem distorção e com pequeno recorte vertical quando necessário. O ajuste também é preservado ao combinar registros gerenciados. PDF preservado byte a byte: 286 páginas, 1.571.529 bytes, SHA-256 `3947e35ad3f5d4a59fdb36b125adbf240d1ab7609c034a04c08c81a3ad684713`. Integra pasta, busca e filtros Português/PDF.
 
 ## How We Get Free: Black Feminism and the Combahee River Collective
 
@@ -84,4 +84,4 @@ Angela Davis, tradução de Heci Regina Candiani, Boitempo, 1ª edição, 2016. 
 
 ## Fundos ajustados às capas
 
-Cada uma das 19 capas recebe `coverBackground` correspondente à mediana RGB dos pixels nas faixas de cinco pixels das quatro bordas da imagem. Folhas de rosto e capas com bordas brancas permanecem com fundo branco. O ajuste fica restrito a esta coleção; capas e PDFs permanecem intactos. O renderizador existente mantém `object-fit: contain`, centralizado, sem cortes ou distorção. A cor também é preservada ao combinar registros gerenciados.
+Cada uma das 19 capas recebe `coverBackground` correspondente à mediana RGB dos pixels nas faixas de cinco pixels das quatro bordas da imagem. Folhas de rosto e capas com bordas brancas permanecem com fundo branco. O ajuste fica restrito a esta coleção; capas e PDFs permanecem intactos. As demais capas mantêm `object-fit: contain`, centralizado, sem cortes ou distorção; a exceção de bell hooks está descrita acima. A cor também é preservada ao combinar registros gerenciados.

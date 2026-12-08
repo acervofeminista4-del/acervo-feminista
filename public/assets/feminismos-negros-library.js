@@ -105,9 +105,10 @@
     year: 2019,
     language: 'Português',
     translator: 'Bhuvi Libanio',
-    description: 'Rosa dos Tempos, 1ª edição, 2019. Capa original presente no PDF enviado. Imagem de capa: Rosa Bell, mãe de bell hooks; © bell hooks.',
-    cover: '/assets/library-covers/feminismos-negros/e-eu-nao-sou-uma-mulher.png',
-    coverAlt: 'Capa original de E eu não sou uma mulher? Mulheres negras e feminismo — bell hooks',
+    description: 'Rosa dos Tempos, 1ª edição, 2019. Capa fornecida pela administradora.',
+    cover: '/assets/library-covers/feminismos-negros/e-eu-nao-sou-uma-mulher-v2.png',
+    coverAlt: 'Capa de E eu não sou uma mulher? Mulheres negras e feminismo — bell hooks',
+    coverFit: 'cover',
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/e-eu-nao-sou-uma-mulher.pdf', size: 1571529 }]
@@ -244,6 +245,7 @@
       else {
         const item = result[index];
         result[index] = { ...item, cover: book.cover, coverAlt: book.coverAlt, coverBackground: book.coverBackground,
+          ...(book.coverFit ? { coverFit: book.coverFit } : {}),
           tags: [name, ...(item.tags || []).filter(tag => tag !== name)],
           files: [...(item.files || []).filter(file => file.format !== 'pdf'), ...book.files] };
       }
