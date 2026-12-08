@@ -186,3 +186,14 @@ const unrelatedMetal={key:'other-metal',title:'Outra produção sobre trabalhado
 const metalArtwork=fs.readFileSync(root+'/public/assets/audiovisual/trabalhadoras-metalurgicas.png');
 assert.equal(metalArtwork.readUInt32BE(16),190);assert.equal(metalArtwork.readUInt32BE(20),281);
 console.log('PASS Trabalhadoras Metalúrgicas: exact title, supplied complete cover, uploaded MP4/category/subtitles preserved, unrelated productions untouched.');
+
+
+// The curated protest production is widescreen in both local and managed catalogs.
+for(const managed of [[],[{key:'protest-upload',url:'https://youtu.be/mjhGYeKHkbQ',poster:'/old.jpg',posterAspect:'2/3',category:'Outra categoria'}]]){
+ api.setCloud(managed);const found=api.read().find(x=>x.url.includes('mjhGYeKHkbQ'));
+ assert.equal(found.posterAspect,'16/9');assert.equal(found.posterFit,'contain');
+ assert.equal(found.poster,'/assets/audiovisual/un-violador-en-tu-camino.png');assert.equal(found.category,'Registros de Manifestações');
+ const card=cardContext.card(found,0);assert.equal(card.attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem);align-self:flex-start');
+ assert.equal(card.children[0].attrs.style,'object-fit:contain;background:#000');
+}
+console.log('PASS Un violador en tu camino: 16:9 card, complete existing artwork, category and playback retained in curated and managed catalogs.');

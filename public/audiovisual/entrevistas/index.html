@@ -2965,7 +2965,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   const managed=items.find(isLyon);
   const lyon=managed?{...LYON_ITEM,...managed,poster:managed.poster||LYON_ITEM.poster,subtitles:[...(managed.subtitles||[]).filter(s=>s.lang!=='pt'),(managed.subtitles||[]).find(s=>s.lang==='pt')||LYON_ITEM.subtitles[0]]}:LYON_ITEM;
   const isProtest=item=>videoSource(item.url)?.src===videoSource(PROTEST_ITEM.url).src;
-  const protest={...PROTEST_ITEM,...items.find(isProtest),category:PROTEST_ITEM.category,poster:PROTEST_ITEM.poster};
+  const protest={...PROTEST_ITEM,...items.find(isProtest),category:PROTEST_ITEM.category,poster:PROTEST_ITEM.poster,posterAspect:'16/9',posterFit:'contain'};
   return [MOOLAadeItem,lyon,protest,...items.filter(item=>!isLyon(item)&&!isProtest(item))];
  }
  async function loadCatalog(){try{const r=await fetch('/api/public',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();cloudItems=Array.isArray(d.audiovisual)?d.audiovisual:[]}catch(e){console.warn('Catálogo audiovisual indisponível:',e)}}
