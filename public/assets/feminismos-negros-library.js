@@ -12,6 +12,17 @@
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/enegrecer-o-feminismo.pdf', size: 73008 }]
+  }, {
+    key: 'negros-black-feminism-reimagined',
+    title: 'Black Feminism Reimagined: After Intersectionality',
+    author: 'Jennifer C. Nash',
+    year: 2019,
+    language: 'English',
+    description: 'Duke University Press, 2019. Capa original presente no PDF enviado. Arte da capa: Toyin Ojih Odutola, The Uncertainty Principle (2014).',
+    cover: '/assets/library-covers/feminismos-negros/black-feminism-reimagined.png',
+    coverAlt: 'Capa original de Black Feminism Reimagined: After Intersectionality — Jennifer C. Nash',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/black-feminism-reimagined.pdf', size: 1582761 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
