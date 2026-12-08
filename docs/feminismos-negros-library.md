@@ -77,3 +77,7 @@ Angela Davis, tradução de Heci Regina Candiani, Boitempo, 1ª edição, 2016. 
 ## The Afterlife of Reproductive Slavery
 
 **The Afterlife of Reproductive Slavery: Biocapitalism and Black Feminism’s Philosophy of History**, Alys Eve Weinbaum, Duke University Press, 2019. Dados conferidos na folha de rosto e créditos do PDF enviado. Capa original renderizada integralmente da primeira página, sem recriação nem cortes, no mesmo `object-fit: contain` das outras obras. Arte: Senga Nengudi, *Performance Piece* (1978), fotografia de Harmon Outlaw. PDF preservado byte a byte: 297 páginas, 2.855.699 bytes, SHA-256 `ecc097d722d368c6f705b7965b69953e717d212ba94f8b94e357c4c2c7d0cab2`. Integra pasta, busca e filtros English/PDF.
+
+## White Womanhood
+
+**White Womanhood: Finding Oppositional Epistemologies and Community at the Intersection of Whiteness and Womanhood**, Hannah Joy Fischer, University of San Francisco, 2023. Tese de doutorado em Educação. Título e ano confirmados na folha de rosto; nome completo da autora na página inicial do repositório incluída no PDF. A imagem do cartão é a folha de rosto original da tese (segunda página do arquivo, depois da capa do repositório), renderizada integralmente, sem recriação ou recorte, usando `object-fit: contain` e fundo branco. PDF preservado byte a byte: 194 páginas, 981.618 bytes, SHA-256 `ebad143fd292cd508db2c1846474a2ec5a275b1988f630e8ba424492ac8b0ebd`. Integra pasta, busca e filtros English/PDF.
