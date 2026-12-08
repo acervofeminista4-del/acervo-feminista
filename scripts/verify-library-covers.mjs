@@ -215,7 +215,7 @@ console.log(`PASS Drive folder: accessible responsive embed and fallback link, s
 // Exercise the actual new collection and its PDF/cover through the real renderer.
 vm.runInContext(fs.readFileSync('public/assets/feminismos-negros-library.js','utf8'),context);
 const negros=context.window.acervoFeminismosNegros;
-assert.equal(negros.books.length,6);
+assert.equal(negros.books.length,7);
 const carneiro=negros.books[0];
 assert.equal(carneiro.author,'Sueli Carneiro');
 assert.equal(fs.statSync('public'+carneiro.files[0].src).size,73008);
@@ -226,7 +226,7 @@ assert.equal(carneiro.year,undefined); // PDF creation date is not a publication
 const managedCarneiro={...carneiro,key:'preserved-key',cover:'/old.png',tags:['Original'],files:[{format:'epub',src:'/existing.epub'},{format:'pdf',src:'/old.pdf'}]};
 const before=JSON.stringify(managedCarneiro);
 const mergedCarneiro=negros.merge([managedCarneiro]);
-assert.equal(mergedCarneiro.length,6);
+assert.equal(mergedCarneiro.length,7);
 assert.equal(mergedCarneiro[0].key,'preserved-key');
 assert.equal(mergedCarneiro[0].files[0].src,'/existing.epub');
 assert.ok(mergedCarneiro[0].tags.includes('Original'));
@@ -235,7 +235,7 @@ context.fetch=async url=>url.includes('transfeminismos-data')?({ok:true,json:asy
 vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
 nodes['lib-q'].value='';nodes['lib-lang'].value='';nodes['lib-format'].value='';
 nodes['lib-negros-folder'].onclick();
-assert.equal(nodes['lib-grid'].children.length,6);
+assert.equal(nodes['lib-grid'].children.length,7);
 assert.equal(nodes['lib-folder-title'].textContent,negros.name);
 assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'true');
 let newCard=nodes['lib-grid'].children[0].children[0];
@@ -253,15 +253,15 @@ nodes['lib-format'].value='pdf';nodes['lib-lang'].value='en';nodes['lib-negros-f
 assert.equal(nodes['lib-grid'].children.length,4);
 assert.equal(nodes['lib-grid'].children[0].children[0].children[0].children[1].src,negros.books[1].cover);
 nodes['lib-lang'].value='pt';nodes['lib-negros-folder'].onclick();
-assert.equal(nodes['lib-grid'].children.length,2);
+assert.equal(nodes['lib-grid'].children.length,3);
 assert.equal(nodes['lib-grid'].children[0].children[0].children[0].children[1].src,carneiro.cover);
 nodes['lib-lang'].value='';nodes['lib-all'].onclick();
-assert.equal(nodes['lib-grid'].children.length,27);
+assert.equal(nodes['lib-grid'].children.length,28);
 assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'false');
 for(const page of generatedPages){
  const markup=fs.readFileSync(page,'utf8');
  assert.ok(markup.includes('id="lib-negros-folder"'),page);
- assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=7'),page);
+ assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=8'),page);
 }
 console.log('PASS Sueli Carneiro: supplied PDF, original article first page, immutable deduplication, folder/search/format/language filters, API-offline fallback and all generated pages.');
 
@@ -322,7 +322,7 @@ assert.equal(fs.statSync('public'+collins.files[0].src).size,3738998);
 assert.equal(fs.readFileSync('public'+collins.files[0].src).subarray(0,5).toString(),'%PDF-');
 assert.equal(fs.readFileSync('public'+collins.cover).subarray(1,4).toString(),'PNG');
 nodes['lib-lang'].value='pt';nodes['lib-format'].value='pdf';
-for(const query of ['Patricia Hill Collins','Pensamento feminista negro','política do empoderamento']){
+for(const query of ['Pensamento feminista negro','política do empoderamento']){
  nodes['lib-q'].value=query;nodes['lib-negros-folder'].onclick();
  assert.equal(nodes['lib-grid'].children.length,1);
  const card=nodes['lib-grid'].children[0].children[0];
@@ -347,3 +347,23 @@ for(const query of ['Convergences','Continental Philosophy','Maria del Guadalupe
  assert.equal(card.children[1].children.at(-1).children[0].href,convergences.files[0].src);
 }
 console.log('PASS Convergences: original cover, supplied PDF, confirmed metadata, folder/search and English/PDF filters.');
+
+// The supplied article uses its own first page, not a newly designed cover.
+const mulherismo=negros.books.find(book=>book.key==='negros-o-que-e-um-nome');
+assert.equal(mulherismo.author,'Patricia Hill Collins');
+assert.equal(mulherismo.year,2017);
+assert.equal(mulherismo.translator,'Angela Figueiredo e Jesse Ferrell');
+assert.equal(fs.statSync('public'+mulherismo.files[0].src).size,134149);
+assert.equal(fs.readFileSync('public'+mulherismo.files[0].src).subarray(0,5).toString(),'%PDF-');
+assert.equal(fs.readFileSync('public'+mulherismo.cover).subarray(1,4).toString(),'PNG');
+nodes['lib-lang'].value='pt';nodes['lib-format'].value='pdf';
+for(const query of ['O que é um nome?','Mulherismo','além disso']){
+ nodes['lib-q'].value=query;nodes['lib-negros-folder'].onclick();
+ assert.equal(nodes['lib-grid'].children.length,1);
+ const card=nodes['lib-grid'].children[0].children[0];
+ assert.equal(card.children[0].children[1].src,mulherismo.cover);
+ assert.equal(card.children[1].children.at(-1).children[0].href,mulherismo.files[0].src);
+}
+nodes['lib-q'].value='Patricia Hill Collins';nodes['lib-negros-folder'].onclick();
+assert.equal(nodes['lib-grid'].children.length,2);
+console.log('PASS Mulherismo: original first page, supplied PDF, confirmed metadata, search/filters and distinct Collins works.');

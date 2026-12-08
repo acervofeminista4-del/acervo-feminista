@@ -29,3 +29,7 @@ Declaração do Combahee River Collective, 1977, em inglês. Título, autoria e 
 ## Convergences: Black Feminism and Continental Philosophy
 
 Organizado por Maria del Guadalupe Davidson, Kathryn T. Gines e Donna-Dale L. Marcano, SUNY Press, 2010, em inglês. Título, organizadoras e ano conferidos na folha de rosto e créditos do próprio PDF. Capa original renderizada integralmente da primeira página, sem recriação nem recorte, no mesmo `object-fit: contain` das outras obras. Crédito da escultura da capa: Sohail H. Shehada. PDF preservado byte a byte: 282 páginas, 1.426.204 bytes, SHA-256 `6807bc451c312f0c30ad11179a1ca97c914edbfdce3162da572152fa6b55869d`. Integra pasta, busca e filtros de idioma/formato.
+
+## O que é um nome? Mulherismo, Feminismo Negro e além disso
+
+Artigo de Patricia Hill Collins em *cadernos pagu* (51), 2017, e175118. Tradução: Angela Figueiredo e Jesse Ferrell. Título, autoria, tradutores e ano conferidos na primeira página do PDF; o texto original foi publicado em 1996. A imagem do cartão é a primeira página original integral, renderizada sem capa nova nem recorte e exibida em `object-fit: contain`, com fundo branco. PDF preservado byte a byte: 23 páginas, 134.149 bytes, SHA-256 `02ce3b7372f2263dc66d3b75503e36392eb0f193d75010455f63091922f1867b`. Integra pasta, busca e filtros Português/PDF, como obra distinta do livro *Pensamento feminista negro*.

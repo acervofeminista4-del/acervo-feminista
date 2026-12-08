@@ -69,6 +69,19 @@
     coverAlt: 'Capa original de Convergences: Black Feminism and Continental Philosophy — Maria del Guadalupe Davidson, Kathryn T. Gines e Donna-Dale L. Marcano (orgs.)',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/convergences.pdf', size: 1426204 }]
+  }, {
+    key: 'negros-o-que-e-um-nome',
+    title: 'O que é um nome? Mulherismo, Feminismo Negro e além disso',
+    author: 'Patricia Hill Collins',
+    year: 2017,
+    language: 'Português',
+    translator: 'Angela Figueiredo e Jesse Ferrell',
+    description: 'Artigo em cadernos pagu (51), 2017, e175118. Original publicado em 1996. Primeira página original do artigo usada como imagem do cartão.',
+    cover: '/assets/library-covers/feminismos-negros/o-que-e-um-nome.png',
+    coverAlt: 'Primeira página original de O que é um nome? Mulherismo, Feminismo Negro e além disso — Patricia Hill Collins',
+    coverBackground: '#ffffff',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/o-que-e-um-nome.pdf', size: 134149 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
