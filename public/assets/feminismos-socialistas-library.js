@@ -149,6 +149,26 @@
         "size": 2998466
       }
     ]
+  },
+  {
+    "key": "socialistas-italian-feminism-workerism-autonomy",
+    "title": "Italian feminism, workerism and autonomy in the 1970s: The struggle against unpaid reproductive labour and violence",
+    "author": "Patrick Cuninghame",
+    "language": "English",
+    "description": "Artigo da revista @mnis — Revue de Civilisation Contemporaine de l’Université de Bretagne Occidentale. Imagem do cartão: primeira página original do artigo.",
+    "cover": "/assets/library-covers/feminismos-socialistas/italian-feminism-workerism-autonomy.png",
+    "coverAlt": "Primeira página original de Italian feminism, workerism and autonomy in the 1970s — Patrick Cuninghame",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/italian-feminism-workerism-autonomy.pdf",
+        "size": 107576
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
