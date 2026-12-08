@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+ <rect width="800" height="1200" fill="#f3e9db"/>
+ <rect x="36" y="36" width="728" height="1128" fill="none" stroke="#261d1b" stroke-width="2"/>
+ <path d="M72 96H728" stroke="#842f47" stroke-width="12"/>
+ <g fill="#261d1b" font-family="Georgia, serif">
+  <text x="72" y="168" font-size="26" letter-spacing="4">FEMINISMOS NEGROS</text>
+  <text x="72" y="304" font-size="48">Sueli Carneiro</text>
+  <g font-size="78" font-weight="bold">
+   <text x="68" y="470">Enegrecer</text>
+   <text x="68" y="562">o feminismo</text>
+  </g>
+  <g font-size="34">
+   <text x="72" y="690">A situação da mulher negra</text>
+   <text x="72" y="740">na América Latina a partir</text>
+   <text x="72" y="790">de uma perspectiva de gênero</text>
+  </g>
+  <path d="M72 880H240" stroke="#842f47" stroke-width="6"/>
+  <text x="72" y="954" font-size="28" letter-spacing="3">ARTIGO</text>
+  <text x="72" y="1074" font-size="23">Capa criada para o Acervo Feminista</text>
+  <text x="72" y="1110" font-size="21">PDF original preservado</text>
+ </g>
+</svg>
