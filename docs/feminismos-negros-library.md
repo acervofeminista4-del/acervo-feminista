@@ -69,3 +69,7 @@ Saidiya Hartman, julho de 2018. Referência informada no próprio PDF: *South At
 ## Mulheres, raça e classe
 
 Angela Davis, tradução de Heci Regina Candiani, Boitempo, 1ª edição, 2016. Dados confirmados nos créditos e ficha catalográfica do PDF enviado. Capa original de Ronaldo Alves renderizada integralmente da primeira página, sem recriação nem cortes, no mesmo `object-fit: contain` das outras obras. PDF preservado byte a byte: 237 páginas, 3.971.050 bytes, SHA-256 `5cc978561348a3b80730ac496f3dd47a6adac149face2824d77fa389237c4344`. Integra pasta, busca e filtros Português/PDF.
+
+## Sojourning for Freedom
+
+**Sojourning for Freedom: Black Women, American Communism, and the Making of Black Left Feminism**, Erik S. McDuffie, Duke University Press, 2011. Título, autoria e ano conferidos na folha de rosto e créditos do PDF enviado. Capa original renderizada integralmente da primeira página, sem recriação nem cortes, usando o mesmo `object-fit: contain` das outras obras. PDF preservado byte a byte: 327 páginas, 2.301.710 bytes, SHA-256 `c9f5026459160b3bb6e48ae3033be40b99d4ab46875afa152890276c572c9187`. Integra pasta, busca e filtros English/PDF.

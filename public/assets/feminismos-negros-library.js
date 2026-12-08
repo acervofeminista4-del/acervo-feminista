@@ -189,6 +189,17 @@
     coverAlt: 'Capa original de Mulheres, raça e classe — Angela Davis',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/mulheres-raca-e-classe.pdf', size: 3971050 }]
+  }, {
+    key: 'negros-sojourning-for-freedom',
+    title: 'Sojourning for Freedom: Black Women, American Communism, and the Making of Black Left Feminism',
+    author: 'Erik S. McDuffie',
+    year: 2011,
+    language: 'English',
+    description: 'Duke University Press, 2011. Capa original presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/sojourning-for-freedom.png',
+    coverAlt: 'Capa original de Sojourning for Freedom — Erik S. McDuffie',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/sojourning-for-freedom.pdf', size: 2301710 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
