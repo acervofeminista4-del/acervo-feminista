@@ -1,4 +1,4 @@
-# Feminismos Negros
+# Feminismos Negros: História, Perspectiva e Crítica
 
 A coleção local contém o PDF enviado de **Enegrecer o feminismo: a situação da mulher negra na América Latina a partir de uma perspectiva de gênero**, de **Sueli Carneiro**. Título e autoria foram conferidos na primeira página. Não foi usado o ano de criação do PDF como ano de publicação.
 
