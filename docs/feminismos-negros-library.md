@@ -89,3 +89,8 @@ Cada uma das 19 capas recebe `coverBackground` correspondente à mediana RGB dos
 ## Preenchimento dos cartões
 
 A pedido da administradora, **Interseccionalidade**, **Pensamento feminista negro** e **Irmã outsider** também usam `coverFit: cover`, como a capa de bell hooks. As imagens preenchem o quadro 2:3, centralizadas e sem distorção, com eventual recorte das bordas para não deixar faixas vazias. O ajuste persiste ao combinar registros administrados. Imagens e PDFs não foram alterados. Posteriormente, o mesmo preenchimento passou a ser padrão para todas as obras da Biblioteca.
+
+
+### Centralização do título de An End to the Neglect
+
+A apresentação biográfica foi substituída no cartão pelo título original digitalizado na segunda página do PDF (índice 1). O recorte em pontos PDF `(53, 94, 354, 142)` foi renderizado em escala 3× e centralizado, sem redigitar nem deformar o texto, sobre uma imagem branca de 1200×1800. As margens simétricas preservam o título completo no quadro 2:3 da biblioteca. A imagem usa um novo nome (`claudia-jones-title.png`) para não reutilizar a versão antiga em cache. O PDF original permanece inalterado; nenhuma outra capa ou edição foi modificada.
