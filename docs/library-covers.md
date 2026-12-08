@@ -9,3 +9,7 @@ A associação é uma camada de apresentação sobre os registros existentes ret
 Na Biblioteca, o botão de pasta **Feminismos Liberais: Críticas a corrente, Perspectivas e História** filtra a coleção; **Todas as obras** restaura o catálogo. Busca, formato e idioma continuam combináveis com a pasta. As imagens preenchem toda a área com `object-fit: cover`, centralizadas e sem distorção; proporções diferentes podem ter as bordas recortadas. A capa de Enemy Feminisms foi substituída pela segunda imagem vertical enviada.
 
 Verificar com `node scripts/verify-library-covers.mjs`, regenerar páginas com `npm run build:seo`. O teste exercita o renderizador com catálogo simulado; não prova correspondência com a grafia dos registros do banco de produção. Se uma obra não ganhar capa, conferir título/autoria e ajustar explicitamente os aliases, sem casar pela posição na lista.
+
+## Preenchimento padrão da Biblioteca
+
+Todas as imagens dos cartões da Biblioteca usam `.lib-cover img { object-fit: cover; object-position: center; }`, incluindo obras locais, administradas e futuras. O quadro 2:3 fica totalmente preenchido, sem distorção; imagens de outra proporção podem ter bordas recortadas. As imagens que já coincidiam com o quadro não mudam de enquadramento. O ajuste não modifica os arquivos de imagem ou PDFs nem as imagens do leitor, da galeria ou dos vídeos. Margens que façam parte do próprio arquivo não são removidas automaticamente.

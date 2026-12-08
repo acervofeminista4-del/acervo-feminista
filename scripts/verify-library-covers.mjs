@@ -53,7 +53,7 @@ nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'
 for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=7'));}
 console.log('PASS: real renderer applies covers; folder filters 20/21 books, combines with search, returns all books, generated section pages include the feature.');
 
-assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:contain;object-position:center/);
+assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:cover;object-position:center/);
 assert.equal(match({title:'Enemy Feminisms',author:'Sophie Lewis'}).cover,'/assets/library-covers/enemy-feminisms-v2.png');
 console.log('PASS: all library covers fill their frame and Enemy Feminisms uses the replacement image.');
 
@@ -70,7 +70,7 @@ console.log('PASS local collection UI: 21 books even if API fails; folder/search
 
 assert.match(html,/\.lib-cover\{[^}]*background:#fff;/);
 assert.match(html,/\.lib-cover \.lib-cover-backdrop\{display:none\}/);
-console.log('PASS white cover margins: decorative backdrop hidden, full cover preserved.');
+console.log('PASS cover frame: decorative backdrop hidden; library images fill the frame with centered cover sizing.');
 
 // Actual renderer: the separately supplied Jaqueline cover preserves the managed downloads.
 const jaqueline={key:'jaqueline',title:'Transfeminismo: teorias & práticas',author:'Jaqueline Gomes de Jesus & colaboradores',cover:'',files:[{format:'pdf',src:'/existing-jaqueline.pdf'}]};
@@ -131,7 +131,7 @@ assert.deepEqual(blackCovers.map(cover=>cover.children[1].src).sort(),[
  '/assets/library-covers/transfeminismos/las-degeneradas-trans.jpg',
  '/assets/library-covers/transfeminismos/transfeminismo-o-barbarie.jpg'
 ].sort());
-console.log('PASS actual renderer: only Las degeneradas and Transfeminismo o barbarie have black cover backgrounds; original images and contain layout preserved.');
+console.log('PASS actual renderer: only Las degeneradas and Transfeminismo o barbarie have black cover backgrounds; original images preserved and cover layout fills the frame.');
 
 const matchingCovers=renderedCovers.filter(cover=>cover.attrs.style==='background-color:#100810');
 assert.equal(matchingCovers.length,1);
@@ -592,7 +592,7 @@ assert.equal(negros.name,'Feminismos Negros: História, Perspectiva e Crítica')
 for(const book of negros.books)assert.ok(book.tags.includes(negros.name));
 for(const page of generatedPages)assert.ok(fs.readFileSync(page,'utf8').includes('>📁 Feminismos Negros: História, Perspectiva e Crítica</button>'));
 
-// Only the four requested covers fill the frame; all others retain contain sizing.
+// Legacy per-book overrides remain valid; the CSS default now fills every library cover.
 const fillKeys=new Set(['negros-e-eu-nao-sou-uma-mulher','negros-interseccionalidade','negros-pensamento-feminista-negro','negros-irma-outsider']);
 assert.equal(negros.books.filter(book=>book.coverFit==='cover').length,fillKeys.size);
 const expectedNegrosBackgrounds={"/assets/library-covers/feminismos-negros/afterlife-reproductive-slavery.png": "#efefef", "/assets/library-covers/feminismos-negros/anarchy-of-colored-girls.png": "#ffffff", "/assets/library-covers/feminismos-negros/black-feminism-reimagined.png": "#baacba", "/assets/library-covers/feminismos-negros/claudia-jones.png": "#ffffff", "/assets/library-covers/feminismos-negros/combahee-river-collective-statement.png": "#ffffff", "/assets/library-covers/feminismos-negros/convergences.png": "#ffffff", "/assets/library-covers/feminismos-negros/e-eu-nao-sou-uma-mulher-v2.png": "#ffffff", "/assets/library-covers/feminismos-negros/enegrecer-o-feminismo.png": "#ffffff", "/assets/library-covers/feminismos-negros/how-we-get-free.png": "#fcf5db", "/assets/library-covers/feminismos-negros/interseccionalidade.png": "#243581", "/assets/library-covers/feminismos-negros/irma-outsider.png": "#231f3c", "/assets/library-covers/feminismos-negros/manifesto-combahee-river-pt.png": "#ffffff", "/assets/library-covers/feminismos-negros/misogynoir-transformed.png": "#e9ce1b", "/assets/library-covers/feminismos-negros/mulheres-raca-e-classe.png": "#000000", "/assets/library-covers/feminismos-negros/o-que-e-um-nome.png": "#ffffff", "/assets/library-covers/feminismos-negros/pensamento-feminista-negro.png": "#bebcc5", "/assets/library-covers/feminismos-negros/sojourning-for-freedom.png": "#432614", "/assets/library-covers/feminismos-negros/um-fim-a-negligencia.png": "#ffffff", "/assets/library-covers/feminismos-negros/white-womanhood.png": "#ffffff"};
@@ -609,5 +609,15 @@ for(const book of negros.books){
  assert.equal(card.children[0].children[1].src,book.cover);
  assert.equal(card.children[0].children[1].attrs.style,fillKeys.has(book.key)?'object-fit:cover':undefined);
 }
-assert.match(html,/object-fit:contain;object-position:center/);
-console.log('PASS all 19 collection covers: individual border colors in real renderer and managed merges, backgrounds/PDFs preserved, fill sizing limited to the four requested works.');
+assert.match(html,/\.lib-cover img\{[^}]*object-fit:cover;object-position:center/);
+console.log('PASS all 19 collection covers: individual border colors in real renderer and managed merges, backgrounds/PDFs preserved, all library covers use fill sizing by default.');
+
+// The shared rule covers managed, local and future books, at every responsive width.
+const fillRule=/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:cover;object-position:center/;
+for(const page of ['public/index.html',...generatedPages]){
+ const markup=fs.readFileSync(page,'utf8');
+ assert.match(markup,fillRule,page);
+ assert.doesNotMatch(markup,/\.lib-cover img\{[^}]*object-fit:contain/,page);
+ assert.match(markup,/\.lib-cover\{[^}]*aspect-ratio:2\/3;[^}]*overflow:hidden/,page);
+}
+console.log('PASS default fill: every generated library page uses centered, undistorted cover sizing in its clipped 2:3 frame; no per-book opt-in required.');
