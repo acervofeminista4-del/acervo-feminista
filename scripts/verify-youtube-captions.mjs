@@ -137,3 +137,20 @@ api.setCloud([amanda]);const widescreen=api.read().find(x=>x.key===amanda.key);
 assert.equal(cardContext.card(widescreen,0).attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem)');
 assert.equal(cardContext.card({...amanda,posterAspect:undefined},0).attrs.style,undefined);
 console.log('PASS Amanda card: actual renderer uses responsive 16:9 only for this production, all other cards retain default geometry.');
+
+
+// Núbia's existing image and video are retained; only this exact video's framing changes.
+const nubiaUrl='https://www.youtube.com/watch?v=TQa0La1YlFw';
+for(const url of [nubiaUrl,'youtube.com/watch?v=TQa0La1YlFw','https://youtu.be/TQa0La1YlFw','https://www.youtube.com/embed/TQa0La1YlFw','https://www.youtube.com/shorts/TQa0La1YlFw']){
+ const original={key:'nubia',title:'Movimento Feminista Negro no Brasil | Núbia Moreira',category:'Palestras & Debates',url,poster:'/existing-nubia.jpg',subtitles:[{lang:'pt',src:'/keep.vtt'}]};
+ api.setCloud([original]);const found=api.read().find(item=>item.key==='nubia');
+ assert.equal(found.posterAspect,'16/9');assert.equal(found.posterFit,'contain');
+ assert.equal(found.poster,original.poster);assert.equal(found.url,url);assert.equal(found.category,original.category);assert.equal(found.subtitles,original.subtitles);
+ assert.equal(original.posterAspect,undefined);
+ const card=cardContext.card(found,0);assert.equal(card.attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem)');
+ assert.equal(card.children[0].attrs.style,'object-fit:contain;background:#000');assert.equal(card.children[0].src,original.poster);
+}
+for(const url of ['https://www.youtube.com/watch?v=other-video','https://example.invalid/watch?v=TQa0La1YlFw']){
+ const original={key:'other',url,poster:'/other.jpg'};api.setCloud([original]);assert.equal(api.read().find(item=>item.key==='other'),original);
+}
+console.log('PASS Núbia 16:9: exact video URL variants, responsive widescreen card, uncropped existing poster, video/category/subtitles preserved; unrelated videos unchanged.');

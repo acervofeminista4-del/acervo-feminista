@@ -139,3 +139,14 @@ assert.equal(amandaMapped.subtitles,amandaOriginal.metadata.subtitles);assert.eq
 console.log('PASS Amanda Palha server mapping: supplied poster visible to public/admin without altering stored record, category, video or subtitles.');
 
 assert.equal(amandaMapped.posterAspect,'16/9');
+
+
+for(const url of ['youtube.com/watch?v=TQa0La1YlFw','https://youtu.be/TQa0La1YlFw','https://www.youtube.com/embed/TQa0La1YlFw']){
+ const original={entry_key:'nubia',title:'Movimento Feminista Negro no Brasil | Núbia Moreira',section:'Palestras & Debates',metadata:{url,poster:'/original.jpg',subtitles:[{lang:'pt',src:'/keep.vtt'}]}};
+ const mapped=context.mapAudiovisual(original);
+ assert.equal(mapped.posterAspect,'16/9');assert.equal(mapped.posterFit,'contain');assert.equal(mapped.poster,original.metadata.poster);
+ assert.equal(mapped.url,url);assert.equal(mapped.category,'Palestras & Debates');assert.equal(mapped.subtitles,original.metadata.subtitles);
+ assert.equal(original.metadata.posterAspect,undefined);
+}
+assert.equal(context.mapAudiovisual({section:'Entrevistas',metadata:{url:'https://youtu.be/other-video'}}).posterAspect,undefined);
+console.log('PASS Núbia server mapping: 16:9 presentation only, existing poster and video metadata intact.');
