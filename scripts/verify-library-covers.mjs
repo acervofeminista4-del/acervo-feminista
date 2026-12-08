@@ -50,7 +50,7 @@ assert.equal(nodes['lib-grid'].children.length,20);assert.equal(nodes['lib-folde
 assert.equal(nodes['lib-liberal-folder'].attrs['aria-pressed'],'true');
 nodes['lib-q'].value='Friedan';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,2);
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'].children.length,21);
-for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=7'));}
+for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=8'));}
 console.log('PASS: real renderer applies covers; folder filters 20/21 books, combines with search, returns all books, generated section pages include the feature.');
 
 assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:cover;object-position:center/);
@@ -628,3 +628,32 @@ for(const page of ['public/index.html',...generatedPages]){
  assert.match(markup,/\.lib-cover\{[^}]*aspect-ratio:2\/3;[^}]*overflow:hidden/,page);
 }
 console.log('PASS default fill: every generated library page uses centered, undistorted cover sizing in its clipped 2:3 frame; no per-book opt-in required.');
+
+// Keep the top title/author block of this tall cover, without introducing bands.
+const enfranchisement=covers.find(book=>book.author==='Harriet Taylor Mill');
+assert.equal(enfranchisement.coverPosition,'center top');
+assert.equal(covers.filter(book=>book.coverPosition).length,1);
+const managedEnfranchisement={key:'managed-enfranchisement',title:'The Enfranchisement of Women',author:'Harriet Taylor Mill',tags:['Original'],files:[{format:'pdf',src:'/original-enfranchisement.pdf'}]};
+const positionedEnfranchisement=apply(managedEnfranchisement);
+assert.equal(positionedEnfranchisement.coverPosition,'center top');
+assert.equal(positionedEnfranchisement.files,managedEnfranchisement.files);
+assert.equal(managedEnfranchisement.coverPosition,undefined);
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[managedEnfranchisement]}});
+nodes['lib-q'].value='';nodes['lib-lang'].value='';nodes['lib-format'].value='';
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+nodes['lib-liberal-folder'].onclick();
+assert.equal(nodes['lib-grid'].children.length,1);
+const enfranchisementCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(enfranchisementCard.children[0].children[1].attrs.style,'object-fit:cover;object-position:center top');
+assert.equal(enfranchisementCard.children[0].children[1].src,enfranchisement.cover);
+assert.equal(enfranchisementCard.children[1].children.at(-1).children[0].href,managedEnfranchisement.files[0].src);
+// Original PNG: 171 x 300. OCR bounds include the complete title (y=42..60)
+// and author (y=15..26); top alignment keeps both in view at every card width.
+const enfranchisementPng=fs.readFileSync('public'+enfranchisement.cover);
+assert.equal(enfranchisementPng.readUInt32BE(16),171);assert.equal(enfranchisementPng.readUInt32BE(20),300);
+for(const width of [140,220,360]){
+ const height=width*1.5,scale=Math.max(width/171,height/300);
+ assert.ok(171*scale>=width&&300*scale>=height);
+ assert.ok(15*scale>=0&&60*scale<height);
+}
+console.log('PASS Enfranchisement: top title/author visible in fill geometry, real renderer, immutable catalog enrichment and download preserved.');

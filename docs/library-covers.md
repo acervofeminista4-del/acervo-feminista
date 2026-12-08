@@ -13,3 +13,7 @@ Verificar com `node scripts/verify-library-covers.mjs`, regenerar páginas com `
 ## Preenchimento padrão da Biblioteca
 
 Todas as imagens dos cartões da Biblioteca usam `.lib-cover img { object-fit: cover; object-position: center; }`, incluindo obras locais, administradas e futuras. O quadro 2:3 fica totalmente preenchido, sem distorção; imagens de outra proporção podem ter bordas recortadas. As imagens que já coincidiam com o quadro não mudam de enquadramento. O ajuste não modifica os arquivos de imagem ou PDFs nem as imagens do leitor, da galeria ou dos vídeos. Margens que façam parte do próprio arquivo não são removidas automaticamente.
+
+## Enfranchisement of Women
+
+Somente a capa de Harriet Taylor Mill usa `coverPosition: center top`, preservado na associação por título/autoria. O cartão continua preenchido com `object-fit: cover`, mas o recorte vertical sai da parte inferior, preservando o título e o nome no topo da capa original de 171 × 300 px. Imagem e arquivos de leitura não foram modificados.
