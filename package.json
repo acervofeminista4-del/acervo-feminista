@@ -6,6 +6,7 @@
     "@ai-sdk/google": "^4.0.132",
     "@neondatabase/serverless": "^1.0.2",
     "@vercel/blob": "^2.3.0",
+    "@vercel/functions": "^3.12.2",
     "ai": "^7.0.188",
     "jose": "^6.1.0"
   },
