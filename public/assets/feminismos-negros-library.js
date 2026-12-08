@@ -154,6 +154,17 @@
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/manifesto-combahee-river-pt.pdf', size: 578550 }]
+  }, {
+    key: 'negros-misogynoir-transformed',
+    title: 'Misogynoir Transformed: Black Women’s Digital Resistance',
+    author: 'Moya Bailey',
+    year: 2021,
+    language: 'English',
+    description: 'New York University Press, 2021. Capa original presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/misogynoir-transformed.png',
+    coverAlt: 'Capa original de Misogynoir Transformed: Black Women’s Digital Resistance — Moya Bailey',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/misogynoir-transformed.pdf', size: 2205202 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {

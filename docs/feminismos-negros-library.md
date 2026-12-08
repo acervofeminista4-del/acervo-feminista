@@ -57,3 +57,7 @@ Audre Lorde, tradução de Stephanie Borges, Autêntica Editora, 1ª edição, 2
 ## Manifesto do Coletivo Combahee River
 
 Coletivo Combahee River, tradução de Stefania Pereira e Letícia Simões Gomes, *Plural*, v. 26, n. 1, 2019, p. 197–207. Documento original de abril de 1977; ano do registro corresponde à tradução de 2019. Metadados conferidos na primeira página do anexo. Essa página original foi renderizada integralmente como imagem do cartão, sem recriação nem cortes, usando `object-fit: contain` e fundo branco. PDF preservado byte a byte: 11 páginas, 578.550 bytes, SHA-256 `888464f1102a4499c37d63f8cd23cebc58a8726a3c0ee3457f152e8a131f7c4a`. Tradução mantida separada do manifesto em inglês e da coletânea *How We Get Free*, com pasta, busca e filtros Português/PDF.
+
+## Misogynoir Transformed: Black Women’s Digital Resistance
+
+Moya Bailey, New York University Press, 2021. Título, autoria e ano conferidos na folha de rosto e créditos do PDF enviado. Capa original renderizada integralmente da primeira página, sem recriação nem cortes, no mesmo `object-fit: contain` das demais obras. PDF preservado byte a byte: 243 páginas, 2.205.202 bytes, SHA-256 `0c3820b64bd25752c233e5ca00734175aa461466ff5c931533929ac5f862cf17`. Integra pasta, busca e filtros English/PDF.
