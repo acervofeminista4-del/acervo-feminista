@@ -215,7 +215,7 @@ console.log(`PASS Drive folder: accessible responsive embed and fallback link, s
 // Exercise the actual new collection and its PDF/cover through the real renderer.
 vm.runInContext(fs.readFileSync('public/assets/feminismos-negros-library.js','utf8'),context);
 const negros=context.window.acervoFeminismosNegros;
-assert.equal(negros.books.length,3);
+assert.equal(negros.books.length,4);
 const carneiro=negros.books[0];
 assert.equal(carneiro.author,'Sueli Carneiro');
 assert.equal(fs.statSync('public'+carneiro.files[0].src).size,73008);
@@ -226,7 +226,7 @@ assert.equal(carneiro.year,undefined); // PDF creation date is not a publication
 const managedCarneiro={...carneiro,key:'preserved-key',cover:'/old.png',tags:['Original'],files:[{format:'epub',src:'/existing.epub'},{format:'pdf',src:'/old.pdf'}]};
 const before=JSON.stringify(managedCarneiro);
 const mergedCarneiro=negros.merge([managedCarneiro]);
-assert.equal(mergedCarneiro.length,3);
+assert.equal(mergedCarneiro.length,4);
 assert.equal(mergedCarneiro[0].key,'preserved-key');
 assert.equal(mergedCarneiro[0].files[0].src,'/existing.epub');
 assert.ok(mergedCarneiro[0].tags.includes('Original'));
@@ -235,7 +235,7 @@ context.fetch=async url=>url.includes('transfeminismos-data')?({ok:true,json:asy
 vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
 nodes['lib-q'].value='';nodes['lib-lang'].value='';nodes['lib-format'].value='';
 nodes['lib-negros-folder'].onclick();
-assert.equal(nodes['lib-grid'].children.length,3);
+assert.equal(nodes['lib-grid'].children.length,4);
 assert.equal(nodes['lib-folder-title'].textContent,negros.name);
 assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'true');
 let newCard=nodes['lib-grid'].children[0].children[0];
@@ -250,17 +250,17 @@ for(const query of ['Sueli Carneiro','Enegrecer','América Latina']){
 nodes['lib-q'].value='';nodes['lib-format'].value='epub';nodes['lib-negros-folder'].onclick();
 assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 nodes['lib-format'].value='pdf';nodes['lib-lang'].value='en';nodes['lib-negros-folder'].onclick();
-assert.equal(nodes['lib-grid'].children.length,2);
+assert.equal(nodes['lib-grid'].children.length,3);
 assert.equal(nodes['lib-grid'].children[0].children[0].children[0].children[1].src,negros.books[1].cover);
 nodes['lib-lang'].value='pt';nodes['lib-negros-folder'].onclick();
 assert.equal(nodes['lib-grid'].children[0].children[0].children[0].children[1].src,carneiro.cover);
 nodes['lib-lang'].value='';nodes['lib-all'].onclick();
-assert.equal(nodes['lib-grid'].children.length,24);
+assert.equal(nodes['lib-grid'].children.length,25);
 assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'false');
 for(const page of generatedPages){
  const markup=fs.readFileSync(page,'utf8');
  assert.ok(markup.includes('id="lib-negros-folder"'),page);
- assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=4'),page);
+ assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=5'),page);
 }
 console.log('PASS Sueli Carneiro: supplied PDF, original article first page, immutable deduplication, folder/search/format/language filters, API-offline fallback and all generated pages.');
 
@@ -295,3 +295,19 @@ for(const query of ['Claudia Jones','An End to the Neglect']){
  assert.equal(card.children[1].children.at(-1).children[0].href,jones.files[0].src);
 }
 console.log('PASS Claudia Jones: original first page, supplied PDF, folder and title/author search.');
+
+// Original title page from the supplied Combahee River Collective PDF.
+const combahee=negros.books.find(book=>book.key==='negros-combahee-statement');
+assert.equal(combahee.author,'Combahee River Collective');
+assert.equal(combahee.year,1977);
+assert.equal(fs.statSync('public'+combahee.files[0].src).size,51191);
+assert.equal(fs.readFileSync('public'+combahee.files[0].src).subarray(0,5).toString(),'%PDF-');
+assert.equal(fs.readFileSync('public'+combahee.cover).subarray(1,4).toString(),'PNG');
+for(const query of ['Combahee River Collective','Collective Statement']){
+ nodes['lib-q'].value=query;nodes['lib-negros-folder'].onclick();
+ assert.equal(nodes['lib-grid'].children.length,1);
+ const card=nodes['lib-grid'].children[0].children[0];
+ assert.equal(card.children[0].children[1].src,combahee.cover);
+ assert.equal(card.children[1].children.at(-1).children[0].href,combahee.files[0].src);
+}
+console.log('PASS Combahee: original title page, supplied PDF, metadata and folder/search.');

@@ -1,4 +1,4 @@
-// Only the PDFs supplied by the administrator is included; this is not a Drive import.
+// Only PDFs supplied by the administrator are included; this is not a Drive import.
 (function () {
   const name = 'Feminismos Negros';
   const books = [{
@@ -34,6 +34,18 @@
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/claudia-jones.pdf', size: 859817 }]
+  }, {
+    key: 'negros-combahee-statement',
+    title: 'The Combahee River Collective Statement',
+    author: 'Combahee River Collective',
+    year: 1977,
+    language: 'English',
+    description: 'Declaração do Combahee River Collective. Capa/folha de rosto original do PDF enviado, preservada integralmente.',
+    cover: '/assets/library-covers/feminismos-negros/combahee-river-collective-statement.png',
+    coverAlt: 'Folha de rosto original de The Combahee River Collective Statement — Combahee River Collective, 1977',
+    coverBackground: '#ffffff',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/combahee-river-collective-statement.pdf', size: 51191 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {

@@ -17,3 +17,7 @@ Obra de Jennifer C. Nash, Duke University Press, 2019. Título, autoria e data c
 ## Claudia Jones
 
 O PDF `claudiajones.pdf` enviado contém nove páginas digitalizadas, sem camada textual nem capa editorial separada. A primeira página, com apresentação biográfica de Claudia Jones, foi renderizada integralmente como imagem do cartão, sem arte nova ou recorte. O título **An End to the Neglect of the Problems of the Negro Woman** foi transcrito do cabeçalho da segunda página, conferido por OCR local. Não foi presumido ano para esta edição digitalizada. PDF preservado (859.817 bytes, SHA-256 `a49466eaf9108db190e4d947af33585b8e0a7476690ca582a26a697e90350b76`). Integra a pasta, busca, idioma e formato como as demais obras.
+
+## The Combahee River Collective Statement
+
+Declaração do Combahee River Collective, 1977, em inglês. Título, autoria e ano conferidos na primeira página original do PDF enviado, utilizada integralmente como imagem do cartão, sem recriação nem recorte. O mesmo renderizador da biblioteca mantém a imagem inteira em `object-fit: contain`, com fundo branco. PDF de dez páginas preservado byte a byte (51.191 bytes; SHA-256 `f083bed8f5cb9020b5acc89e2d82fc2b466d6a052b16a9f4ae51e452487fc807`). Integra pasta, busca e filtros de formato e idioma.
