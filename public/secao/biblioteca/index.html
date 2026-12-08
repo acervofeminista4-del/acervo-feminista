@@ -3140,7 +3140,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
 <div class="a11y-row"><button type="button" id="a11y-reset">Restaurar padrão</button></div></div>
 <script src="/assets/library-collection.js?v=7"></script>
 <script src="/assets/transfeminismos-library.js?v=4"></script>
-<script src="/assets/feminismos-negros-library.js?v=22"></script>
+<script src="/assets/feminismos-negros-library.js?v=23"></script>
 <script id="acervo-library-a11y">
 (function(){
  const $=id=>document.getElementById(id);
@@ -3172,7 +3172,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(!items.length){const li=el('li','text-sm text-muted','A biblioteca está sendo montada. As primeiras obras aparecem aqui assim que forem publicadas pela área administrativa.');grid.append(li);return}
   if(!list.length){grid.append(el('li','text-sm text-muted','Nenhuma obra encontrada com esses filtros.'));return}
   list.forEach(it=>{const li=el('li');const card=el('article','lib-card');card.setAttribute('aria-labelledby','lib-t-'+it.key);
-   const cover=el('div','lib-cover');if(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(it.coverBackground||''))cover.setAttribute('style','background-color:'+it.coverBackground);if(it.cover){const img=document.createElement('img');img.src=it.cover;img.alt=it.coverAlt||('Capa de '+it.title);img.loading='lazy';const backdrop=document.createElement('img');backdrop.src=it.cover;backdrop.alt='';backdrop.className='lib-cover-backdrop';backdrop.loading='lazy';backdrop.setAttribute('aria-hidden','true');cover.append(backdrop,img)}else{const i=el('i','fa-solid fa-book');i.setAttribute('aria-hidden','true');cover.append(i)}
+   const cover=el('div','lib-cover');if(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(it.coverBackground||''))cover.setAttribute('style','background-color:'+it.coverBackground);if(it.cover){const img=document.createElement('img');img.src=it.cover;img.alt=it.coverAlt||('Capa de '+it.title);img.loading='lazy';if(it.coverFit==='cover')img.setAttribute('style','object-fit:cover');const backdrop=document.createElement('img');backdrop.src=it.cover;backdrop.alt='';backdrop.className='lib-cover-backdrop';backdrop.loading='lazy';backdrop.setAttribute('aria-hidden','true');cover.append(backdrop,img)}else{const i=el('i','fa-solid fa-book');i.setAttribute('aria-hidden','true');cover.append(i)}
    const body=el('div','lib-body');if(it.tags&&it.tags[0])body.append(el('p','lib-coll',it.tags[0]));const h=el('h3',null,it.title);h.id='lib-t-'+it.key;body.append(h);
    const meta=[it.author,it.year,it.language,it.translator?'trad. '+it.translator:''].filter(Boolean).join(' · ');if(meta)body.append(el('p','lib-meta',meta));
    if(it.description)body.append(el('p','lib-desc',it.description));
