@@ -13,3 +13,7 @@ Verificação: `node scripts/verify-library-covers.mjs`, `node scripts/verify-tr
 ## Black Feminism Reimagined: After Intersectionality
 
 Obra de Jennifer C. Nash, Duke University Press, 2019. Título, autoria e data confirmados nas páginas de rosto e créditos do PDF enviado (185 páginas, 1.582.761 bytes, SHA-256 `e90e19fcc6cc2d7bb1115434cbf691eb97acabf66dd2494477dbc373010c916d`). PDF preservado byte a byte. A capa é a primeira página original renderizada integralmente, sem criar arte nem recortar. Crédito da arte presente no livro: Toyin Ojih Odutola, *The Uncertainty Principle* (2014). O cartão usa o mesmo ajuste `object-fit: contain` da biblioteca. A obra participa da pasta, busca e filtros de idioma e formato.
+
+## Claudia Jones
+
+O PDF `claudiajones.pdf` enviado contém nove páginas digitalizadas, sem camada textual nem capa editorial separada. A primeira página, com apresentação biográfica de Claudia Jones, foi renderizada integralmente como imagem do cartão, sem arte nova ou recorte. O título **An End to the Neglect of the Problems of the Negro Woman** foi transcrito do cabeçalho da segunda página, conferido por OCR local. Não foi presumido ano para esta edição digitalizada. PDF preservado (859.817 bytes, SHA-256 `a49466eaf9108db190e4d947af33585b8e0a7476690ca582a26a697e90350b76`). Integra a pasta, busca, idioma e formato como as demais obras.

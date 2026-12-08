@@ -1,4 +1,4 @@
-// Only the PDF supplied by the administrator is included; this is not a Drive import.
+// Only the PDFs supplied by the administrator is included; this is not a Drive import.
 (function () {
   const name = 'Feminismos Negros';
   const books = [{
@@ -23,6 +23,17 @@
     coverAlt: 'Capa original de Black Feminism Reimagined: After Intersectionality — Jennifer C. Nash',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/black-feminism-reimagined.pdf', size: 1582761 }]
+  }, {
+    key: 'negros-claudia-jones',
+    title: 'An End to the Neglect of the Problems of the Negro Woman',
+    author: 'Claudia Jones',
+    language: 'English',
+    description: 'Texto digitalizado de Claudia Jones, com apresentação biográfica. A imagem do cartão é a primeira página original do arquivo enviado; PDF preservado.',
+    cover: '/assets/library-covers/feminismos-negros/claudia-jones.png',
+    coverAlt: 'Primeira página original do arquivo de Claudia Jones, com apresentação biográfica',
+    coverBackground: '#ffffff',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/claudia-jones.pdf', size: 859817 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
