@@ -215,7 +215,7 @@ console.log(`PASS Drive folder: accessible responsive embed and fallback link, s
 // Exercise the actual new collection and its PDF/cover through the real renderer.
 vm.runInContext(fs.readFileSync('public/assets/feminismos-negros-library.js','utf8'),context);
 const negros=context.window.acervoFeminismosNegros;
-assert.equal(negros.books.length,13);
+assert.equal(negros.books.length,14);
 const carneiro=negros.books[0];
 assert.equal(carneiro.author,'Sueli Carneiro');
 assert.equal(fs.statSync('public'+carneiro.files[0].src).size,73008);
@@ -226,7 +226,7 @@ assert.equal(carneiro.year,undefined); // PDF creation date is not a publication
 const managedCarneiro={...carneiro,key:'preserved-key',cover:'/old.png',tags:['Original'],files:[{format:'epub',src:'/existing.epub'},{format:'pdf',src:'/old.pdf'}]};
 const before=JSON.stringify(managedCarneiro);
 const mergedCarneiro=negros.merge([managedCarneiro]);
-assert.equal(mergedCarneiro.length,13);
+assert.equal(mergedCarneiro.length,14);
 assert.equal(mergedCarneiro[0].key,'preserved-key');
 assert.equal(mergedCarneiro[0].files[0].src,'/existing.epub');
 assert.ok(mergedCarneiro[0].tags.includes('Original'));
@@ -235,7 +235,7 @@ context.fetch=async url=>url.includes('transfeminismos-data')?({ok:true,json:asy
 vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
 nodes['lib-q'].value='';nodes['lib-lang'].value='';nodes['lib-format'].value='';
 nodes['lib-negros-folder'].onclick();
-assert.equal(nodes['lib-grid'].children.length,13);
+assert.equal(nodes['lib-grid'].children.length,14);
 assert.equal(nodes['lib-folder-title'].textContent,negros.name);
 assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'true');
 let newCard=nodes['lib-grid'].children[0].children[0];
@@ -250,18 +250,18 @@ for(const query of ['Enegrecer','América Latina']){
 nodes['lib-q'].value='';nodes['lib-format'].value='epub';nodes['lib-negros-folder'].onclick();
 assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 nodes['lib-format'].value='pdf';nodes['lib-lang'].value='en';nodes['lib-negros-folder'].onclick();
-assert.equal(nodes['lib-grid'].children.length,5);
+assert.equal(nodes['lib-grid'].children.length,6);
 assert.equal(nodes['lib-grid'].children[0].children[0].children[0].children[1].src,negros.books[1].cover);
 nodes['lib-lang'].value='pt';nodes['lib-negros-folder'].onclick();
 assert.equal(nodes['lib-grid'].children.length,8);
 assert.equal(nodes['lib-grid'].children[0].children[0].children[0].children[1].src,carneiro.cover);
 nodes['lib-lang'].value='';nodes['lib-all'].onclick();
-assert.equal(nodes['lib-grid'].children.length,34);
+assert.equal(nodes['lib-grid'].children.length,35);
 assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'false');
 for(const page of generatedPages){
  const markup=fs.readFileSync(page,'utf8');
  assert.ok(markup.includes('id="lib-negros-folder"'),page);
- assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=14'),page);
+ assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=15'),page);
 }
 console.log('PASS Sueli Carneiro: supplied PDF, original article first page, immutable deduplication, folder/search/format/language filters, API-offline fallback and all generated pages.');
 
@@ -483,3 +483,20 @@ for(const query of ['Manifesto do Coletivo','Combahee River']){
 nodes['lib-lang'].value='';nodes['lib-negros-folder'].onclick();
 assert.equal(nodes['lib-grid'].children.length,3); // English statement, anthology, Portuguese translation.
 console.log('PASS Combahee Portuguese: original article page, PDF, translators, filters and three distinct publications.');
+
+// Original cover from the supplied Moya Bailey PDF.
+const bailey=negros.books.find(book=>book.key==='negros-misogynoir-transformed');
+assert.equal(bailey.author,'Moya Bailey');
+assert.equal(bailey.year,2021);
+assert.equal(fs.statSync('public'+bailey.files[0].src).size,2205202);
+assert.equal(fs.readFileSync('public'+bailey.files[0].src).subarray(0,5).toString(),'%PDF-');
+assert.equal(fs.readFileSync('public'+bailey.cover).subarray(1,4).toString(),'PNG');
+nodes['lib-lang'].value='en';nodes['lib-format'].value='pdf';
+for(const query of ['Moya Bailey','Misogynoir Transformed','Digital Resistance']){
+ nodes['lib-q'].value=query;nodes['lib-negros-folder'].onclick();
+ assert.equal(nodes['lib-grid'].children.length,1);
+ const card=nodes['lib-grid'].children[0].children[0];
+ assert.equal(card.children[0].children[1].src,bailey.cover);
+ assert.equal(card.children[1].children.at(-1).children[0].href,bailey.files[0].src);
+}
+console.log('PASS Moya Bailey: original cover, supplied PDF, confirmed metadata and folder/search/filters.');
