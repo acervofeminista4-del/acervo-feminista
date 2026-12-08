@@ -406,6 +406,27 @@
         "size": 4125511
       }
     ]
+  },
+  {
+    "key": "socialistas-problem-with-work",
+    "title": "The Problem with Work: Feminism, Marxism, Antiwork Politics, and Postwork Imaginaries",
+    "author": "Kathi Weeks",
+    "year": 2011,
+    "language": "English",
+    "description": "Duke University Press, Durham e Londres, 2011. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/problem-with-work.png",
+    "coverAlt": "Capa original de The Problem with Work: Feminism, Marxism, Antiwork Politics, and Postwork Imaginaries — Kathi Weeks",
+    "coverAspect": "635/999",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/problem-with-work.pdf",
+        "size": 1188161
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
