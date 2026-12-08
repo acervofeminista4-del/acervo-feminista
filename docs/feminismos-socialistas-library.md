@@ -4,7 +4,7 @@ Coleção local iniciada com o PDF enviado **Coletânea Marxismo & Emancipação
 
 PDF preservado byte a byte: 3.641.778 bytes, SHA-256 `55507ca921e25bda2707d461f88264ce303072b4717b90bf634e7c4ed8028274`. A primeira página foi renderizada integralmente em PNG (893 × 1263), sem recriação nem recorte. O cartão adota essa mesma proporção por `coverAspect`, sem faixas adicionais, cortes ou distorção. Margens da própria página são preservadas.
 
-Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os quatro PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
+Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os cinco PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
 
 Verificações: `node scripts/verify-socialistas.mjs`, `node scripts/verify-library-covers.mjs`, `node scripts/verify-transfeminismos.mjs`, `npm run build:seo`.
 
@@ -21,3 +21,7 @@ Danilo Enrico Martuscelli (org.), 1ª edição, Chapecó, Coleção marxismo21, 
 ## Calibã e a Bruxa de Silvia Federici, ou a História na fogueira — Parte 1
 
 Nota de leitura de Yann Kindo e Christophe Darmangeat, distinta do livro de Silvia Federici. A primeira página identifica o título, assina C. Darmangeat & Y. Kindo e referencia a publicação portuguesa na Crítica Desapiedada em 9 de janeiro de 2024. O ano do registro corresponde a essa publicação portuguesa; não foi presumido tradutor. PDF de 27 páginas preservado byte a byte (SHA-256 `00ef9e5dfe46cb6a200490c753f4dfef60786b15a4d9e84ad4719bf238c05387`). Como não há capa editorial separada, o cartão usa a primeira página original integral, sem arte nova, cortes ou faixas adicionais, no quadro da mesma proporção da imagem. Margens próprias do artigo preservadas. Participa da pasta, busca e filtros Português/PDF.
+
+## Transgender Marxism
+
+Jules Joanne Gleeson e Elle O’Rourke (orgs.), Pluto Press, 2021; posfácio de Jordy Rosenberg. Dados conferidos na folha de rosto e créditos. PDF de 340 páginas preservado byte a byte (SHA-256 `1c80dd20b083e0eee940a786aefc3ed076142924784482550622f4459160439d`). Capa original da primeira página renderizada integralmente, com quadro na mesma proporção da imagem, sem cortes nem faixas adicionais. Participa da pasta, busca por título/organizadoras e filtros English/PDF.

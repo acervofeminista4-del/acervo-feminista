@@ -85,6 +85,27 @@
         "size": 915362
       }
     ]
+  },
+  {
+    "key": "socialistas-transgender-marxism",
+    "title": "Transgender Marxism",
+    "author": "Jules Joanne Gleeson e Elle O’Rourke (orgs.)",
+    "year": 2021,
+    "language": "English",
+    "description": "Pluto Press, 2021. Organização de Jules Joanne Gleeson e Elle O’Rourke; posfácio de Jordy Rosenberg. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/transgender-marxism.png",
+    "coverAlt": "Capa original de Transgender Marxism — Jules Joanne Gleeson e Elle O’Rourke (orgs.)",
+    "coverAspect": "918/1188",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/transgender-marxism.pdf",
+        "size": 2523132
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
