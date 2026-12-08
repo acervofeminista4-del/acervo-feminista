@@ -16,6 +16,11 @@
   "outputDirectory": "public",
   "redirects": [
     {
+      "source": "/audiovisual/palestras-e-conferencias/:path*",
+      "destination": "/audiovisual/conferencias-e-debates/:path*",
+      "permanent": true
+    },
+    {
       "source": "/admin/:path*",
       "has": [
         {

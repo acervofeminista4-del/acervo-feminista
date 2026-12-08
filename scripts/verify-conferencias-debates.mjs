@@ -9,8 +9,8 @@ const context=vm.createContext({SUBTITLE_LANGS:[],crypto:{randomUUID:()=> '00000
 vm.runInContext(source+';globalThis.normalizeAvCategory=normalizeAvCategory;',context);
 assert.equal(context.normalizeAvCategory(category),category);
 assert.equal(context.normalizeAvCategory('Conferências & Debates'),category);
-assert.equal(context.normalizeAvCategory('Entrevista / Debate'),'Palestras & Conferências');
-assert.equal(context.normalizeAvCategory('Palestras & Conferências'),'Palestras & Conferências');
+assert.equal(context.normalizeAvCategory('Entrevista / Debate'),category);
+assert.equal(context.normalizeAvCategory('Palestras & Conferências'),category);
 const saved=await context.saveAudiovisual({title:'Debate de teste',category,url:'https://example.invalid/debate.mp4'});
 assert.ok(!saved.error);assert.ok(writes.length);assert.ok(writes.some(args=>args.includes(category)));
 const html=fs.readFileSync('public/index.html','utf8');
@@ -40,3 +40,13 @@ vm.runInContext("read=()=>[{category:'Aulas',title:'Aula existente'}];",ui);list
 const aulaRow=list.children.find(row=>row.attrs['aria-label']==='Aulas e Conferências');assert.ok(aulaRow);assert.equal(aulaRow.children[0].children[1].textContent,'1 título');
 aulaRow.children[1].children[1].children.at(-1).listeners.click();assert.equal(selected,'Aulas e Conferências');
 console.log('PASS Aulas e Conferências: existing lessons preserved in renamed row, add button, legacy normalization, public/admin forms and existing URL.');
+
+vm.runInContext("read=()=>['Palestras & Conferências','Entrevista / Debate','Palestras e Debates'].map((category,i)=>({category,title:'Preservado '+i}));",ui);list.children=[];ui.render();
+assert.equal(list.children.filter(row=>row.attrs['aria-label']===category).length,1);
+assert.equal(list.children.find(row=>row.attrs['aria-label']===category).children[0].children[1].textContent,'3 títulos');
+assert.ok(!list.children.some(row=>row.attrs['aria-label']==='Palestras e conferências'));
+for(const path of ['public/index.html','public/admin.html'])assert.ok(!fs.readFileSync(path,'utf8').includes('<option>Palestras &amp; Conferências</option>'));
+assert.ok(!ROUTES.some(r=>r.slug==='palestras-e-conferencias'));
+const redirect=JSON.parse(fs.readFileSync('vercel.json','utf8')).redirects.find(r=>r.source==='/audiovisual/palestras-e-conferencias/:path*');
+assert.equal(redirect.destination,'/audiovisual/conferencias-e-debates/:path*');assert.equal(redirect.permanent,true);
+console.log('PASS consolidation: old and current videos share one row; old category removed from selectors/navigation; old URL redirects without deleting productions.');
