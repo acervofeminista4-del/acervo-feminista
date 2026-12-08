@@ -84,8 +84,8 @@ Angela Davis, tradução de Heci Regina Candiani, Boitempo, 1ª edição, 2016. 
 
 ## Fundos ajustados às capas
 
-Cada uma das 19 capas recebe `coverBackground` correspondente à mediana RGB dos pixels nas faixas de cinco pixels das quatro bordas da imagem. Folhas de rosto e capas com bordas brancas permanecem com fundo branco. O ajuste fica restrito a esta coleção; capas e PDFs permanecem intactos. As demais capas mantêm `object-fit: contain`, centralizado, sem cortes ou distorção; as quatro exceções estão descritas nesta página. A cor também é preservada ao combinar registros gerenciados.
+Cada uma das 19 capas recebe `coverBackground` correspondente à mediana RGB dos pixels nas faixas de cinco pixels das quatro bordas da imagem. Folhas de rosto e capas com bordas brancas permanecem com fundo branco. O ajuste fica restrito a esta coleção; capas e PDFs permanecem intactos. Posteriormente, o preenchimento `object-fit: cover` foi adotado para toda a Biblioteca, conforme `docs/library-covers.md`; as referências anteriores a `contain` registram a configuração inicial. A cor também é preservada ao combinar registros gerenciados.
 
 ## Preenchimento dos cartões
 
-A pedido da administradora, **Interseccionalidade**, **Pensamento feminista negro** e **Irmã outsider** também usam `coverFit: cover`, como a capa de bell hooks. As imagens preenchem o quadro 2:3, centralizadas e sem distorção, com eventual recorte das bordas para não deixar faixas vazias. O ajuste persiste ao combinar registros administrados. Imagens e PDFs não foram alterados; as demais obras mantêm o ajuste anterior.
+A pedido da administradora, **Interseccionalidade**, **Pensamento feminista negro** e **Irmã outsider** também usam `coverFit: cover`, como a capa de bell hooks. As imagens preenchem o quadro 2:3, centralizadas e sem distorção, com eventual recorte das bordas para não deixar faixas vazias. O ajuste persiste ao combinar registros administrados. Imagens e PDFs não foram alterados. Posteriormente, o mesmo preenchimento passou a ser padrão para todas as obras da Biblioteca.
