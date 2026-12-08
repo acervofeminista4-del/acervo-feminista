@@ -385,6 +385,27 @@
         "size": 1854444
       }
     ]
+  },
+  {
+    "key": "socialistas-politics-of-everybody",
+    "title": "The Politics of Everybody: Feminism, Queer Theory, and Marxism at the Intersection",
+    "author": "Holly Lewis",
+    "year": 2016,
+    "language": "English",
+    "description": "Zed Books, Londres, 2016. Capa de Dougal Burgess, original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/politics-of-everybody.png",
+    "coverAlt": "Capa original de The Politics of Everybody: Feminism, Queer Theory, and Marxism at the Intersection — Holly Lewis",
+    "coverAspect": "587/918",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/politics-of-everybody.pdf",
+        "size": 4125511
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
