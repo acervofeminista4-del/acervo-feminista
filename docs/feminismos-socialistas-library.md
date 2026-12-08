@@ -4,7 +4,7 @@ Coleção local iniciada com o PDF enviado **Coletânea Marxismo & Emancipação
 
 PDF preservado byte a byte: 3.641.778 bytes, SHA-256 `55507ca921e25bda2707d461f88264ce303072b4717b90bf634e7c4ed8028274`. A primeira página foi renderizada integralmente em PNG (893 × 1263), sem recriação nem recorte. O cartão adota essa mesma proporção por `coverAspect`, sem faixas adicionais, cortes ou distorção. Margens da própria página são preservadas.
 
-Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os vinte PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
+Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os vinte e um PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
 
 Verificações: `node scripts/verify-socialistas.mjs`, `node scripts/verify-library-covers.mjs`, `node scripts/verify-transfeminismos.mjs`, `npm run build:seo`.
 
@@ -85,3 +85,7 @@ Holly Lewis, Zed Books, Londres, 2016; capa de Dougal Burgess. Dados confirmados
 ## The Problem with Work: Feminism, Marxism, Antiwork Politics, and Postwork Imaginaries
 
 Kathi Weeks, Duke University Press, Durham e Londres, 2011. Dados confirmados na folha de rosto e créditos das páginas 4–5 do PDF. Arquivo de 300 páginas preservado byte a byte (SHA-256 `f361b8d694b119364db38749854787544a76e5c4d16fc198517560b1c631477f`). Primeira página original integral como capa, no quadro da mesma proporção, sem cortes nem faixas extras. Integra pasta, busca e filtros English/PDF.
+
+## A Questão Feminina
+
+Clara Zetkin, Edições Nova Cultura, 1ª edição, 2019, tradução de Elaine Calça. Dados conferidos por OCR local das duas primeiras páginas; licença CC BY-NC-SA 3.0 Brasil indicada nos créditos. PDF de dez páginas preservado byte a byte (SHA-256 `b41af1ffcad9d0ceead42dac98e1bc6afa90d69b08bde05fd5b5b0584acc87cc`). Primeira página original integral como capa, em quadro da mesma proporção, sem cortes nem faixas adicionais. Integra pasta, busca e filtros Português/PDF.

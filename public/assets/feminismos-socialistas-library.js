@@ -427,6 +427,28 @@
         "size": 1188161
       }
     ]
+  },
+  {
+    "key": "socialistas-questao-feminina-zetkin",
+    "title": "A Questão Feminina",
+    "author": "Clara Zetkin",
+    "year": 2019,
+    "language": "Português",
+    "translator": "Elaine Calça",
+    "description": "Edições Nova Cultura, 1ª edição, 2019. Tradução de Elaine Calça. Licença CC BY-NC-SA 3.0 Brasil. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/questao-feminina-zetkin.png",
+    "coverAlt": "Capa original de A Questão Feminina — Clara Zetkin",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/questao-feminina-zetkin.pdf",
+        "size": 1671830
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
