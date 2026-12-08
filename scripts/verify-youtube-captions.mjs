@@ -159,3 +159,16 @@ console.log('PASS Núbia 16:9: exact video URL variants, responsive widescreen c
 const nubiaArtwork=fs.readFileSync(root+'/public/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');
 assert.equal(nubiaArtwork.readUInt32BE(16),1280);assert.equal(nubiaArtwork.readUInt32BE(20),720);
 console.log('PASS supplied Núbia image: exact 16:9 PNG applied to the matching video only.');
+
+
+// Real uploaded-media record supplied to diagnose the production mismatch.
+const uploadedNubia={"key": "av-d43d994c-0b96-444d-aa26-c32e61bb430b", "title": "Movimento Feminista Negro no Brasil | Núbia Moreira", "description": "", "category": "Palestras & Debates", "url": "/api/media?p=media%2Fpublic%2Fytsave.to_youtube_media_tqa0la1ylfw_movimento-feminista-negro-no-brasil-nubia-moreira_001_720p-VhqHlLWmyz8SqBRcPSYztc29JU689E.mp4", "jellyfinUrl": "", "poster": "/api/media?p=media%2Fpublic%2Fmaxresdefault-YFeWIguOSwklGegOkm6fhSUsJ4mScb.jpg", "posterAlt": "", "subtitles": [], "transcript": "", "year": 2016, "author": "", "language": "Português", "images": []};
+
+api.setCloud([uploadedNubia]);const uploadedResult=api.read().find(x=>x.key===uploadedNubia.key);
+assert.equal(uploadedResult.posterAspect,'16/9');assert.equal(uploadedResult.posterFit,'contain');
+assert.equal(uploadedResult.poster,'/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');
+assert.equal(uploadedResult.url,uploadedNubia.url);assert.equal(uploadedResult.category,uploadedNubia.category);
+assert.equal(uploadedResult.subtitles,uploadedNubia.subtitles);assert.equal(uploadedNubia.posterAspect,undefined);
+assert.equal(cardContext.card(uploadedResult,0).attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem);align-self:flex-start');
+const unrelatedUpload={...uploadedNubia,key:'another-upload'};api.setCloud([unrelatedUpload]);assert.equal(api.read().find(x=>x.key===unrelatedUpload.key),unrelatedUpload);
+console.log('PASS real uploaded Núbia record: stable key applies supplied poster and 16:9 without changing MP4, category or source; another upload is untouched.');

@@ -2937,6 +2937,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   return { ...item, poster: '/assets/audiovisual/amanda-palha-fim-da-familia-16-9.png', posterAlt: 'Amanda Palha — Pelo fim da família, capa 16:9', posterAspect: '16/9' };
 }
  function withNubiaPosterAspect(item) {
+  if (item.key === 'av-d43d994c-0b96-444d-aa26-c32e61bb430b') return { ...item, poster: '/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png', posterAlt: 'Movimento feminista negro no Brasil — Núbia Moreira, Café Filosófico CPFL', posterAspect: '16/9', posterFit: 'contain' };
   try {
     const raw = String(item.url || '').trim();
     const url = new URL(/^(?:(?:www|m)\.)?(?:youtube\.com|youtu\.be)\//i.test(raw) ? 'https://' + raw : raw);
