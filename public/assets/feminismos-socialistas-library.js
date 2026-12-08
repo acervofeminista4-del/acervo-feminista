@@ -22,6 +22,27 @@
         "size": 3641778
       }
     ]
+  },
+  {
+    "key": "socialistas-genero-patriarcado-violencia",
+    "title": "Gênero, patriarcado, violência",
+    "author": "Heleieth Saffioti",
+    "year": 2015,
+    "language": "Português",
+    "description": "2ª edição, São Paulo, 2015. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/genero-patriarcado-violencia.png",
+    "coverAlt": "Capa original de Gênero, patriarcado, violência — Heleieth Saffioti",
+    "coverAspect": "593/893",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/genero-patriarcado-violencia.pdf",
+        "size": 4354886
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
