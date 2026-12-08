@@ -172,3 +172,17 @@ assert.equal(uploadedResult.subtitles,uploadedNubia.subtitles);assert.equal(uplo
 assert.equal(cardContext.card(uploadedResult,0).attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem);align-self:flex-start');
 const unrelatedUpload={...uploadedNubia,key:'another-upload'};api.setCloud([unrelatedUpload]);assert.equal(api.read().find(x=>x.key===unrelatedUpload.key),unrelatedUpload);
 console.log('PASS real uploaded Núbia record: stable key applies supplied poster and 16:9 without changing MP4, category or source; another upload is untouched.');
+
+
+// Cover applies to uploaded media as well as external videos, never replacing playback.
+for(const title of ['Trabalhadoras Metalúrgicas','Trabalhadoras Metalurgicas']){
+ const original={key:'metalurgicas-test',title,category:'Filmes & Documentários',url:'/api/media?p=media%2Fpublic%2Fdocumentario.mp4',poster:'/old.jpg',subtitles:[{lang:'pt',src:'/keep.vtt'}]};
+ api.setCloud([original]);const found=api.read().find(x=>x.key===original.key);
+ assert.equal(found.poster,'/assets/audiovisual/trabalhadoras-metalurgicas.png');assert.equal(found.posterFit,'contain');
+ assert.equal(found.url,original.url);assert.equal(found.category,original.category);assert.equal(found.subtitles,original.subtitles);assert.equal(original.poster,'/old.jpg');
+ const card=cardContext.card(found,0);assert.equal(card.children[0].attrs.style,'object-fit:contain;background:#000');
+}
+const unrelatedMetal={key:'other-metal',title:'Outra produção sobre trabalhadoras metalúrgicas',url:'/other.mp4',poster:'/keep.jpg'};api.setCloud([unrelatedMetal]);assert.equal(api.read().find(x=>x.key===unrelatedMetal.key),unrelatedMetal);
+const metalArtwork=fs.readFileSync(root+'/public/assets/audiovisual/trabalhadoras-metalurgicas.png');
+assert.equal(metalArtwork.readUInt32BE(16),190);assert.equal(metalArtwork.readUInt32BE(20),281);
+console.log('PASS Trabalhadoras Metalúrgicas: exact title, supplied complete cover, uploaded MP4/category/subtitles preserved, unrelated productions untouched.');
