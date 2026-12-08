@@ -177,6 +177,18 @@
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/anarchy-of-colored-girls.pdf', size: 119322 }]
+  }, {
+    key: 'negros-mulheres-raca-classe',
+    title: 'Mulheres, raça e classe',
+    author: 'Angela Davis',
+    year: 2016,
+    language: 'Português',
+    translator: 'Heci Regina Candiani',
+    description: 'Boitempo, 1ª edição, 2016. Capa original de Ronaldo Alves, presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/mulheres-raca-e-classe.png',
+    coverAlt: 'Capa original de Mulheres, raça e classe — Angela Davis',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/mulheres-raca-e-classe.pdf', size: 3971050 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {

@@ -215,7 +215,7 @@ console.log(`PASS Drive folder: accessible responsive embed and fallback link, s
 // Exercise the actual new collection and its PDF/cover through the real renderer.
 vm.runInContext(fs.readFileSync('public/assets/feminismos-negros-library.js','utf8'),context);
 const negros=context.window.acervoFeminismosNegros;
-assert.equal(negros.books.length,15);
+assert.equal(negros.books.length,16);
 const carneiro=negros.books[0];
 assert.equal(carneiro.author,'Sueli Carneiro');
 assert.equal(fs.statSync('public'+carneiro.files[0].src).size,73008);
@@ -226,7 +226,7 @@ assert.equal(carneiro.year,undefined); // PDF creation date is not a publication
 const managedCarneiro={...carneiro,key:'preserved-key',cover:'/old.png',tags:['Original'],files:[{format:'epub',src:'/existing.epub'},{format:'pdf',src:'/old.pdf'}]};
 const before=JSON.stringify(managedCarneiro);
 const mergedCarneiro=negros.merge([managedCarneiro]);
-assert.equal(mergedCarneiro.length,15);
+assert.equal(mergedCarneiro.length,16);
 assert.equal(mergedCarneiro[0].key,'preserved-key');
 assert.equal(mergedCarneiro[0].files[0].src,'/existing.epub');
 assert.ok(mergedCarneiro[0].tags.includes('Original'));
@@ -235,7 +235,7 @@ context.fetch=async url=>url.includes('transfeminismos-data')?({ok:true,json:asy
 vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
 nodes['lib-q'].value='';nodes['lib-lang'].value='';nodes['lib-format'].value='';
 nodes['lib-negros-folder'].onclick();
-assert.equal(nodes['lib-grid'].children.length,15);
+assert.equal(nodes['lib-grid'].children.length,16);
 assert.equal(nodes['lib-folder-title'].textContent,negros.name);
 assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'true');
 let newCard=nodes['lib-grid'].children[0].children[0];
@@ -253,15 +253,15 @@ nodes['lib-format'].value='pdf';nodes['lib-lang'].value='en';nodes['lib-negros-f
 assert.equal(nodes['lib-grid'].children.length,7);
 assert.equal(nodes['lib-grid'].children[0].children[0].children[0].children[1].src,negros.books[1].cover);
 nodes['lib-lang'].value='pt';nodes['lib-negros-folder'].onclick();
-assert.equal(nodes['lib-grid'].children.length,8);
+assert.equal(nodes['lib-grid'].children.length,9);
 assert.equal(nodes['lib-grid'].children[0].children[0].children[0].children[1].src,carneiro.cover);
 nodes['lib-lang'].value='';nodes['lib-all'].onclick();
-assert.equal(nodes['lib-grid'].children.length,36);
+assert.equal(nodes['lib-grid'].children.length,37);
 assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'false');
 for(const page of generatedPages){
  const markup=fs.readFileSync(page,'utf8');
  assert.ok(markup.includes('id="lib-negros-folder"'),page);
- assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=16'),page);
+ assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=17'),page);
 }
 console.log('PASS Sueli Carneiro: supplied PDF, original article first page, immutable deduplication, folder/search/format/language filters, API-offline fallback and all generated pages.');
 
@@ -517,3 +517,21 @@ for(const query of ['Saidiya Hartman','The Anarchy of Colored Girls','Riotous Ma
  assert.equal(card.children[1].children.at(-1).children[0].href,hartman.files[0].src);
 }
 console.log('PASS Hartman: original title page, supplied PDF, confirmed metadata and folder/search/filters.');
+
+// Original Angela Davis cover and unchanged supplied PDF.
+const davis=negros.books.find(book=>book.key==='negros-mulheres-raca-classe');
+assert.equal(davis.author,'Angela Davis');
+assert.equal(davis.year,2016);
+assert.equal(davis.translator,'Heci Regina Candiani');
+assert.equal(fs.statSync('public'+davis.files[0].src).size,3971050);
+assert.equal(fs.readFileSync('public'+davis.files[0].src).subarray(0,5).toString(),'%PDF-');
+assert.equal(fs.readFileSync('public'+davis.cover).subarray(1,4).toString(),'PNG');
+nodes['lib-lang'].value='pt';nodes['lib-format'].value='pdf';
+for(const query of ['Angela Davis','Mulheres, raça e classe']){
+ nodes['lib-q'].value=query;nodes['lib-negros-folder'].onclick();
+ assert.equal(nodes['lib-grid'].children.length,1);
+ const card=nodes['lib-grid'].children[0].children[0];
+ assert.equal(card.children[0].children[1].src,davis.cover);
+ assert.equal(card.children[1].children.at(-1).children[0].href,davis.files[0].src);
+}
+console.log('PASS Angela Davis: original cover, supplied PDF, edition/translator metadata and folder/search/filters.');
