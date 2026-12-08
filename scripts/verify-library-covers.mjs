@@ -257,7 +257,7 @@ assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'false');
 for(const page of generatedPages){
  const markup=fs.readFileSync(page,'utf8');
  assert.ok(markup.includes('id="lib-negros-folder"'),page);
- assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=23'),page);
+ assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=24'),page);
 }
 console.log('PASS Sueli Carneiro: supplied PDF, original article first page, immutable deduplication, folder/search/format/language filters, API-offline fallback and all generated pages.');
 
@@ -592,18 +592,22 @@ assert.equal(negros.name,'Feminismos Negros: História, Perspectiva e Crítica')
 for(const book of negros.books)assert.ok(book.tags.includes(negros.name));
 for(const page of generatedPages)assert.ok(fs.readFileSync(page,'utf8').includes('>📁 Feminismos Negros: História, Perspectiva e Crítica</button>'));
 
-// Cover backgrounds are preserved; only the requested bell hooks cover opts into fill sizing.
+// Only the four requested covers fill the frame; all others retain contain sizing.
+const fillKeys=new Set(['negros-e-eu-nao-sou-uma-mulher','negros-interseccionalidade','negros-pensamento-feminista-negro','negros-irma-outsider']);
+assert.equal(negros.books.filter(book=>book.coverFit==='cover').length,fillKeys.size);
 const expectedNegrosBackgrounds={"/assets/library-covers/feminismos-negros/afterlife-reproductive-slavery.png": "#efefef", "/assets/library-covers/feminismos-negros/anarchy-of-colored-girls.png": "#ffffff", "/assets/library-covers/feminismos-negros/black-feminism-reimagined.png": "#baacba", "/assets/library-covers/feminismos-negros/claudia-jones.png": "#ffffff", "/assets/library-covers/feminismos-negros/combahee-river-collective-statement.png": "#ffffff", "/assets/library-covers/feminismos-negros/convergences.png": "#ffffff", "/assets/library-covers/feminismos-negros/e-eu-nao-sou-uma-mulher-v2.png": "#ffffff", "/assets/library-covers/feminismos-negros/enegrecer-o-feminismo.png": "#ffffff", "/assets/library-covers/feminismos-negros/how-we-get-free.png": "#fcf5db", "/assets/library-covers/feminismos-negros/interseccionalidade.png": "#243581", "/assets/library-covers/feminismos-negros/irma-outsider.png": "#231f3c", "/assets/library-covers/feminismos-negros/manifesto-combahee-river-pt.png": "#ffffff", "/assets/library-covers/feminismos-negros/misogynoir-transformed.png": "#e9ce1b", "/assets/library-covers/feminismos-negros/mulheres-raca-e-classe.png": "#000000", "/assets/library-covers/feminismos-negros/o-que-e-um-nome.png": "#ffffff", "/assets/library-covers/feminismos-negros/pensamento-feminista-negro.png": "#bebcc5", "/assets/library-covers/feminismos-negros/sojourning-for-freedom.png": "#432614", "/assets/library-covers/feminismos-negros/um-fim-a-negligencia.png": "#ffffff", "/assets/library-covers/feminismos-negros/white-womanhood.png": "#ffffff"};
 for(const book of negros.books){
  assert.equal(book.coverBackground,expectedNegrosBackgrounds[book.cover]);
  const combined=negros.merge([{...book,key:'managed-'+book.key,coverBackground:'#123456',files:[{format:'epub',src:'/keep.epub'}]}]);
  assert.equal(combined[0].coverBackground,book.coverBackground);
+ assert.equal(book.coverFit,fillKeys.has(book.key)?'cover':undefined);
+ assert.equal(negros.merge([{...book,coverFit:undefined}])[0].coverFit,book.coverFit);
  assert.equal(combined[0].files[0].src,'/keep.epub');
  nodes['lib-q'].value=book.title;nodes['lib-lang'].value='';nodes['lib-format'].value='';nodes['lib-negros-folder'].onclick();
  const card=nodes['lib-grid'].children[0].children[0];
  assert.equal(card.children[0].attrs.style,'background-color:'+book.coverBackground);
  assert.equal(card.children[0].children[1].src,book.cover);
- assert.equal(card.children[0].children[1].attrs.style,book.key===hooks.key?'object-fit:cover':undefined);
+ assert.equal(card.children[0].children[1].attrs.style,fillKeys.has(book.key)?'object-fit:cover':undefined);
 }
 assert.match(html,/object-fit:contain;object-position:center/);
-console.log('PASS all 19 collection covers: individual border colors in real renderer and managed merges, backgrounds/PDFs preserved, fill sizing limited to bell hooks.');
+console.log('PASS all 19 collection covers: individual border colors in real renderer and managed merges, backgrounds/PDFs preserved, fill sizing limited to the four requested works.');
