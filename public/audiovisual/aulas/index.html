@@ -2934,7 +2934,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  function withAmandaPoster(item) {
   const title = String(item.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   if (!/^o movimento lgbt e o fim da familia amanda palha(?: seminario)?$/.test(title)) return item;
-  return { ...item, poster: '/assets/audiovisual/amanda-palha-fim-da-familia.png', posterAlt: 'Amanda Palha — Pelo fim da família', posterFit: 'contain' };
+  return { ...item, poster: '/assets/audiovisual/amanda-palha-fim-da-familia-vertical.png', posterAlt: 'Amanda Palha — Pelo fim da família, capa vertical' };
 }
  const notMoolaade=item=>!(/moolaad[eé]/i.test((item.title||'')+' '+(item.url||'')));
  function read(){
@@ -3053,7 +3053,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   const add=el('button','nf-btn nf-btn-ghost');add.type='button';add.append(icon('fa-solid fa-plus'),document.createTextNode('Adicionar produção'));add.addEventListener('click',()=>openManage());
   actions.append(watch,add);content.append(kicker,title,meta);if(item.description)content.append(el('p','nf-desc',item.description));content.append(actions);box.append(content)}
  function makeCard(item,storedIndex){const card=el('div','nf-card');card.tabIndex=0;card.setAttribute('role','button');const verb=catOf(item)==='Áudios'?'Ouvir ':catOf(item)==='Galeria de imagens'?'Ver galeria ':'Assistir ';card.setAttribute('aria-label',verb+(item.title||'produção')+(item.year?', '+item.year:''));
-  if(item.poster){const img=document.createElement('img');img.src=item.poster;img.alt='';img.loading='lazy';if(item.posterFit==='contain')img.setAttribute('style','object-fit:contain;background:#000');card.append(img)}else{const fb=el('div','nf-card-fallback');fb.append(icon(CAT_ICON[catOf(item)]||'fa-solid fa-film'),el('strong',null,item.title||'Sem título'));card.append(fb)}
+  if(item.poster){const img=document.createElement('img');img.src=item.poster;img.alt='';img.loading='lazy';card.append(img)}else{const fb=el('div','nf-card-fallback');fb.append(icon(CAT_ICON[catOf(item)]||'fa-solid fa-film'),el('strong',null,item.title||'Sem título'));card.append(fb)}
   const ov=el('div','nf-card-overlay');const st=el('span');st.append(icon('fa-solid fa-circle-play'),document.createTextNode(verb.trim()));ov.append(el('strong',null,item.title||''),st);card.append(ov);
   const activate=()=>playAndFocus(item);card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activate()}});
   if(storedIndex>0&&item.key){const rm=el('button','nf-remove');rm.type='button';rm.setAttribute('aria-label','Remover '+(item.title||'produção')+' da lista');rm.append(icon('fa-solid fa-trash'));rm.addEventListener('click',async e=>{e.stopPropagation();if(!item.key||!confirm('Remover esta produção do catálogo?'))return;rm.disabled=true;try{await window.acervoAdmin.deleteAudiovisual(item.key);cloudItems=cloudItems.filter(i=>i.key!==item.key);render()}catch(err){alert(err.message||'Não foi possível remover.');rm.disabled=false}});card.append(rm)}

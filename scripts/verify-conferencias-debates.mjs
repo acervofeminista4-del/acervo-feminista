@@ -133,7 +133,7 @@ console.log('PASS Seminário: all seven existing options preserved in both forms
 
 const amandaOriginal={entry_key:'av-amanda',title:'O movimento LGBT e o fim da família | AMANDA PALHA',section:'Seminário',metadata:{url:'https://example.invalid/amanda.mp4',poster:'/old.png',subtitles:[{lang:'pt',src:'/keep.vtt'}]}};
 const amandaMapped=context.mapAudiovisual(amandaOriginal);
-assert.equal(amandaMapped.poster,'/assets/audiovisual/amanda-palha-fim-da-familia.png');
+assert.equal(amandaMapped.poster,'/assets/audiovisual/amanda-palha-fim-da-familia-vertical.png');
 assert.equal(amandaMapped.category,'Seminário');assert.equal(amandaMapped.url,amandaOriginal.metadata.url);
 assert.equal(amandaMapped.subtitles,amandaOriginal.metadata.subtitles);assert.equal(amandaOriginal.metadata.poster,'/old.png');
 console.log('PASS Amanda Palha server mapping: supplied poster visible to public/admin without altering stored record, category, video or subtitles.');
