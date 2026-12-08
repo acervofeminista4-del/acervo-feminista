@@ -1479,6 +1479,7 @@ body input::placeholder, body textarea::placeholder { font-family: "Times New Ro
    <button type="button" id="lib-liberal-folder" class="rounded-xl border px-4 py-2" aria-pressed="false">📁 Feminismos Liberais: Críticas a corrente, Perspectivas e História</button>
    <button type="button" id="lib-trans-folder" class="rounded-xl border px-4 py-2" aria-pressed="false">📁 Transfeminismos: História, Perspectiva e Crítica</button>
    <button type="button" id="lib-negros-folder" class="rounded-xl border px-4 py-2" aria-pressed="false">📁 Feminismos Negros: História, Perspectiva e Crítica</button>
+   <button type="button" id="lib-socialistas-folder" class="rounded-xl border px-4 py-2" aria-pressed="false">📁 Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica</button>
   </nav>
   <h3 id="lib-folder-title" hidden class="font-bold mb-4">Feminismos Liberais: Críticas a corrente, Perspectivas e História</h3>
   <ul id="lib-grid" class="lib-grid" aria-label="Obras da biblioteca"></ul>
@@ -3141,6 +3142,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
 <script src="/assets/library-collection.js?v=8"></script>
 <script src="/assets/transfeminismos-library.js?v=5"></script>
 <script src="/assets/feminismos-negros-library.js?v=24"></script>
+<script src="/assets/feminismos-socialistas-library.js?v=1"></script>
 <script id="acervo-library-a11y">
 (function(){
  const $=id=>document.getElementById(id);
@@ -3172,7 +3174,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(!items.length){const li=el('li','text-sm text-muted','A biblioteca está sendo montada. As primeiras obras aparecem aqui assim que forem publicadas pela área administrativa.');grid.append(li);return}
   if(!list.length){grid.append(el('li','text-sm text-muted','Nenhuma obra encontrada com esses filtros.'));return}
   list.forEach(it=>{const li=el('li');const card=el('article','lib-card');card.setAttribute('aria-labelledby','lib-t-'+it.key);
-   const cover=el('div','lib-cover');if(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(it.coverBackground||''))cover.setAttribute('style','background-color:'+it.coverBackground);if(it.cover){const img=document.createElement('img');img.src=it.cover;img.alt=it.coverAlt||('Capa de '+it.title);img.loading='lazy';if(it.coverFit==='cover')img.setAttribute('style','object-fit:cover');if(['right center','center top'].includes(it.coverPosition))img.setAttribute('style','object-fit:cover;object-position:'+it.coverPosition);const backdrop=document.createElement('img');backdrop.src=it.cover;backdrop.alt='';backdrop.className='lib-cover-backdrop';backdrop.loading='lazy';backdrop.setAttribute('aria-hidden','true');cover.append(backdrop,img)}else{const i=el('i','fa-solid fa-book');i.setAttribute('aria-hidden','true');cover.append(i)}
+   const cover=el('div','lib-cover');if(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(it.coverBackground||''))cover.setAttribute('style','background-color:'+it.coverBackground);if(/^\d{1,4}\/\d{1,4}$/.test(it.coverAspect||''))cover.setAttribute('style','aspect-ratio:'+it.coverAspect);if(it.cover){const img=document.createElement('img');img.src=it.cover;img.alt=it.coverAlt||('Capa de '+it.title);img.loading='lazy';if(it.coverFit==='cover')img.setAttribute('style','object-fit:cover');if(['right center','center top'].includes(it.coverPosition))img.setAttribute('style','object-fit:cover;object-position:'+it.coverPosition);const backdrop=document.createElement('img');backdrop.src=it.cover;backdrop.alt='';backdrop.className='lib-cover-backdrop';backdrop.loading='lazy';backdrop.setAttribute('aria-hidden','true');cover.append(backdrop,img)}else{const i=el('i','fa-solid fa-book');i.setAttribute('aria-hidden','true');cover.append(i)}
    const body=el('div','lib-body');if(it.tags&&it.tags[0])body.append(el('p','lib-coll',it.tags[0]));const h=el('h3',null,it.title);h.id='lib-t-'+it.key;body.append(h);
    const meta=[it.author,it.year,it.language,it.translator?'trad. '+it.translator:''].filter(Boolean).join(' · ');if(meta)body.append(el('p','lib-meta',meta));
    if(it.description)body.append(el('p','lib-desc',it.description));
@@ -3180,13 +3182,15 @@ summary: "Entrada submetida ao repositório enciclopédico."
    body.append(dl);card.append(cover,body);li.append(card);grid.append(li)})}
  window.__libSetLang=code=>{const s=$('lib-lang');if(!s)return;if(![...s.options].some(o=>o.value===code)){const o=document.createElement('option');o.value=code;o.textContent=LANG_NAMES[code]||code;s.append(o)}s.value=code;render()};
  document.addEventListener('DOMContentLoaded',()=>{
-  function openFolder(open){folderOpen=open;$('lib-all').setAttribute('aria-pressed',String(!open));$('lib-liberal-folder').setAttribute('aria-pressed',String(open===window.acervoLibraryCollection.name));$('lib-trans-folder').setAttribute('aria-pressed',String(open===window.acervoTransfeminismos.name));$('lib-negros-folder').setAttribute('aria-pressed',String(open===window.acervoFeminismosNegros.name));$('lib-folder-title').hidden=!open;$('lib-folder-title').textContent=open||'';render()}
+  function openFolder(open){folderOpen=open;$('lib-all').setAttribute('aria-pressed',String(!open));$('lib-liberal-folder').setAttribute('aria-pressed',String(open===window.acervoLibraryCollection.name));$('lib-trans-folder').setAttribute('aria-pressed',String(open===window.acervoTransfeminismos.name));$('lib-negros-folder').setAttribute('aria-pressed',String(open===window.acervoFeminismosNegros.name));$('lib-socialistas-folder')?.setAttribute('aria-pressed',String(open===window.acervoFeminismosSocialistas?.name));$('lib-folder-title').hidden=!open;$('lib-folder-title').textContent=open||'';render()}
   $('lib-all').onclick=()=>openFolder(false);$('lib-liberal-folder').onclick=()=>openFolder(window.acervoLibraryCollection.name);$('lib-trans-folder').onclick=()=>openFolder(window.acervoTransfeminismos.name);$('lib-negros-folder').onclick=()=>openFolder(window.acervoFeminismosNegros.name);
+  if($('lib-socialistas-folder'))$('lib-socialistas-folder').onclick=()=>openFolder(window.acervoFeminismosSocialistas.name);
   ['lib-q','lib-format','lib-lang'].forEach(id=>$(id)?.addEventListener(id==='lib-q'?'input':'change',render));
   Promise.all([
    fetch('/api/public',{headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).catch(()=>null),
    fetch('/assets/transfeminismos-data.json?v=2').then(r=>{if(!r.ok)throw new Error('Coleção indisponível');return r.json()}).catch(()=>{return null})
   ]).then(([d,supplied])=>{items=window.acervoFeminismosNegros.merge(window.acervoTransfeminismos.merge((d&&Array.isArray(d.library)?d.library:[]).filter(x=>Array.isArray(x.files)&&x.files.length).map(window.acervoLibraryCollection.apply),supplied||[]));
+   if(window.acervoFeminismosSocialistas)items=window.acervoFeminismosSocialistas.merge(items);
    if(!supplied)$('lib-count').setAttribute('title','Não foi possível carregar a coleção de Transfeminismos. Recarregue para tentar novamente.');
    const s=$('lib-lang');[...new Set(items.map(x=>langCode(x.language)).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;s.append(o)});render()}).catch(()=>{$('lib-count').textContent='Biblioteca indisponível no momento.'})});
 })();
