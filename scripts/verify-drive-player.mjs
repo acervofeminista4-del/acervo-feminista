@@ -35,3 +35,12 @@ for(const dir of ['secao','categoria','audiovisual'])for(const name of fs.readdi
 }
 assert.equal(count,23);
 console.log('PASS Drive: supplied URL normalization, unsafe hosts/URLs rejected, provider regression, immutable Watermelon correction, iframe and fallback link, 23 generated routes.');
+
+
+const plex=c.detect('https://watch.plex.tv/movie/vessel-2014-3');assert.equal(plex.kind,'external');assert.equal(plex.provider,'Plex');
+for(const url of ['http://watch.plex.tv/movie/vessel-2014-3','https://watch.plex.tv.evil.invalid/movie/vessel-2014-3'])assert.equal(c.detect(url),null);
+const externalBranch=html.slice(html.indexOf("  else if(source.kind==='external'){"),html.indexOf("  else{const f=document.createElement('iframe');f.src=source.src;",html.indexOf("  else if(source.kind==='external'){")));
+const plexWrap=new Element();vm.runInNewContext(externalBranch.replace(/^\s*else if/,'if'),{source:plex,wrap:plexWrap,el:(tag,cls,text)=>Object.assign(new Element(),{tag,textContent:text})});
+const plexLink=plexWrap.children[0].children[2];assert.equal(plexLink.textContent,'Assistir no Plex');assert.equal(plexLink.target,'_blank');assert.equal(plexLink.rel,'noopener noreferrer');
+assert.match(plexWrap.children[0].children[1].textContent,/não foram confirmados/);
+console.log('PASS Plex: external-only player branch, safe link and explicit subtitle/region caveat.');
