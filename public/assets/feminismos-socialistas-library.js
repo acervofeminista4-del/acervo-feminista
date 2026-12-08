@@ -211,6 +211,28 @@
         "size": 2314799
       }
     ]
+  },
+  {
+    "key": "socialistas-logica-genero-comunizacion",
+    "title": "La lógica del género y la comunización",
+    "author": "Endnotes collective",
+    "year": 2018,
+    "language": "Español",
+    "translator": "JM—2&3Dorm",
+    "description": "Dossier, Excursos —2&3Dorm. Primeira edição, 2018, versão digital. Tradução e notas introdutórias de JM—2&3Dorm; créditos mencionam Maya González e Jeanne Neton como autoras dos textos. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/logica-genero-comunizacion.png",
+    "coverAlt": "Capa original de La lógica del género y la comunización — Endnotes collective",
+    "coverAspect": "596/915",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/logica-genero-comunizacion.pdf",
+        "size": 703251
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
