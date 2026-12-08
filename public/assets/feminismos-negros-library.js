@@ -95,6 +95,52 @@
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/um-fim-a-negligencia.pdf', size: 85848 }]
+  }, {
+    key: 'negros-e-eu-nao-sou-uma-mulher',
+    title: 'E eu não sou uma mulher? Mulheres negras e feminismo',
+    author: 'bell hooks',
+    year: 2019,
+    language: 'Português',
+    translator: 'Bhuvi Libanio',
+    description: 'Rosa dos Tempos, 1ª edição, 2019. Capa original presente no PDF enviado. Imagem de capa: Rosa Bell, mãe de bell hooks; © bell hooks.',
+    cover: '/assets/library-covers/feminismos-negros/e-eu-nao-sou-uma-mulher.png',
+    coverAlt: 'Capa original de E eu não sou uma mulher? Mulheres negras e feminismo — bell hooks',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/e-eu-nao-sou-uma-mulher.pdf', size: 1571529 }]
+  }, {
+    key: 'negros-how-we-get-free',
+    title: 'How We Get Free: Black Feminism and the Combahee River Collective',
+    author: 'Keeanga-Yamahtta Taylor (org.)',
+    year: 2017,
+    language: 'English',
+    description: 'Haymarket Books, 2017. Organização e introdução de Keeanga-Yamahtta Taylor. Capa original de Abby Weintraub, presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/how-we-get-free.png',
+    coverAlt: 'Capa original de How We Get Free: Black Feminism and the Combahee River Collective — Keeanga-Yamahtta Taylor (org.)',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/how-we-get-free.pdf', size: 975618 }]
+  }, {
+    key: 'negros-interseccionalidade',
+    title: 'Interseccionalidade',
+    author: 'Carla Akotirene',
+    year: 2019,
+    language: 'Português',
+    description: 'Sueli Carneiro / Pólen, 2019. Coleção Feminismos Plurais, coordenada por Djamila Ribeiro. Capa original presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/interseccionalidade.png',
+    coverAlt: 'Capa original de Interseccionalidade — Carla Akotirene',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/interseccionalidade.pdf', size: 1245914 }]
+  }, {
+    key: 'negros-irma-outsider',
+    title: 'Irmã outsider: ensaios e conferências',
+    author: 'Audre Lorde',
+    year: 2019,
+    language: 'Português',
+    translator: 'Stephanie Borges',
+    description: 'Autêntica Editora, 1ª edição, 2019. Capa original de Diogo Droschi sobre imagem de Jack Mitchell/Getty Images, presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/irma-outsider.png',
+    coverAlt: 'Capa original de Irmã outsider: ensaios e conferências — Audre Lorde',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/irma-outsider.pdf', size: 1760461 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {

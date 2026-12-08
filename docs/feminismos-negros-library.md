@@ -37,3 +37,19 @@ Artigo de Patricia Hill Collins em *cadernos pagu* (51), 2017, e175118. Traduç�
 ## Um fim à negligência em relação aos problemas da mulher negra!
 
 Claudia Jones, *Estudos Feministas*, 25(3), 2017, p. 1001–1016. Tradução de Edilza Sotero e Keisha-Khan Y. Perry, confirmada na última página; ensaio original de 1949. A primeira página original foi renderizada integralmente como imagem do cartão, sem recriação ou cortes, no mesmo `object-fit: contain` das demais obras. PDF de 16 páginas preservado byte a byte (85.848 bytes, SHA-256 `990ffdaa0f09ebdc04809f628ced5fbdf5e83b0ace14a5890c0974ea9a723fea`). Versão portuguesa cadastrada separadamente da inglesa, ambas mantidas na pasta, busca e filtros.
+
+## E eu não sou uma mulher? Mulheres negras e feminismo
+
+bell hooks, tradução de Bhuvi Libanio, Rosa dos Tempos, 1ª edição, 2019. Dados conferidos nos créditos e ficha catalográfica do PDF enviado. Capa original renderizada integralmente da primeira página, sem recriação nem cortes, no mesmo `object-fit: contain` das outras obras. Crédito da imagem de capa: Rosa Bell, mãe de bell hooks; © bell hooks. PDF preservado byte a byte: 286 páginas, 1.571.529 bytes, SHA-256 `3947e35ad3f5d4a59fdb36b125adbf240d1ab7609c034a04c08c81a3ad684713`. Integra pasta, busca e filtros Português/PDF.
+
+## How We Get Free: Black Feminism and the Combahee River Collective
+
+Organização e introdução de Keeanga-Yamahtta Taylor, Haymarket Books, 2017. Dados conferidos na folha de rosto e créditos do PDF enviado. Capa original de Abby Weintraub, renderizada integralmente da primeira página, sem recriação nem cortes, usando o mesmo `object-fit: contain` das demais obras. PDF preservado byte a byte: 154 páginas, 975.618 bytes, SHA-256 `fa7e9f9f9b8fa1458db99006ab72e482643e2aa3c45b41da2cd803a2b86bdaaf`. Integra pasta, busca e filtros English/PDF, como obra distinta da declaração do Combahee River Collective.
+
+## Interseccionalidade
+
+Carla Akotirene, Sueli Carneiro / Pólen, 2019, coleção Feminismos Plurais coordenada por Djamila Ribeiro. Ano retirado da ficha catalográfica (2019), não do copyright geral (2018). Capa original da primeira página renderizada integralmente, sem recriação nem recorte, usando `object-fit: contain`. PDF preservado byte a byte: 113 páginas, 1.245.914 bytes, SHA-256 `80209510ba667dc4cf3be0e1da8427c735c258031fbbd364c7e1b672f48b36fc`. Integra pasta, busca e filtros Português/PDF.
+
+## Irmã outsider: ensaios e conferências
+
+Audre Lorde, tradução de Stephanie Borges, Autêntica Editora, 1ª edição, 2019. Dados confirmados nos créditos e ficha catalográfica do PDF enviado. Capa original de Diogo Droschi sobre imagem de Jack Mitchell/Getty Images, renderizada integralmente da primeira página, sem recriação nem cortes, usando o mesmo `object-fit: contain` das outras obras. PDF preservado byte a byte: 244 páginas, 1.760.461 bytes, SHA-256 `28c6ba503598cf62e8d1e24b10e2ee3e2b7e3386babe1d441e84a7ab28398405`. Integra pasta, busca e filtros Português/PDF.
