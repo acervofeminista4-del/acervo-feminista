@@ -165,6 +165,18 @@
     coverAlt: 'Capa original de Misogynoir Transformed: Black Women’s Digital Resistance — Moya Bailey',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/misogynoir-transformed.pdf', size: 2205202 }]
+  }, {
+    key: 'negros-anarchy-colored-girls',
+    title: 'The Anarchy of Colored Girls Assembled in a Riotous Manner',
+    author: 'Saidiya Hartman',
+    year: 2018,
+    language: 'English',
+    description: 'Ensaio de julho de 2018, publicado em South Atlantic Quarterly, 117(3), p. 465–490. Arquivo da The Anarchist Library. Folha de rosto original do PDF usada como imagem do cartão.',
+    cover: '/assets/library-covers/feminismos-negros/anarchy-of-colored-girls.png',
+    coverAlt: 'Folha de rosto original de The Anarchy of Colored Girls Assembled in a Riotous Manner — Saidiya Hartman',
+    coverBackground: '#ffffff',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/anarchy-of-colored-girls.pdf', size: 119322 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
