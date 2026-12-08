@@ -106,6 +106,27 @@
         "size": 2523132
       }
     ]
+  },
+  {
+    "key": "socialistas-revolutionary-feminism",
+    "title": "Revolutionary Feminism — Communist Interventions, Volume III",
+    "author": "Communist Research Cluster",
+    "year": 2016,
+    "language": "English",
+    "description": "Communist Interventions, Volume III, 2016. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/revolutionary-feminism.png",
+    "coverAlt": "Capa original de Revolutionary Feminism — Communist Interventions, Volume III, Communist Research Cluster",
+    "coverAspect": "918/1188",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/revolutionary-feminism.pdf",
+        "size": 1776084
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
