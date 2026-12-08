@@ -4,7 +4,7 @@ Coleção local iniciada com o PDF enviado **Coletânea Marxismo & Emancipação
 
 PDF preservado byte a byte: 3.641.778 bytes, SHA-256 `55507ca921e25bda2707d461f88264ce303072b4717b90bf634e7c4ed8028274`. A primeira página foi renderizada integralmente em PNG (893 × 1263), sem recriação nem recorte. O cartão adota essa mesma proporção por `coverAspect`, sem faixas adicionais, cortes ou distorção. Margens da própria página são preservadas.
 
-Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os quinze PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
+Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os dezesseis PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
 
 Verificações: `node scripts/verify-socialistas.mjs`, `node scripts/verify-library-covers.mjs`, `node scripts/verify-transfeminismos.mjs`, `npm run build:seo`.
 
@@ -65,3 +65,7 @@ Silvia Federici, tradução de Heci Regina Candiani, Boitempo, 1ª edição, Sã
 ## On Sexuality as Work
 
 Silvia Federici, ensaio de 1975 conforme primeira página, identificado como capítulo 5; ano do texto, não data presumida desta edição digital. PDF de sete páginas preservado byte a byte (SHA-256 `c24a0c98cb2b1767afafe659c9a2f340bb8eb395e9f17ac72bd10d05f313d051`). Sem capa editorial separada: primeira página original renderizada integralmente como imagem do cartão, com quadro na mesma proporção, sem cortes nem faixas extras. Integra pasta, busca e filtros English/PDF; distinto de Mulheres e caça às bruxas.
+
+## Reprodução social em disputa: um debate entre autonomistas e marxistas
+
+Paula Varela, Revista Marx e o Marxismo, v. 11, n. 21, jul./dez. 2023; tradução de Camila Carduz Rocha e María Josefina Mastropaolo. Créditos e data conferidos na primeira página; original espanhol de 2020, ano do registro corresponde à tradução portuguesa. PDF de 19 páginas preservado byte a byte (SHA-256 `6407edb9d4d9e00153ce8c4a203b01f40dfa4629e9984ba61641e7109c832e64`). Primeira página original integral como imagem do cartão, no quadro da mesma proporção, sem cortes nem faixas adicionais. Integra pasta, busca e filtros Português/PDF.

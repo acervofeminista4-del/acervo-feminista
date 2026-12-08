@@ -320,6 +320,28 @@
         "size": 379628
       }
     ]
+  },
+  {
+    "key": "socialistas-reproducao-social-em-disputa",
+    "title": "Reprodução social em disputa: um debate entre autonomistas e marxistas",
+    "author": "Paula Varela",
+    "year": 2023,
+    "language": "Português",
+    "translator": "Camila Carduz Rocha e María Josefina Mastropaolo",
+    "description": "Revista Marx e o Marxismo, v. 11, n. 21, jul./dez. 2023. Tradução de Camila Carduz Rocha e María Josefina Mastropaolo do artigo original em espanhol publicado em 2020. Imagem do cartão: primeira página original do artigo.",
+    "cover": "/assets/library-covers/feminismos-socialistas/reproducao-social-em-disputa.png",
+    "coverAlt": "Primeira página original de Reprodução social em disputa: um debate entre autonomistas e marxistas — Paula Varela",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/reproducao-social-em-disputa.pdf",
+        "size": 189417
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
