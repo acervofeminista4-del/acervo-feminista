@@ -94,3 +94,8 @@ A pedido da administradora, **Interseccionalidade**, **Pensamento feminista negr
 ### Centralização do título de An End to the Neglect
 
 A apresentação biográfica foi substituída no cartão pelo título original digitalizado na segunda página do PDF (índice 1). O recorte em pontos PDF `(53, 94, 354, 142)` foi renderizado em escala 3× e centralizado, sem redigitar nem deformar o texto, sobre uma imagem branca de 1200×1800. As margens simétricas preservam o título completo no quadro 2:3 da biblioteca. A imagem usa um novo nome (`claudia-jones-title.png`) para não reutilizar a versão antiga em cache. O PDF original permanece inalterado; nenhuma outra capa ou edição foi modificada.
+
+
+### Capa Color Collective Press enviada
+
+A pedido da administradora, o cartão de *An End to the Neglect of the Problems of the Negro Woman* passa a usar a capa enviada (351×569) sem modificar seus pixels. O quadro acompanha a proporção `351/569`, sem faixas acrescentadas, deformação ou recorte. A proporção também é aplicada ao combinar registros gerenciados; as demais capas e o PDF continuam inalterados. A referência do script da coleção foi versionada para evitar retenção da capa anterior em cache.

@@ -29,9 +29,10 @@
     title: 'An End to the Neglect of the Problems of the Negro Woman',
     author: 'Claudia Jones',
     language: 'English',
-    description: 'Texto digitalizado de Claudia Jones, com apresentação biográfica. A imagem do cartão centraliza o título original digitalizado na segunda página; PDF preservado.',
-    cover: '/assets/library-covers/feminismos-negros/claudia-jones-title.png',
-    coverAlt: 'Título original de An End to the Neglect of the Problems of the Negro Woman — Claudia Jones, centralizado na capa',
+    description: 'Texto digitalizado de Claudia Jones, com apresentação biográfica. Capa enviada pela administradora, exibida integralmente na proporção original; PDF preservado.',
+    cover: '/assets/library-covers/feminismos-negros/claudia-jones-color-collective.png',
+    coverAlt: 'Capa de An End to the Neglect of the Problems of the Negro Woman — Claudia Jones, Color Collective Press',
+    coverAspect: '351/569',
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/claudia-jones.pdf', size: 859817 }]
@@ -249,6 +250,7 @@
         const item = result[index];
         result[index] = { ...item, cover: book.cover, coverAlt: book.coverAlt, coverBackground: book.coverBackground,
           ...(book.coverFit ? { coverFit: book.coverFit } : {}),
+          ...(book.coverAspect ? { coverAspect: book.coverAspect } : {}),
           tags: [name, ...(item.tags || []).filter(tag => tag !== name)],
           files: [...(item.files || []).filter(file => file.format !== 'pdf'), ...book.files] };
       }
