@@ -81,3 +81,7 @@ Angela Davis, tradução de Heci Regina Candiani, Boitempo, 1ª edição, 2016. 
 ## White Womanhood
 
 **White Womanhood: Finding Oppositional Epistemologies and Community at the Intersection of Whiteness and Womanhood**, Hannah Joy Fischer, University of San Francisco, 2023. Tese de doutorado em Educação. Título e ano confirmados na folha de rosto; nome completo da autora na página inicial do repositório incluída no PDF. A imagem do cartão é a folha de rosto original da tese (segunda página do arquivo, depois da capa do repositório), renderizada integralmente, sem recriação ou recorte, usando `object-fit: contain` e fundo branco. PDF preservado byte a byte: 194 páginas, 981.618 bytes, SHA-256 `ebad143fd292cd508db2c1846474a2ec5a275b1988f630e8ba424492ac8b0ebd`. Integra pasta, busca e filtros English/PDF.
+
+## Fundos ajustados às capas
+
+Cada uma das 19 capas recebe `coverBackground` correspondente à mediana RGB dos pixels nas faixas de cinco pixels das quatro bordas da imagem. Folhas de rosto e capas com bordas brancas permanecem com fundo branco. O ajuste fica restrito a esta coleção; capas e PDFs permanecem intactos. O renderizador existente mantém `object-fit: contain`, centralizado, sem cortes ou distorção. A cor também é preservada ao combinar registros gerenciados.

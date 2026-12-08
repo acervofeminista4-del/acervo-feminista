@@ -21,6 +21,7 @@
     description: 'Duke University Press, 2019. Capa original presente no PDF enviado. Arte da capa: Toyin Ojih Odutola, The Uncertainty Principle (2014).',
     cover: '/assets/library-covers/feminismos-negros/black-feminism-reimagined.png',
     coverAlt: 'Capa original de Black Feminism Reimagined: After Intersectionality — Jennifer C. Nash',
+    coverBackground: '#baacba',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/black-feminism-reimagined.pdf', size: 1582761 }]
   }, {
@@ -56,6 +57,7 @@
     description: 'Boitempo, 1ª edição, 2019. Capa original de Flávia Bomfim, presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/pensamento-feminista-negro.png',
     coverAlt: 'Capa original de Pensamento feminista negro — Patricia Hill Collins',
+    coverBackground: '#bebcc5',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/pensamento-feminista-negro.pdf', size: 3738998 }]
   }, {
@@ -67,6 +69,7 @@
     description: 'SUNY Press, 2010. SUNY series in Gender Theory. Capa original do PDF enviado; escultura da capa de Sohail H. Shehada.',
     cover: '/assets/library-covers/feminismos-negros/convergences.png',
     coverAlt: 'Capa original de Convergences: Black Feminism and Continental Philosophy — Maria del Guadalupe Davidson, Kathryn T. Gines e Donna-Dale L. Marcano (orgs.)',
+    coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/convergences.pdf', size: 1426204 }]
   }, {
@@ -105,6 +108,7 @@
     description: 'Rosa dos Tempos, 1ª edição, 2019. Capa original presente no PDF enviado. Imagem de capa: Rosa Bell, mãe de bell hooks; © bell hooks.',
     cover: '/assets/library-covers/feminismos-negros/e-eu-nao-sou-uma-mulher.png',
     coverAlt: 'Capa original de E eu não sou uma mulher? Mulheres negras e feminismo — bell hooks',
+    coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/e-eu-nao-sou-uma-mulher.pdf', size: 1571529 }]
   }, {
@@ -116,6 +120,7 @@
     description: 'Haymarket Books, 2017. Organização e introdução de Keeanga-Yamahtta Taylor. Capa original de Abby Weintraub, presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/how-we-get-free.png',
     coverAlt: 'Capa original de How We Get Free: Black Feminism and the Combahee River Collective — Keeanga-Yamahtta Taylor (org.)',
+    coverBackground: '#fcf5db',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/how-we-get-free.pdf', size: 975618 }]
   }, {
@@ -127,6 +132,7 @@
     description: 'Sueli Carneiro / Pólen, 2019. Coleção Feminismos Plurais, coordenada por Djamila Ribeiro. Capa original presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/interseccionalidade.png',
     coverAlt: 'Capa original de Interseccionalidade — Carla Akotirene',
+    coverBackground: '#243581',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/interseccionalidade.pdf', size: 1245914 }]
   }, {
@@ -139,6 +145,7 @@
     description: 'Autêntica Editora, 1ª edição, 2019. Capa original de Diogo Droschi sobre imagem de Jack Mitchell/Getty Images, presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/irma-outsider.png',
     coverAlt: 'Capa original de Irmã outsider: ensaios e conferências — Audre Lorde',
+    coverBackground: '#231f3c',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/irma-outsider.pdf', size: 1760461 }]
   }, {
@@ -163,6 +170,7 @@
     description: 'New York University Press, 2021. Capa original presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/misogynoir-transformed.png',
     coverAlt: 'Capa original de Misogynoir Transformed: Black Women’s Digital Resistance — Moya Bailey',
+    coverBackground: '#e9ce1b',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/misogynoir-transformed.pdf', size: 2205202 }]
   }, {
@@ -187,6 +195,7 @@
     description: 'Boitempo, 1ª edição, 2016. Capa original de Ronaldo Alves, presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/mulheres-raca-e-classe.png',
     coverAlt: 'Capa original de Mulheres, raça e classe — Angela Davis',
+    coverBackground: '#000000',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/mulheres-raca-e-classe.pdf', size: 3971050 }]
   }, {
@@ -198,6 +207,7 @@
     description: 'Duke University Press, 2011. Capa original presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/sojourning-for-freedom.png',
     coverAlt: 'Capa original de Sojourning for Freedom — Erik S. McDuffie',
+    coverBackground: '#432614',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/sojourning-for-freedom.pdf', size: 2301710 }]
   }, {
@@ -209,6 +219,7 @@
     description: 'Duke University Press, 2019. Capa original presente no PDF enviado. Arte: Senga Nengudi, Performance Piece (1978); fotografia de Harmon Outlaw.',
     cover: '/assets/library-covers/feminismos-negros/afterlife-reproductive-slavery.png',
     coverAlt: 'Capa original de The Afterlife of Reproductive Slavery — Alys Eve Weinbaum',
+    coverBackground: '#efefef',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/afterlife-reproductive-slavery.pdf', size: 2855699 }]
   }, {
