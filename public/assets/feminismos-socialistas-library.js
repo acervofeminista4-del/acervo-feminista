@@ -64,6 +64,27 @@
         "size": 2439314
       }
     ]
+  },
+  {
+    "key": "socialistas-caliba-historia-na-fogueira-parte-1",
+    "title": "Calibã e a Bruxa de Silvia Federici, ou a História na fogueira — Parte 1",
+    "author": "Yann Kindo e Christophe Darmangeat",
+    "year": 2024,
+    "language": "Português",
+    "description": "Primeira parte da nota de leitura sobre o livro de Silvia Federici. Publicação em português na Crítica Desapiedada, 9 de janeiro de 2024, conforme referência da primeira página. Imagem do cartão: primeira página original do artigo.",
+    "cover": "/assets/library-covers/feminismos-socialistas/caliba-historia-na-fogueira-parte-1.png",
+    "coverAlt": "Primeira página original de Calibã e a Bruxa de Silvia Federici, ou a História na fogueira — Parte 1, Yann Kindo e Christophe Darmangeat",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/caliba-historia-na-fogueira-parte-1.pdf",
+        "size": 915362
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
