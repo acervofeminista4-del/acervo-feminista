@@ -4,7 +4,7 @@ Coleção local iniciada com o PDF enviado **Coletânea Marxismo & Emancipação
 
 PDF preservado byte a byte: 3.641.778 bytes, SHA-256 `55507ca921e25bda2707d461f88264ce303072b4717b90bf634e7c4ed8028274`. A primeira página foi renderizada integralmente em PNG (893 × 1263), sem recriação nem recorte. O cartão adota essa mesma proporção por `coverAspect`, sem faixas adicionais, cortes ou distorção. Margens da própria página são preservadas.
 
-Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os treze PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
+Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os quatorze PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
 
 Verificações: `node scripts/verify-socialistas.mjs`, `node scripts/verify-library-covers.mjs`, `node scripts/verify-transfeminismos.mjs`, `npm run build:seo`.
 
@@ -57,3 +57,7 @@ Cinzia Arruzza, Tithi Bhattacharya e Nancy Fraser, tradução de Heci Regina Can
 ## O Comunismo e a Família
 
 Alexandra Kollontai, texto de 1920, tradução de Carlos Henrique; fonte indicada: The Marxists Internet Archive. Dados confirmados na primeira página. O ano corresponde ao texto, não foi presumida data desta edição digital. PDF de 14 páginas preservado byte a byte (SHA-256 `f7f1ed2c6922085a5367d5c8e462e1582c6951128e3944733a5a7f39d4b0ee9e`). Primeira página original integral como imagem do cartão, com quadro da mesma proporção, sem cortes nem faixas adicionais; margens originais preservadas. Integra pasta, busca e filtros Português/PDF.
+
+## Mulheres e caça às bruxas: da Idade Média aos dias atuais
+
+Silvia Federici, tradução de Heci Regina Candiani, Boitempo, 1ª edição, São Paulo, setembro de 2019. Capa de Ronaldo Alves; imagens de Vânia Mignone. Dados confirmados na ficha catalográfica e créditos da página 128 do PDF. Arquivo de 143 páginas preservado byte a byte (SHA-256 `49b8a201ffa2beb3cc0ee355289997427da6ecf503d6d4929771d8626bfc921f`). Primeira página original integral como capa, no quadro da mesma proporção, sem cortes nem faixas adicionais. Integra pasta, busca e filtros Português/PDF.
