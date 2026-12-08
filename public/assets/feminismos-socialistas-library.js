@@ -127,18 +127,45 @@
         "size": 1776084
       }
     ]
+  },
+  {
+    "key": "socialistas-critica-feminismo-liberal",
+    "title": "Crítica ao feminismo liberal: valor-clivagem e marxismo feminista",
+    "author": "Taylisi Leite",
+    "year": 2020,
+    "language": "Português",
+    "description": "Editora Contracorrente, São Paulo, 2020. Autora: Taylisi de Souza Corrêa Leite. Capa de Maikon Nery, original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/critica-feminismo-liberal.png",
+    "coverAlt": "Capa original de Crítica ao feminismo liberal: valor-clivagem e marxismo feminista — Taylisi Leite",
+    "coverAspect": "918/1188",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica",
+      "Feminismos Liberais: Críticas a corrente, Perspectivas e História"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/critica-feminismo-liberal.pdf",
+        "size": 2998466
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
     const result = [...managed];
     for (const book of books) {
-      const index = result.findIndex(item => norm(item.title) === norm(book.title) && norm(item.author) === norm(book.author));
+      const index = result.findIndex(item => {
+        if (norm(item.title) === norm(book.title) && norm(item.author) === norm(book.author)) return true;
+        if (book.key !== 'socialistas-critica-feminismo-liberal') return false;
+        return ['critica ao feminismo liberal', norm(book.title)].includes(norm(item.title)) &&
+          ['taylisi leite', 'taylisi de souza correa leite'].includes(norm(item.author));
+      });
       if (index < 0) result.push(book);
       else {
         const item = result[index];
         result[index] = { ...item, cover: book.cover, coverAlt: book.coverAlt, coverAspect: book.coverAspect,
-          tags: [name, ...(item.tags || []).filter(tag => tag !== name)],
+          tags: [...new Set([...book.tags, ...(item.tags || [])])],
           files: [...(item.files || []).filter(file => file.format !== 'pdf'), ...book.files] };
       }
     }

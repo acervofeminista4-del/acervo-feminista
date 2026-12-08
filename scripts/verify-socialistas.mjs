@@ -5,13 +5,13 @@ import { createHash } from 'node:crypto';
 const context={window:{}};vm.createContext(context);
 for(const file of ['library-collection','transfeminismos-library','feminismos-negros-library','feminismos-socialistas-library'])vm.runInContext(fs.readFileSync('public/assets/'+file+'.js','utf8'),context);
 const {name,books,merge}=context.window.acervoFeminismosSocialistas;
-assert.equal(name,'Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica');assert.equal(books.length,6);
+assert.equal(name,'Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica');assert.equal(books.length,7);
 const book=books[0],pdf=fs.readFileSync('public'+book.files[0].src),cover=fs.readFileSync('public'+book.cover);
 assert.equal(createHash('sha256').update(pdf).digest('hex'),'55507ca921e25bda2707d461f88264ce303072b4717b90bf634e7c4ed8028274');
 assert.equal(pdf.length,book.files[0].size);assert.equal(book.year,2016);assert.equal(book.author,'Reagrupamento Revolucionário');
 assert.equal(book.coverAspect,cover.readUInt32BE(16)+'/'+cover.readUInt32BE(20));
 const managed={...book,key:'managed',cover:'/old.png',coverAspect:undefined,tags:['Original'],files:[{format:'epub',src:'/keep.epub'}]};
-const combined=merge([managed]);assert.equal(combined.length,6);assert.equal(combined[0].key,'managed');assert.equal(combined[0].coverAspect,book.coverAspect);assert.equal(combined[0].files[0].src,'/keep.epub');assert.ok(combined[0].tags.includes('Original'));assert.equal(managed.cover,'/old.png');
+const combined=merge([managed]);assert.equal(combined.length,7);assert.equal(combined[0].key,'managed');assert.equal(combined[0].coverAspect,book.coverAspect);assert.equal(combined[0].files[0].src,'/keep.epub');assert.ok(combined[0].tags.includes('Original'));assert.equal(managed.cover,'/old.png');
 class Element {
  constructor(){this.children=[];this.value='';this.attrs={};this.hidden=false;}
  append(...children){this.children.push(...children)}replaceChildren(...children){this.children=children}setAttribute(k,v){this.attrs[k]=v}addEventListener(){}
@@ -20,12 +20,12 @@ const nodes=Object.fromEntries(['lib-grid','lib-count','lib-q','lib-format','lib
 const callbacks=[];context.document={getElementById:id=>nodes[id],addEventListener:(event,cb)=>{if(event==='DOMContentLoaded')callbacks.push(cb)},createElement:()=>new Element(),createTextNode:text=>({textContent:text})};context.localStorage={getItem:()=>null};
 context.fetch=async()=>{throw new Error('offline')};
 const html=fs.readFileSync('public/index.html','utf8');vm.runInContext(html.match(/<script id="acervo-library-a11y">([\s\S]*?)<\/script>/)[1],context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
-nodes['lib-socialistas-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,6);assert.equal(nodes['lib-socialistas-folder'].attrs['aria-pressed'],'true');assert.equal(nodes['lib-folder-title'].textContent,name);
+nodes['lib-socialistas-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,7);assert.equal(nodes['lib-socialistas-folder'].attrs['aria-pressed'],'true');assert.equal(nodes['lib-folder-title'].textContent,name);
 const card=nodes['lib-grid'].children[0].children[0];assert.equal(card.children[0].attrs.style,'aspect-ratio:'+book.coverAspect);assert.equal(card.children[0].children[1].src,book.cover);assert.equal(card.children[1].children.at(-1).children[0].href,book.files[0].src);
 nodes['lib-q'].value='emancipação';nodes['lib-lang'].value='pt';nodes['lib-format'].value='pdf';nodes['lib-socialistas-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
 nodes['lib-q'].value='inexistente';nodes['lib-socialistas-folder'].onclick();assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-socialistas-folder'].attrs['aria-pressed'],'false');assert.ok(nodes['lib-grid'].children.length>1);
-for(const base of ['secao','categoria','audiovisual'])for(const dir of fs.readdirSync('public/'+base)){const p=`public/${base}/${dir}/index.html`;if(fs.existsSync(p)){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('id="lib-socialistas-folder"'));assert.ok(s.includes('/assets/feminismos-socialistas-library.js?v=6'));}}
+for(const base of ['secao','categoria','audiovisual'])for(const dir of fs.readdirSync('public/'+base)){const p=`public/${base}/${dir}/index.html`;if(fs.existsSync(p)){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('id="lib-socialistas-folder"'));assert.ok(s.includes('/assets/feminismos-socialistas-library.js?v=7'));}}
 console.log('PASS socialistas: original PDF hash, cover aspect, immutable deduplication, offline folder/search/language/format, downloads, all generated pages.');
 
 const saff=books.find(book=>book.key==='socialistas-genero-patriarcado-violencia');
@@ -93,3 +93,22 @@ for(const query of ['Revolutionary Feminism','Communist Research Cluster','Volum
  assert.equal(card.children[1].children.at(-1).children[0].href,revolutionary.files[0].src);
 }
 console.log('PASS Revolutionary Feminism: original PDF hash, complete cover aspect, volume/author/year and folder/search/English/PDF filters.');
+
+const critica=books.find(book=>book.key==='socialistas-critica-feminismo-liberal');
+assert.equal(critica.author,'Taylisi Leite');assert.equal(critica.year,2020);
+assert.equal(createHash('sha256').update(fs.readFileSync('public'+critica.files[0].src)).digest('hex'),'8ccbfc0da294af65b9f28fda9efdea26ca3c32b7a3a840f3da71d723874244c8');
+const criticaCover=fs.readFileSync('public'+critica.cover);assert.equal(critica.coverAspect,criticaCover.readUInt32BE(16)+'/'+criticaCover.readUInt32BE(20));
+for(const title of ['Crítica ao feminismo liberal',critica.title])for(const author of ['Taylisi Leite','Taylisi de Souza Corrêa Leite']){
+ const managed={key:'managed-critica',title,author,tags:['Original'],files:[{format:'epub',src:'/keep.epub'}]};
+ const result=merge([managed]);assert.equal(result.length,7);const entry=result.find(book=>book.key==='managed-critica');
+ assert.equal(entry.cover,critica.cover);assert.equal(entry.files[0].src,'/keep.epub');assert.ok(entry.tags.includes('Original'));assert.ok(entry.tags.includes(critica.tags[1]));assert.equal(managed.files.length,1);
+}
+assert.equal(merge([{title:'Crítica ao feminismo liberal',author:'Outra pessoa'}]).length,8);
+nodes['lib-lang'].value='pt';
+for(const query of ['Taylisi','valor-clivagem']){
+ nodes['lib-q'].value=query;nodes['lib-socialistas-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
+ const card=nodes['lib-grid'].children[0].children[0];
+ assert.equal(card.children[0].attrs.style,'aspect-ratio:'+critica.coverAspect);assert.equal(card.children[0].children[1].src,critica.cover);assert.equal(card.children[1].children.at(-1).children[0].href,critica.files[0].src);
+ nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
+}
+console.log('PASS Taylisi: original PDF hash, complete cover, short/full title-author deduplication, two folders and existing formats/tags preserved.');

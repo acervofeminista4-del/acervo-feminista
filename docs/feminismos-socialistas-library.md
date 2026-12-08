@@ -4,7 +4,7 @@ Coleção local iniciada com o PDF enviado **Coletânea Marxismo & Emancipação
 
 PDF preservado byte a byte: 3.641.778 bytes, SHA-256 `55507ca921e25bda2707d461f88264ce303072b4717b90bf634e7c4ed8028274`. A primeira página foi renderizada integralmente em PNG (893 × 1263), sem recriação nem recorte. O cartão adota essa mesma proporção por `coverAspect`, sem faixas adicionais, cortes ou distorção. Margens da própria página são preservadas.
 
-Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os seis PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
+Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os sete PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
 
 Verificações: `node scripts/verify-socialistas.mjs`, `node scripts/verify-library-covers.mjs`, `node scripts/verify-transfeminismos.mjs`, `npm run build:seo`.
 
@@ -29,3 +29,7 @@ Jules Joanne Gleeson e Elle O’Rourke (orgs.), Pluto Press, 2021; posfácio de 
 ## Revolutionary Feminism — Communist Interventions, Volume III
 
 Communist Research Cluster, 2016. Título, volume, autoria institucional e ano confirmados na primeira página original, usada integralmente como capa do cartão. PDF de 438 páginas preservado byte a byte (SHA-256 `9c4c4d861bdf38da56bb0429ee3fd3be4f0ff2a67697682505937eda82284694`). Quadro na proporção da imagem, sem cortes, distorção ou faixas adicionais; margens da página preservadas. Integra pasta, busca por título/autoria/volume e filtros English/PDF.
+
+## Crítica ao feminismo liberal: valor-clivagem e marxismo feminista
+
+Taylisi de Souza Corrêa Leite (Taylisi Leite), Editora Contracorrente, São Paulo, 2020. Dados da ficha catalográfica; capa de Maikon Nery. PDF de 438 páginas preservado byte a byte (SHA-256 `8ccbfc0da294af65b9f28fda9efdea26ca3c32b7a3a840f3da71d723874244c8`). Primeira página original renderizada integralmente, em quadro da mesma proporção, sem cortes nem faixas adicionais. A obra participa também da pasta de Feminismos Liberais; título curto/completo e nome curto/completo da autora são associados explicitamente para não duplicar cartão administrado, mantendo chave, tags e formatos não PDF.
