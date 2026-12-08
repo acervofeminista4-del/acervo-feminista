@@ -145,12 +145,17 @@ for(const url of [nubiaUrl,'youtube.com/watch?v=TQa0La1YlFw','https://youtu.be/T
  const original={key:'nubia',title:'Movimento Feminista Negro no Brasil | Núbia Moreira',category:'Palestras & Debates',url,poster:'/existing-nubia.jpg',subtitles:[{lang:'pt',src:'/keep.vtt'}]};
  api.setCloud([original]);const found=api.read().find(item=>item.key==='nubia');
  assert.equal(found.posterAspect,'16/9');assert.equal(found.posterFit,'contain');
- assert.equal(found.poster,original.poster);assert.equal(found.url,url);assert.equal(found.category,original.category);assert.equal(found.subtitles,original.subtitles);
+ assert.equal(found.poster,'/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');assert.equal(found.url,url);assert.equal(found.category,original.category);assert.equal(found.subtitles,original.subtitles);
  assert.equal(original.posterAspect,undefined);
  const card=cardContext.card(found,0);assert.equal(card.attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem)');
- assert.equal(card.children[0].attrs.style,'object-fit:contain;background:#000');assert.equal(card.children[0].src,original.poster);
+ assert.equal(card.children[0].attrs.style,'object-fit:contain;background:#000');assert.equal(card.children[0].src,'/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');
 }
 for(const url of ['https://www.youtube.com/watch?v=other-video','https://example.invalid/watch?v=TQa0La1YlFw']){
  const original={key:'other',url,poster:'/other.jpg'};api.setCloud([original]);assert.equal(api.read().find(item=>item.key==='other'),original);
 }
-console.log('PASS Núbia 16:9: exact video URL variants, responsive widescreen card, uncropped existing poster, video/category/subtitles preserved; unrelated videos unchanged.');
+console.log('PASS Núbia 16:9: exact video URL variants, responsive widescreen card, uncropped supplied poster, video/category/subtitles preserved; unrelated videos unchanged.');
+
+
+const nubiaArtwork=fs.readFileSync(root+'/public/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');
+assert.equal(nubiaArtwork.readUInt32BE(16),1280);assert.equal(nubiaArtwork.readUInt32BE(20),720);
+console.log('PASS supplied Núbia image: exact 16:9 PNG applied to the matching video only.');

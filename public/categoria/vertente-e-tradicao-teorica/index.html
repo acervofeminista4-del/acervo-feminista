@@ -2944,7 +2944,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
     const id = host === 'youtu.be' ? url.pathname.split('/').filter(Boolean)[0] :
       ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com'].includes(host) ?
         (url.searchParams.get('v') || (url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/) || [])[1]) : '';
-    if (['https:', 'http:'].includes(url.protocol) && id === 'TQa0La1YlFw') return { ...item, posterAspect: '16/9', posterFit: 'contain' };
+    if (['https:', 'http:'].includes(url.protocol) && id === 'TQa0La1YlFw') return { ...item, poster: '/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png', posterAlt: 'Movimento feminista negro no Brasil — Núbia Moreira, Café Filosófico CPFL', posterAspect: '16/9', posterFit: 'contain' };
   } catch {}
   return item;
 }
