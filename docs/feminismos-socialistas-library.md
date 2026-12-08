@@ -4,7 +4,7 @@ Coleção local iniciada com o PDF enviado **Coletânea Marxismo & Emancipação
 
 PDF preservado byte a byte: 3.641.778 bytes, SHA-256 `55507ca921e25bda2707d461f88264ce303072b4717b90bf634e7c4ed8028274`. A primeira página foi renderizada integralmente em PNG (893 × 1263), sem recriação nem recorte. O cartão adota essa mesma proporção por `coverAspect`, sem faixas adicionais, cortes ou distorção. Margens da própria página são preservadas.
 
-Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os dezesseis PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
+Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os dezoito PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
 
 Verificações: `node scripts/verify-socialistas.mjs`, `node scripts/verify-library-covers.mjs`, `node scripts/verify-transfeminismos.mjs`, `npm run build:seo`.
 
@@ -69,3 +69,11 @@ Silvia Federici, ensaio de 1975 conforme primeira página, identificado como cap
 ## Reprodução social em disputa: um debate entre autonomistas e marxistas
 
 Paula Varela, Revista Marx e o Marxismo, v. 11, n. 21, jul./dez. 2023; tradução de Camila Carduz Rocha e María Josefina Mastropaolo. Créditos e data conferidos na primeira página; original espanhol de 2020, ano do registro corresponde à tradução portuguesa. PDF de 19 páginas preservado byte a byte (SHA-256 `6407edb9d4d9e00153ce8c4a203b01f40dfa4629e9984ba61641e7109c832e64`). Primeira página original integral como imagem do cartão, no quadro da mesma proporção, sem cortes nem faixas adicionais. Integra pasta, busca e filtros Português/PDF.
+
+## Teoria da Reprodução Social: apontamentos para uma perspectiva unitária das relações sociais capitalistas
+
+Rhaysa Ruas, Revista Direito e Práxis, v. 12, n. 1, p. 379–415. Cabeçalho do PDF indica 2020, ano mantido no registro; DOI 10.1590/2179-8966/2020/46086, licença CC BY 4.0. Dados confirmados na primeira página. PDF de 37 páginas preservado byte a byte (SHA-256 `4ae41e88a7a8ee42b3705371a344b7a4a5addcf2c22d26b5e16ec5a0422aa777`). Primeira página original renderizada integralmente como imagem do cartão, no quadro da mesma proporção, sem cortes nem faixas adicionais. Integra pasta, busca e filtros Português/PDF.
+
+## Teoria da reprodução social: remapear a classe, recentralizar a opressão
+
+Coletânea organizada por Tithi Bhattacharya, tradução de Juliana Penna, Elefante, 1ª edição, São Paulo, junho de 2023. Prefácio de Lise Vogel; inclui capítulo de Nancy Fraser. Capa de Celso Longo e Daniel Trench. Título conforme capa; edição, ano e tradução conferidos por OCR local dos créditos e ficha das páginas 326–327. PDF de 329 páginas preservado byte a byte (SHA-256 `4dfdf2f2acb5ac0e127791ac5e491ae7bf191b3d4866b055fdfe15c1b4ead984`). Primeira página original integral como capa, na mesma proporção, sem cortes nem faixas extras. Obra distinta do artigo de Rhaysa Ruas; integra pasta, busca e filtros Português/PDF.
