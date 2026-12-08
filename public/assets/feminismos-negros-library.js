@@ -6,10 +6,10 @@
     title: 'Enegrecer o feminismo: a situação da mulher negra na América Latina a partir de uma perspectiva de gênero',
     author: 'Sueli Carneiro',
     language: 'Português',
-    description: 'Artigo de Sueli Carneiro. Capa tipográfica criada para o Acervo Feminista; PDF original preservado.',
+    description: 'Artigo de Sueli Carneiro. Primeira página original do artigo usada na apresentação; PDF preservado.',
     cover: '/assets/library-covers/feminismos-negros/enegrecer-o-feminismo.png',
-    coverAlt: 'Capa tipográfica de Enegrecer o feminismo — Sueli Carneiro, criada para o Acervo Feminista',
-    coverBackground: '#f3e9db',
+    coverAlt: 'Primeira página original do artigo Enegrecer o feminismo — Sueli Carneiro',
+    coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/enegrecer-o-feminismo.pdf', size: 73008 }]
   }];
