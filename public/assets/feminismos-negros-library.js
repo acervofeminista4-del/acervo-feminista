@@ -46,6 +46,18 @@
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/combahee-river-collective-statement.pdf', size: 51191 }]
+  }, {
+    key: 'negros-pensamento-feminista-negro',
+    title: 'Pensamento feminista negro: conhecimento, consciência e a política do empoderamento',
+    author: 'Patricia Hill Collins',
+    year: 2019,
+    language: 'Português',
+    translator: 'Jamille Pinheiro Dias',
+    description: 'Boitempo, 1ª edição, 2019. Capa original de Flávia Bomfim, presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/pensamento-feminista-negro.png',
+    coverAlt: 'Capa original de Pensamento feminista negro — Patricia Hill Collins',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/pensamento-feminista-negro.pdf', size: 3738998 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
