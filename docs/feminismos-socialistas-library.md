@@ -4,7 +4,7 @@ Coleção local iniciada com o PDF enviado **Coletânea Marxismo & Emancipação
 
 PDF preservado byte a byte: 3.641.778 bytes, SHA-256 `55507ca921e25bda2707d461f88264ce303072b4717b90bf634e7c4ed8028274`. A primeira página foi renderizada integralmente em PNG (893 × 1263), sem recriação nem recorte. O cartão adota essa mesma proporção por `coverAspect`, sem faixas adicionais, cortes ou distorção. Margens da própria página são preservadas.
 
-Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os doze PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
+Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os treze PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
 
 Verificações: `node scripts/verify-socialistas.mjs`, `node scripts/verify-library-covers.mjs`, `node scripts/verify-transfeminismos.mjs`, `npm run build:seo`.
 
@@ -53,3 +53,7 @@ Endnotes collective, dossier Excursos —2&3Dorm, primeira edição, 2018, vers�
 ## Feminismo para os 99%: um manifesto
 
 Cinzia Arruzza, Tithi Bhattacharya e Nancy Fraser, tradução de Heci Regina Candiani, Boitempo, 1ª edição, São Paulo, 2019. Prefácio de Talíria Petrone; capa de Hallina Beltrão. Dados confirmados na ficha catalográfica e créditos da página 89 do PDF. Arquivo de 104 páginas preservado byte a byte (SHA-256 `afbfd203196a0a4fe842e6edc98d9778735820732517c1e1223cca2c18fcdaaf`). Primeira página original integral como capa, com quadro na mesma proporção, sem cortes nem faixas extras. Integra pasta, busca pelas três autoras e filtros Português/PDF.
+
+## O Comunismo e a Família
+
+Alexandra Kollontai, texto de 1920, tradução de Carlos Henrique; fonte indicada: The Marxists Internet Archive. Dados confirmados na primeira página. O ano corresponde ao texto, não foi presumida data desta edição digital. PDF de 14 páginas preservado byte a byte (SHA-256 `f7f1ed2c6922085a5367d5c8e462e1582c6951128e3944733a5a7f39d4b0ee9e`). Primeira página original integral como imagem do cartão, com quadro da mesma proporção, sem cortes nem faixas adicionais; margens originais preservadas. Integra pasta, busca e filtros Português/PDF.
