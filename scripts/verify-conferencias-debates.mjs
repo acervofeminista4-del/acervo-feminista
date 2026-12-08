@@ -66,11 +66,11 @@ console.log('PASS title capitalization: every audiovisual row uses capitalized m
 const videoId='TQa0La1YlFw';
 for(const url of ['youtube.com/watch?v='+videoId,'https://www.youtube.com/watch?v='+videoId,'https://youtu.be/'+videoId,'https://www.youtube.com/embed/'+videoId]){
  const original={entry_key:'av-existing',title:'Movimento feminista negro no Brasil | Núbia Moreira',section:'Filmes & Documentários',body:'Descrição preservada',metadata:{url,poster:'/poster.png',subtitles:[{lang:'pt',src:'/legenda.vtt'}]}};
- const mapped=context.mapAudiovisual(original);assert.equal(mapped.category,'Palestras & Debates');assert.equal(mapped.url,url);assert.equal(mapped.poster,original.metadata.poster);assert.equal(mapped.subtitles,original.metadata.subtitles);assert.equal(original.section,'Filmes & Documentários');
+ const mapped=context.mapAudiovisual(original);assert.equal(mapped.category,'Palestras & Debates');assert.equal(mapped.url,url);assert.equal(mapped.poster,'/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');assert.equal(mapped.subtitles,original.metadata.subtitles);assert.equal(original.section,'Filmes & Documentários');
  await context.saveAudiovisual({title:original.title,category:'Filmes & Documentários',url});assert.ok(writes.at(-1).includes('Palestras & Debates'));
 }
 for(const url of ['https://www.youtube.com/watch?v=other-id','https://example.invalid/watch?v='+videoId])assert.equal(context.mapAudiovisual({section:'Filmes & Documentários',metadata:{url}}).category,'Filmes & Documentários');
-console.log('PASS Núbia Moreira: exact YouTube video classified in Palestras & Debates on catalog read/save; links, subtitles and other productions preserved.');
+console.log('PASS Núbia Moreira: exact YouTube video classified in Palestras & Debates on catalog read/save; links, subtitles and other productions preserved; supplied poster applied.');
 
 ui.read=()=>[{category:'Filmes & Documentários',title:'Núbia Moreira',url:'youtube.com/watch?v=TQa0La1YlFw'}];list.children=[];ui.render();
 assert.equal(list.children.find(row=>row.attrs['aria-label']==='Palestras & Debates').children[0].children[1].textContent,'1 título');
@@ -144,9 +144,9 @@ assert.equal(amandaMapped.posterAspect,'16/9');
 for(const url of ['youtube.com/watch?v=TQa0La1YlFw','https://youtu.be/TQa0La1YlFw','https://www.youtube.com/embed/TQa0La1YlFw']){
  const original={entry_key:'nubia',title:'Movimento Feminista Negro no Brasil | Núbia Moreira',section:'Palestras & Debates',metadata:{url,poster:'/original.jpg',subtitles:[{lang:'pt',src:'/keep.vtt'}]}};
  const mapped=context.mapAudiovisual(original);
- assert.equal(mapped.posterAspect,'16/9');assert.equal(mapped.posterFit,'contain');assert.equal(mapped.poster,original.metadata.poster);
+ assert.equal(mapped.posterAspect,'16/9');assert.equal(mapped.posterFit,'contain');assert.equal(mapped.poster,'/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');
  assert.equal(mapped.url,url);assert.equal(mapped.category,'Palestras & Debates');assert.equal(mapped.subtitles,original.metadata.subtitles);
  assert.equal(original.metadata.posterAspect,undefined);
 }
 assert.equal(context.mapAudiovisual({section:'Entrevistas',metadata:{url:'https://youtu.be/other-video'}}).posterAspect,undefined);
-console.log('PASS Núbia server mapping: 16:9 presentation only, existing poster and video metadata intact.');
+console.log('PASS Núbia server mapping: 16:9 presentation only, supplied poster applied and video metadata intact.');
