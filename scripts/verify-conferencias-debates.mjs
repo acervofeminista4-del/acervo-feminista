@@ -150,3 +150,10 @@ for(const url of ['youtube.com/watch?v=TQa0La1YlFw','https://youtu.be/TQa0La1YlF
 }
 assert.equal(context.mapAudiovisual({section:'Entrevistas',metadata:{url:'https://youtu.be/other-video'}}).posterAspect,undefined);
 console.log('PASS Núbia server mapping: 16:9 presentation only, supplied poster applied and video metadata intact.');
+
+const uploadedNubia={"key": "av-d43d994c-0b96-444d-aa26-c32e61bb430b", "title": "Movimento Feminista Negro no Brasil | Núbia Moreira", "description": "", "category": "Palestras & Debates", "url": "/api/media?p=media%2Fpublic%2Fytsave.to_youtube_media_tqa0la1ylfw_movimento-feminista-negro-no-brasil-nubia-moreira_001_720p-VhqHlLWmyz8SqBRcPSYztc29JU689E.mp4", "jellyfinUrl": "", "poster": "/api/media?p=media%2Fpublic%2Fmaxresdefault-YFeWIguOSwklGegOkm6fhSUsJ4mScb.jpg", "posterAlt": "", "subtitles": [], "transcript": "", "year": 2016, "author": "", "language": "Português", "images": []};
+
+const uploadedMapped=context.mapAudiovisual({entry_key:uploadedNubia.key,title:uploadedNubia.title,section:uploadedNubia.category,metadata:{url:uploadedNubia.url,poster:uploadedNubia.poster,subtitles:uploadedNubia.subtitles}});
+assert.equal(uploadedMapped.posterAspect,'16/9');assert.equal(uploadedMapped.poster,'/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');
+assert.equal(uploadedMapped.url,uploadedNubia.url);assert.equal(uploadedMapped.category,uploadedNubia.category);assert.equal(uploadedMapped.subtitles,uploadedNubia.subtitles);
+console.log('PASS actual uploaded MP4 mapping: exact record key matches without a YouTube URL.');
