@@ -264,7 +264,7 @@ assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'false');
 for(const page of generatedPages){
  const markup=fs.readFileSync(page,'utf8');
  assert.ok(markup.includes('id="lib-negros-folder"'),page);
- assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=24'),page);
+ assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=25'),page);
 }
 console.log('PASS Sueli Carneiro: supplied PDF, original article first page, immutable deduplication, folder/search/format/language filters, API-offline fallback and all generated pages.');
 
@@ -290,7 +290,7 @@ assert.equal(jones.author,'Claudia Jones');
 assert.equal(fs.statSync('public'+jones.files[0].src).size,859817);
 assert.equal(fs.readFileSync('public'+jones.files[0].src).subarray(0,5).toString(),'%PDF-');
 assert.equal(fs.readFileSync('public'+jones.cover).subarray(1,4).toString(),'PNG');
-assert.match(jones.coverAlt,/Título original.*centralizado/);
+assert.match(jones.coverAlt,/Capa de.*Color Collective Press/);
 nodes['lib-lang'].value='en';
 for(const query of ['Claudia Jones','An End to the Neglect']){
  nodes['lib-q'].value=query;nodes['lib-negros-folder'].onclick();
@@ -602,7 +602,7 @@ for(const page of generatedPages)assert.ok(fs.readFileSync(page,'utf8').includes
 // Legacy per-book overrides remain valid; the CSS default now fills every library cover.
 const fillKeys=new Set(['negros-e-eu-nao-sou-uma-mulher','negros-interseccionalidade','negros-pensamento-feminista-negro','negros-irma-outsider']);
 assert.equal(negros.books.filter(book=>book.coverFit==='cover').length,fillKeys.size);
-const expectedNegrosBackgrounds={"/assets/library-covers/feminismos-negros/afterlife-reproductive-slavery.png": "#efefef", "/assets/library-covers/feminismos-negros/anarchy-of-colored-girls.png": "#ffffff", "/assets/library-covers/feminismos-negros/black-feminism-reimagined.png": "#baacba", "/assets/library-covers/feminismos-negros/claudia-jones-title.png": "#ffffff", "/assets/library-covers/feminismos-negros/combahee-river-collective-statement.png": "#ffffff", "/assets/library-covers/feminismos-negros/convergences.png": "#ffffff", "/assets/library-covers/feminismos-negros/e-eu-nao-sou-uma-mulher-v2.png": "#ffffff", "/assets/library-covers/feminismos-negros/enegrecer-o-feminismo.png": "#ffffff", "/assets/library-covers/feminismos-negros/how-we-get-free.png": "#fcf5db", "/assets/library-covers/feminismos-negros/interseccionalidade.png": "#243581", "/assets/library-covers/feminismos-negros/irma-outsider.png": "#231f3c", "/assets/library-covers/feminismos-negros/manifesto-combahee-river-pt.png": "#ffffff", "/assets/library-covers/feminismos-negros/misogynoir-transformed.png": "#e9ce1b", "/assets/library-covers/feminismos-negros/mulheres-raca-e-classe.png": "#000000", "/assets/library-covers/feminismos-negros/o-que-e-um-nome.png": "#ffffff", "/assets/library-covers/feminismos-negros/pensamento-feminista-negro.png": "#bebcc5", "/assets/library-covers/feminismos-negros/sojourning-for-freedom.png": "#432614", "/assets/library-covers/feminismos-negros/um-fim-a-negligencia.png": "#ffffff", "/assets/library-covers/feminismos-negros/white-womanhood.png": "#ffffff"};
+const expectedNegrosBackgrounds={"/assets/library-covers/feminismos-negros/afterlife-reproductive-slavery.png": "#efefef", "/assets/library-covers/feminismos-negros/anarchy-of-colored-girls.png": "#ffffff", "/assets/library-covers/feminismos-negros/black-feminism-reimagined.png": "#baacba", "/assets/library-covers/feminismos-negros/claudia-jones-color-collective.png": "#ffffff", "/assets/library-covers/feminismos-negros/combahee-river-collective-statement.png": "#ffffff", "/assets/library-covers/feminismos-negros/convergences.png": "#ffffff", "/assets/library-covers/feminismos-negros/e-eu-nao-sou-uma-mulher-v2.png": "#ffffff", "/assets/library-covers/feminismos-negros/enegrecer-o-feminismo.png": "#ffffff", "/assets/library-covers/feminismos-negros/how-we-get-free.png": "#fcf5db", "/assets/library-covers/feminismos-negros/interseccionalidade.png": "#243581", "/assets/library-covers/feminismos-negros/irma-outsider.png": "#231f3c", "/assets/library-covers/feminismos-negros/manifesto-combahee-river-pt.png": "#ffffff", "/assets/library-covers/feminismos-negros/misogynoir-transformed.png": "#e9ce1b", "/assets/library-covers/feminismos-negros/mulheres-raca-e-classe.png": "#000000", "/assets/library-covers/feminismos-negros/o-que-e-um-nome.png": "#ffffff", "/assets/library-covers/feminismos-negros/pensamento-feminista-negro.png": "#bebcc5", "/assets/library-covers/feminismos-negros/sojourning-for-freedom.png": "#432614", "/assets/library-covers/feminismos-negros/um-fim-a-negligencia.png": "#ffffff", "/assets/library-covers/feminismos-negros/white-womanhood.png": "#ffffff"};
 for(const book of negros.books){
  assert.equal(book.coverBackground,expectedNegrosBackgrounds[book.cover]);
  const combined=negros.merge([{...book,key:'managed-'+book.key,coverBackground:'#123456',files:[{format:'epub',src:'/keep.epub'}]}]);
@@ -612,7 +612,7 @@ for(const book of negros.books){
  assert.equal(combined[0].files[0].src,'/keep.epub');
  nodes['lib-q'].value=book.title;nodes['lib-lang'].value='';nodes['lib-format'].value='';nodes['lib-negros-folder'].onclick();
  const card=nodes['lib-grid'].children[0].children[0];
- assert.equal(card.children[0].attrs.style,'background-color:'+book.coverBackground);
+ assert.equal(card.children[0].attrs.style,book.coverAspect?'aspect-ratio:'+book.coverAspect:'background-color:'+book.coverBackground);
  assert.equal(card.children[0].children[1].src,book.cover);
  assert.equal(card.children[0].children[1].attrs.style,fillKeys.has(book.key)?'object-fit:cover':undefined);
 }
@@ -659,18 +659,20 @@ for(const width of [140,220,360]){
 console.log('PASS Enfranchisement: top title/author visible in fill geometry, real renderer, immutable catalog enrichment and download preserved.');
 
 
-// Centered original title: 2:3 cover needs no cropping at any responsive card size.
+// Exact native image ratio: no blank bands, distortion or cropping.
 assert.equal(createHash('sha256').update(fs.readFileSync('public'+jones.files[0].src)).digest('hex'),'a49466eaf9108db190e4d947af33585b8e0a7476690ca582a26a697e90350b76');
-const jonesTitle=fs.readFileSync('public'+jones.cover);
-assert.equal(jonesTitle.readUInt32BE(16),1200);assert.equal(jonesTitle.readUInt32BE(20),1800);
+const jonesCover=fs.readFileSync('public'+jones.cover);
+assert.equal(createHash('sha256').update(jonesCover).digest('hex'),'e916f10c4d5a837c0392b19dcadb0fe571b019a39429cc1b519f5862617fb259');
+assert.equal(jonesCover.readUInt32BE(16),351);assert.equal(jonesCover.readUInt32BE(20),569);
+assert.equal(jones.coverAspect,'351/569');
 for(const width of [140,220,360]){
- const height=width*1.5,scale=width/1200;
- assert.equal(1800*scale,height);
- assert.ok(Math.abs((148.5+451.5)*scale-width/2)<1e-9);
- assert.ok(Math.abs((828+72)*scale-height/2)<1e-9);
+ const height=width*569/351,scale=width/351;
+ assert.ok(Math.abs(569*scale-height)<1e-9);
 }
-const originalJones={...jones,key:'managed-jones',cover:'/old.png'};
+const originalJones={...jones,key:'managed-jones',cover:'/old.png',coverAspect:'2/3'};
 const mergedJones=negros.merge([originalJones])[0];
-assert.equal(mergedJones.cover,jones.cover);assert.equal(originalJones.cover,'/old.png');
+assert.equal(mergedJones.cover,jones.cover);assert.equal(mergedJones.coverAspect,'351/569');
+assert.equal(originalJones.cover,'/old.png');assert.equal(originalJones.coverAspect,'2/3');
 assert.equal(mergedJones.key,originalJones.key);
-console.log('PASS Jones title: 2:3 centered geometry, immutable managed merge, unchanged original PDF hash.');
+assert.equal(negros.books.filter(book=>book.coverAspect).length,1);
+console.log('PASS supplied Jones cover: identical uploaded bytes, native aspect ratio, no crop or bands, managed merge, original PDF unchanged.');
