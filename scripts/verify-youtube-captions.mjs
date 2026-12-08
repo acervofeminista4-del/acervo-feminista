@@ -197,3 +197,15 @@ for(const managed of [[],[{key:'protest-upload',url:'https://youtu.be/mjhGYeKHkb
  assert.equal(card.children[0].attrs.style,'object-fit:contain;background:#000');
 }
 console.log('PASS Un violador en tu camino: 16:9 card, complete existing artwork, category and playback retained in curated and managed catalogs.');
+
+
+// Native YouTube CC: request the existing Portuguese track only for this video.
+const ccWrap=new Element('div');
+const disposeCc=mountYoutubeCaptions(ccWrap,{title:'Vídeo com CC corrigido'},'https://www.youtube-nocookie.com/embed/9MlqEoCFtPM');
+await settle();
+const ccUrl=new URL(ccWrap.children[0].children[0].src);
+assert.equal(ccUrl.searchParams.get('cc_load_policy'),'1');assert.equal(ccUrl.searchParams.get('cc_lang_pref'),'pt');
+assert.equal(ccUrl.pathname,'/embed/9MlqEoCFtPM');assert.equal(fetchCount,0);
+assert.equal(new URL(iframe.src).searchParams.has('cc_load_policy'),false);
+disposeCc();
+console.log('PASS native CC: existing Portuguese YouTube captions requested for exact video only; no subtitle downloads or changes to other videos.');

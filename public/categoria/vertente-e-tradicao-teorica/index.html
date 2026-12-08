@@ -3018,7 +3018,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   else if(source.kind==='youtube'){
    const revision=playerRevision;
    wrap.textContent='Carregando player…';
-   import('/assets/youtube-captions.js?v=speed-1').then(({mountYoutubeCaptions})=>{
+   import('/assets/youtube-captions.js?v=cc-9MlqEoCFtPM-1').then(({mountYoutubeCaptions})=>{
     if(revision!==playerRevision)return;
     wrap.replaceChildren();disposeYoutubeCaptions=mountYoutubeCaptions(wrap,item,source.src);
    }).catch(()=>{if(revision===playerRevision)wrap.textContent='Não foi possível carregar o player. Recarregue a página para tentar novamente.'});
