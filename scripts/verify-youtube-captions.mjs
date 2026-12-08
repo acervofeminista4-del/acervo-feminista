@@ -107,3 +107,21 @@ console.log('PASS protest video: requested URL/category and no duplicate for man
 
 assert.match(html,/\.nf-card\{[^}]*aspect-ratio:2\/3/);assert.match(html,/\.nf-card img\{[^}]*object-fit:cover/);
 console.log('PASS protest cover: supplied local image, vertical 2:3 card, full-frame cover fit.');
+
+
+// Supplied Amanda Palha artwork applies only to this production, without catalog writes.
+const amandaPoster='/assets/audiovisual/amanda-palha-fim-da-familia.png';
+const amanda={key:'av-amanda',title:'O movimento LGBT e o fim da família | AMANDA PALHA',category:'Seminário',url:'https://example.invalid/amanda.mp4',poster:'/old.png',subtitles:[{lang:'pt',src:'/keep.vtt'}]};
+for(const title of [amanda.title,amanda.title+' · Seminário']){
+ const original={...amanda,title};api.setCloud([original]);const found=api.read().find(x=>x.key===original.key);
+ assert.equal(found.poster,amandaPoster);assert.equal(found.posterFit,'contain');
+ assert.equal(found.category,original.category);assert.equal(found.url,original.url);
+ assert.equal(found.subtitles,original.subtitles);assert.equal(original.poster,'/old.png');
+}
+for(const title of ['Outra palestra | AMANDA PALHA','O movimento LGBT e o fim da família | Outra autora']){
+ const original={...amanda,title};api.setCloud([original]);assert.equal(api.read().find(x=>x.key===original.key),original);
+}
+assert.match(html,/if\(item.posterFit==='contain'\)img.setAttribute\('style','object-fit:contain;background:#000'\)/);
+const artwork=fs.readFileSync(root+'/public'+amandaPoster);
+assert.equal(artwork.readUInt32BE(16),738);assert.equal(artwork.readUInt32BE(20),414);
+console.log('PASS Amanda Palha: exact title/suffix matching, supplied uncropped artwork, category/video/subtitles preserved, no source mutation or new catalog record.');

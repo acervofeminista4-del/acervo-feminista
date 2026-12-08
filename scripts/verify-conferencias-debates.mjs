@@ -129,3 +129,11 @@ await onAdminSubmit({preventDefault(){}});
 assert.equal(adminPayload.action,'saveAudiovisual');assert.equal(adminPayload.item.category,'Seminário');
 assert.equal(adminPayload.item.title,'Seminário de teste');
 console.log('PASS Seminário: all seven existing options preserved in both forms and generated pages; real public/admin submit handlers retain the category; server save/read and new audiovisual row verified with mocked persistence.');
+
+
+const amandaOriginal={entry_key:'av-amanda',title:'O movimento LGBT e o fim da família | AMANDA PALHA',section:'Seminário',metadata:{url:'https://example.invalid/amanda.mp4',poster:'/old.png',subtitles:[{lang:'pt',src:'/keep.vtt'}]}};
+const amandaMapped=context.mapAudiovisual(amandaOriginal);
+assert.equal(amandaMapped.poster,'/assets/audiovisual/amanda-palha-fim-da-familia.png');
+assert.equal(amandaMapped.category,'Seminário');assert.equal(amandaMapped.url,amandaOriginal.metadata.url);
+assert.equal(amandaMapped.subtitles,amandaOriginal.metadata.subtitles);assert.equal(amandaOriginal.metadata.poster,'/old.png');
+console.log('PASS Amanda Palha server mapping: supplied poster visible to public/admin without altering stored record, category, video or subtitles.');
