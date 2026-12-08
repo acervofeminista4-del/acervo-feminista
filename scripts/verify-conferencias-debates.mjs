@@ -20,7 +20,7 @@ const ui=vm.createContext({document:{createTextNode:text=>({textContent:text})},
 const constants=html.slice(html.indexOf(' const AV_CATS='),html.indexOf(' function el(tag,cls,text)'));
 vm.runInContext(constants,ui);
 const rows=html.slice(html.indexOf(' function makeRow('),html.indexOf(" document.addEventListener('DOMContentLoaded'",html.indexOf(' function makeRow(')));
-vm.runInContext(rows,ui);ui.render();
+vm.runInContext(rows,ui);list.children=[];ui.render();
 const row=list.children.find(row=>row.attrs['aria-label']===category);assert.ok(row);
 assert.equal(row.children[0].children[1].textContent,'1 título');
 row.children[1].children[1].children.at(-1).listeners.click();assert.equal(selected,category);
@@ -30,3 +30,13 @@ const route=ROUTES.find(r=>r.avCategory===category);assert.equal(routePath(route
 const page=fs.readFileSync('public'+routePath(route)+'index.html','utf8');assert.ok(page.includes('Palestras e Debates'));assert.ok(page.includes("'Palestras e Debates'"));
 assert.ok(fs.readFileSync('public/sitemap.xml','utf8').includes('/audiovisual/conferencias-e-debates/'));
 console.log('PASS Palestras e Debates: server normalization/save, legacy categories preserved, real row rendering, public/admin selectors, route and sitemap.');
+
+assert.equal(context.normalizeAvCategory('Aulas'),'Aulas e Conferências');
+assert.equal(context.normalizeAvCategory('Aula / Conferência'),'Aulas e Conferências');
+const aulaRoute=ROUTES.find(r=>r.avCategory==='Aulas e Conferências');assert.equal(routePath(aulaRoute),'/audiovisual/aulas/');
+assert.ok(html.includes('<option>Aulas e Conferências</option>'));assert.ok(!html.includes('<option>Aulas</option>'));
+assert.ok(fs.readFileSync('public/admin.html','utf8').includes('<option>Aulas e Conferências</option>'));
+vm.runInContext("read=()=>[{category:'Aulas',title:'Aula existente'}];",ui);list.children=[];ui.render();
+const aulaRow=list.children.find(row=>row.attrs['aria-label']==='Aulas e Conferências');assert.ok(aulaRow);assert.equal(aulaRow.children[0].children[1].textContent,'1 título');
+aulaRow.children[1].children[1].children.at(-1).listeners.click();assert.equal(selected,'Aulas e Conferências');
+console.log('PASS Aulas e Conferências: existing lessons preserved in renamed row, add button, legacy normalization, public/admin forms and existing URL.');
