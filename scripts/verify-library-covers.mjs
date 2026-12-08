@@ -221,7 +221,7 @@ assert.equal(carneiro.author,'Sueli Carneiro');
 assert.equal(fs.statSync('public'+carneiro.files[0].src).size,73008);
 assert.equal(fs.readFileSync('public'+carneiro.files[0].src).subarray(0,5).toString(),'%PDF-');
 assert.equal(fs.readFileSync('public'+carneiro.cover).subarray(1,4).toString(),'PNG');
-assert.ok(carneiro.coverAlt.includes('criada para o Acervo Feminista'));
+assert.ok(carneiro.coverAlt.includes('Primeira página original do artigo'));
 assert.equal(carneiro.year,undefined); // PDF creation date is not a publication year.
 const managedCarneiro={...carneiro,key:'preserved-key',cover:'/old.png',tags:['Original'],files:[{format:'epub',src:'/existing.epub'},{format:'pdf',src:'/old.pdf'}]};
 const before=JSON.stringify(managedCarneiro);
@@ -240,7 +240,7 @@ assert.equal(nodes['lib-folder-title'].textContent,negros.name);
 assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'true');
 let newCard=nodes['lib-grid'].children[0].children[0];
 assert.equal(newCard.children[0].children[1].src,carneiro.cover);
-assert.equal(newCard.children[0].attrs.style,'background-color:#f3e9db');
+assert.equal(newCard.children[0].attrs.style,'background-color:#ffffff');
 assert.equal(newCard.children[1].children.at(-1).children[0].href,carneiro.files[0].src);
 for(const query of ['Sueli Carneiro','Enegrecer','América Latina']){
  nodes['lib-q'].value=query;nodes['lib-negros-folder'].onclick();
@@ -259,6 +259,6 @@ assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'false');
 for(const page of generatedPages){
  const markup=fs.readFileSync(page,'utf8');
  assert.ok(markup.includes('id="lib-negros-folder"'),page);
- assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=1'),page);
+ assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=2'),page);
 }
-console.log('PASS Sueli Carneiro: supplied PDF, credited typographic cover, immutable deduplication, folder/search/format/language filters, API-offline fallback and all generated pages.');
+console.log('PASS Sueli Carneiro: supplied PDF, original article first page, immutable deduplication, folder/search/format/language filters, API-offline fallback and all generated pages.');
