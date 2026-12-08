@@ -1,0 +1,43 @@
+// Local collection supplied by the administrator; original PDFs remain unchanged.
+(function () {
+  const name = "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica";
+  const books = [
+  {
+    "key": "socialistas-marxismo-emancipacao-mulher",
+    "title": "Coletânea Marxismo & Emancipação da Mulher",
+    "author": "Reagrupamento Revolucionário",
+    "year": 2016,
+    "language": "Português",
+    "description": "Livreto, 2ª edição, segundo semestre de 2016. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/marxismo-emancipacao-mulher.png",
+    "coverAlt": "Capa original de Coletânea Marxismo & Emancipação da Mulher — Reagrupamento Revolucionário",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/marxismo-emancipacao-mulher.pdf",
+        "size": 3641778
+      }
+    ]
+  }
+];
+  const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function merge(managed) {
+    const result = [...managed];
+    for (const book of books) {
+      const index = result.findIndex(item => norm(item.title) === norm(book.title) && norm(item.author) === norm(book.author));
+      if (index < 0) result.push(book);
+      else {
+        const item = result[index];
+        result[index] = { ...item, cover: book.cover, coverAlt: book.coverAlt, coverAspect: book.coverAspect,
+          tags: [name, ...(item.tags || []).filter(tag => tag !== name)],
+          files: [...(item.files || []).filter(file => file.format !== 'pdf'), ...book.files] };
+      }
+    }
+    return result;
+  }
+  window.acervoFeminismosSocialistas = { name, books, merge };
+})();
