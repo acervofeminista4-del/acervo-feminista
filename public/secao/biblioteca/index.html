@@ -2949,9 +2949,14 @@ summary: "Entrada submetida ao repositório enciclopédico."
   } catch {}
   return item;
 }
+ function withMetalurgicasPoster(item) {
+  const title = String(item.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  if (title !== 'trabalhadoras metalurgicas') return item;
+  return { ...item, poster: '/assets/audiovisual/trabalhadoras-metalurgicas.png', posterAlt: 'Cartaz do 1º Congresso da Mulher Metalúrgica — São Bernardo do Campo e Diadema', posterFit: 'contain' };
+}
  const notMoolaade=item=>!(/moolaad[eé]/i.test((item.title||'')+' '+(item.url||'')));
  function read(){
-  const items=cloudItems.filter(notMoolaade).map(withWatermelonDrive).map(withAmandaPoster).map(withNubiaPosterAspect).map(item=>{
+  const items=cloudItems.filter(notMoolaade).map(withWatermelonDrive).map(withAmandaPoster).map(withNubiaPosterAspect).map(withMetalurgicasPoster).map(item=>{
    if(!/\bjeanne[\s._-]+dielman\b/i.test(item.title||''))return item;
    const src='/legendas/jeanne-dielman-pt.vtt';
    return {...item,subtitle:src,subtitleLang:'pt',subtitles:[...(item.subtitles||[]).filter(sub=>sub.lang!=='pt'),{lang:'pt',src}]};

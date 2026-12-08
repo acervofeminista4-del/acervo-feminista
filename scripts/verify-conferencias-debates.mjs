@@ -157,3 +157,8 @@ const uploadedMapped=context.mapAudiovisual({entry_key:uploadedNubia.key,title:u
 assert.equal(uploadedMapped.posterAspect,'16/9');assert.equal(uploadedMapped.poster,'/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');
 assert.equal(uploadedMapped.url,uploadedNubia.url);assert.equal(uploadedMapped.category,uploadedNubia.category);assert.equal(uploadedMapped.subtitles,uploadedNubia.subtitles);
 console.log('PASS actual uploaded MP4 mapping: exact record key matches without a YouTube URL.');
+
+const metalOriginal={entry_key:'metal-test',title:'Trabalhadoras Metalúrgicas',section:'Filmes & Documentários',metadata:{url:'/api/media?p=media%2Fpublic%2Fdocumentario.mp4',poster:'/old.jpg',subtitles:[]}};
+const metalMapped=context.mapAudiovisual(metalOriginal);
+assert.equal(metalMapped.poster,'/assets/audiovisual/trabalhadoras-metalurgicas.png');assert.equal(metalMapped.posterFit,'contain');
+assert.equal(metalMapped.url,metalOriginal.metadata.url);assert.equal(metalMapped.category,metalOriginal.section);assert.equal(metalOriginal.metadata.poster,'/old.jpg');
