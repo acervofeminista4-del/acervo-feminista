@@ -277,6 +277,28 @@
         "size": 182691
       }
     ]
+  },
+  {
+    "key": "socialistas-mulheres-caca-bruxas",
+    "title": "Mulheres e caça às bruxas: da Idade Média aos dias atuais",
+    "author": "Silvia Federici",
+    "year": 2019,
+    "language": "Português",
+    "translator": "Heci Regina Candiani",
+    "description": "Boitempo, 1ª edição, São Paulo, setembro de 2019. Capa de Ronaldo Alves; imagens de Vânia Mignone. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/mulheres-caca-bruxas.png",
+    "coverAlt": "Capa original de Mulheres e caça às bruxas: da Idade Média aos dias atuais — Silvia Federici",
+    "coverAspect": "918/1188",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/mulheres-caca-bruxas.pdf",
+        "size": 2942453
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
