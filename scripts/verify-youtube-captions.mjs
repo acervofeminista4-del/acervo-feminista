@@ -110,11 +110,11 @@ console.log('PASS protest cover: supplied local image, vertical 2:3 card, full-f
 
 
 // Supplied Amanda Palha artwork applies only to this production, without catalog writes.
-const amandaPoster='/assets/audiovisual/amanda-palha-fim-da-familia-vertical.png';
+const amandaPoster='/assets/audiovisual/amanda-palha-fim-da-familia-16-9.png';
 const amanda={key:'av-amanda',title:'O movimento LGBT e o fim da família | AMANDA PALHA',category:'Seminário',url:'https://example.invalid/amanda.mp4',poster:'/old.png',subtitles:[{lang:'pt',src:'/keep.vtt'}]};
 for(const title of [amanda.title,amanda.title+' · Seminário']){
  const original={...amanda,title};api.setCloud([original]);const found=api.read().find(x=>x.key===original.key);
- assert.equal(found.poster,amandaPoster);assert.equal(found.posterFit,undefined);
+ assert.equal(found.poster,amandaPoster);assert.equal(found.posterAspect,'16/9');
  assert.equal(found.category,original.category);assert.equal(found.url,original.url);
  assert.equal(found.subtitles,original.subtitles);assert.equal(original.poster,'/old.png');
 }
@@ -122,5 +122,18 @@ for(const title of ['Outra palestra | AMANDA PALHA','O movimento LGBT e o fim da
  const original={...amanda,title};api.setCloud([original]);assert.equal(api.read().find(x=>x.key===original.key),original);
 }
 const artwork=fs.readFileSync(root+'/public'+amandaPoster);
-assert.equal(artwork.readUInt32BE(16),800);assert.equal(artwork.readUInt32BE(20),1200);
-console.log('PASS Amanda Palha: exact title/suffix matching, vertical 2:3 artwork with complete foreground, category/video/subtitles preserved, no source mutation or new catalog record.');
+assert.equal(artwork.readUInt32BE(16),1280);assert.equal(artwork.readUInt32BE(20),720);
+console.log('PASS Amanda Palha: exact title/suffix matching, 16:9 artwork with complete foreground, category/video/subtitles preserved, no source mutation or new catalog record.');
+
+
+// Exercise the real card renderer: only Amanda's card receives widescreen geometry.
+const cardContext=vm.createContext({
+ document:{createElement:tag=>new Element(tag),createTextNode:text=>({textContent:text})},
+ el:(tag,cls,text)=>{const e=new Element(tag);e.className=cls;e.textContent=text;return e;},
+ icon:()=>new Element('i'),catOf:item=>item.category,playAndFocus(){},
+});
+vm.runInContext(html.slice(html.indexOf(' function makeCard('),html.indexOf(' function makeRow('))+';globalThis.card=makeCard;',cardContext);
+api.setCloud([amanda]);const widescreen=api.read().find(x=>x.key===amanda.key);
+assert.equal(cardContext.card(widescreen,0).attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem)');
+assert.equal(cardContext.card({...amanda,posterAspect:undefined},0).attrs.style,undefined);
+console.log('PASS Amanda card: actual renderer uses responsive 16:9 only for this production, all other cards retain default geometry.');
