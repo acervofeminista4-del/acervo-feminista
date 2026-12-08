@@ -5,7 +5,7 @@ import { ROUTES, routePath } from './seo-routes.mjs';
 const category='Palestras & Debates';
 const source=fs.readFileSync('lib/catalog.js','utf8').replace(/^import .*;\n/gm,'').replace(/export /g,'');
 const writes=[];
-const context=vm.createContext({SUBTITLE_LANGS:[],crypto:{randomUUID:()=> '00000000-0000-0000-0000-000000000000'},isSafeAsset:()=>true,torrentMagnet:()=>false,sql:async(...args)=>{writes.push(args);return[];}});
+const context=vm.createContext({URL,SUBTITLE_LANGS:[],crypto:{randomUUID:()=> '00000000-0000-0000-0000-000000000000'},isSafeAsset:()=>true,torrentMagnet:()=>false,sql:async(...args)=>{writes.push(args);return[];}});
 vm.runInContext(source+';globalThis.normalizeAvCategory=normalizeAvCategory;',context);
 assert.equal(context.normalizeAvCategory(category),category);
 assert.equal(context.normalizeAvCategory('Conferências & Debates'),category);
@@ -62,3 +62,12 @@ const expectedRowNames=['Filmes & Documentários','Palestras & Debates','Entrevi
 assert.deepEqual(list.children.map(row=>row.attrs['aria-label']).filter(name=>name!=='Adicionados recentemente'),expectedRowNames);
 for(const path of ['public/index.html','public/admin.html'])assert.ok(fs.readFileSync(path,'utf8').includes('<option value="Galeria de imagens">Galeria de Imagens</option>'));
 console.log('PASS title capitalization: every audiovisual row uses capitalized main words, public/admin gallery label capitalized without changing stored category.');
+
+const videoId='TQa0La1YlFw';
+for(const url of ['https://www.youtube.com/watch?v='+videoId,'https://youtu.be/'+videoId,'https://www.youtube.com/embed/'+videoId]){
+ const original={entry_key:'av-existing',title:'Movimento feminista negro no Brasil | Núbia Moreira',section:'Filmes & Documentários',body:'Descrição preservada',metadata:{url,poster:'/poster.png',subtitles:[{lang:'pt',src:'/legenda.vtt'}]}};
+ const mapped=context.mapAudiovisual(original);assert.equal(mapped.category,'Palestras & Debates');assert.equal(mapped.url,url);assert.equal(mapped.poster,original.metadata.poster);assert.equal(mapped.subtitles,original.metadata.subtitles);assert.equal(original.section,'Filmes & Documentários');
+ await context.saveAudiovisual({title:original.title,category:'Filmes & Documentários',url});assert.ok(writes.at(-1).includes('Palestras & Debates'));
+}
+for(const url of ['https://www.youtube.com/watch?v=other-id','https://example.invalid/watch?v='+videoId])assert.equal(context.mapAudiovisual({section:'Filmes & Documentários',metadata:{url}}).category,'Filmes & Documentários');
+console.log('PASS Núbia Moreira: exact YouTube video classified in Palestras & Debates on catalog read/save; links, subtitles and other productions preserved.');
