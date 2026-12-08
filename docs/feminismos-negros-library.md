@@ -33,3 +33,7 @@ Organizado por Maria del Guadalupe Davidson, Kathryn T. Gines e Donna-Dale L. Ma
 ## O que é um nome? Mulherismo, Feminismo Negro e além disso
 
 Artigo de Patricia Hill Collins em *cadernos pagu* (51), 2017, e175118. Tradução: Angela Figueiredo e Jesse Ferrell. Título, autoria, tradutores e ano conferidos na primeira página do PDF; o texto original foi publicado em 1996. A imagem do cartão é a primeira página original integral, renderizada sem capa nova nem recorte e exibida em `object-fit: contain`, com fundo branco. PDF preservado byte a byte: 23 páginas, 134.149 bytes, SHA-256 `02ce3b7372f2263dc66d3b75503e36392eb0f193d75010455f63091922f1867b`. Integra pasta, busca e filtros Português/PDF, como obra distinta do livro *Pensamento feminista negro*.
+
+## Um fim à negligência em relação aos problemas da mulher negra!
+
+Claudia Jones, *Estudos Feministas*, 25(3), 2017, p. 1001–1016. Tradução de Edilza Sotero e Keisha-Khan Y. Perry, confirmada na última página; ensaio original de 1949. A primeira página original foi renderizada integralmente como imagem do cartão, sem recriação ou cortes, no mesmo `object-fit: contain` das demais obras. PDF de 16 páginas preservado byte a byte (85.848 bytes, SHA-256 `990ffdaa0f09ebdc04809f628ced5fbdf5e83b0ace14a5890c0974ea9a723fea`). Versão portuguesa cadastrada separadamente da inglesa, ambas mantidas na pasta, busca e filtros.

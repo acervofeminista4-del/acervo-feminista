@@ -82,6 +82,19 @@
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/o-que-e-um-nome.pdf', size: 134149 }]
+  }, {
+    key: 'negros-um-fim-a-negligencia',
+    title: 'Um fim à negligência em relação aos problemas da mulher negra!',
+    author: 'Claudia Jones',
+    year: 2017,
+    language: 'Português',
+    translator: 'Edilza Sotero e Keisha-Khan Y. Perry',
+    description: 'Estudos Feministas, 25(3), 2017, p. 1001–1016. Tradução do ensaio de 1949. Primeira página original do artigo usada como imagem do cartão.',
+    cover: '/assets/library-covers/feminismos-negros/um-fim-a-negligencia.png',
+    coverAlt: 'Primeira página original de Um fim à negligência em relação aos problemas da mulher negra! — Claudia Jones',
+    coverBackground: '#ffffff',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/um-fim-a-negligencia.pdf', size: 85848 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
