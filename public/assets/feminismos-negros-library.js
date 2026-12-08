@@ -118,6 +118,17 @@
     coverAlt: 'Capa original de How We Get Free: Black Feminism and the Combahee River Collective — Keeanga-Yamahtta Taylor (org.)',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/how-we-get-free.pdf', size: 975618 }]
+  }, {
+    key: 'negros-interseccionalidade',
+    title: 'Interseccionalidade',
+    author: 'Carla Akotirene',
+    year: 2019,
+    language: 'Português',
+    description: 'Sueli Carneiro / Pólen, 2019. Coleção Feminismos Plurais, coordenada por Djamila Ribeiro. Capa original presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/interseccionalidade.png',
+    coverAlt: 'Capa original de Interseccionalidade — Carla Akotirene',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/interseccionalidade.pdf', size: 1245914 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {

@@ -45,3 +45,7 @@ bell hooks, tradução de Bhuvi Libanio, Rosa dos Tempos, 1ª edição, 2019. Da
 ## How We Get Free: Black Feminism and the Combahee River Collective
 
 Organização e introdução de Keeanga-Yamahtta Taylor, Haymarket Books, 2017. Dados conferidos na folha de rosto e créditos do PDF enviado. Capa original de Abby Weintraub, renderizada integralmente da primeira página, sem recriação nem cortes, usando o mesmo `object-fit: contain` das demais obras. PDF preservado byte a byte: 154 páginas, 975.618 bytes, SHA-256 `fa7e9f9f9b8fa1458db99006ab72e482643e2aa3c45b41da2cd803a2b86bdaaf`. Integra pasta, busca e filtros English/PDF, como obra distinta da declaração do Combahee River Collective.
+
+## Interseccionalidade
+
+Carla Akotirene, Sueli Carneiro / Pólen, 2019, coleção Feminismos Plurais coordenada por Djamila Ribeiro. Ano retirado da ficha catalográfica (2019), não do copyright geral (2018). Capa original da primeira página renderizada integralmente, sem recriação nem recorte, usando `object-fit: contain`. PDF preservado byte a byte: 113 páginas, 1.245.914 bytes, SHA-256 `80209510ba667dc4cf3be0e1da8427c735c258031fbbd364c7e1b672f48b36fc`. Integra pasta, busca e filtros Português/PDF.
