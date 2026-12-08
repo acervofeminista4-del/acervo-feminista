@@ -29,9 +29,9 @@
     title: 'An End to the Neglect of the Problems of the Negro Woman',
     author: 'Claudia Jones',
     language: 'English',
-    description: 'Texto digitalizado de Claudia Jones, com apresentação biográfica. A imagem do cartão é a primeira página original do arquivo enviado; PDF preservado.',
-    cover: '/assets/library-covers/feminismos-negros/claudia-jones.png',
-    coverAlt: 'Primeira página original do arquivo de Claudia Jones, com apresentação biográfica',
+    description: 'Texto digitalizado de Claudia Jones, com apresentação biográfica. A imagem do cartão centraliza o título original digitalizado na segunda página; PDF preservado.',
+    cover: '/assets/library-covers/feminismos-negros/claudia-jones-title.png',
+    coverAlt: 'Título original de An End to the Neglect of the Problems of the Negro Woman — Claudia Jones, centralizado na capa',
     coverBackground: '#ffffff',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/claudia-jones.pdf', size: 859817 }]
