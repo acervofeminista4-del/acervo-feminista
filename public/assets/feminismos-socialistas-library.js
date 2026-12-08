@@ -43,6 +43,27 @@
         "size": 4354886
       }
     ]
+  },
+  {
+    "key": "socialistas-desafios-feminismo-marxista",
+    "title": "Os desafios do feminismo marxista na atualidade",
+    "author": "Danilo Enrico Martuscelli (org.)",
+    "year": 2020,
+    "language": "Português",
+    "description": "Dossiê temático organizado por marxismo21. 1ª edição, Chapecó, Coleção marxismo21, 2020. Capa e diagramação: Alexandre Marinho Pimenta (marxismo21).",
+    "cover": "/assets/library-covers/feminismos-socialistas/desafios-feminismo-marxista.png",
+    "coverAlt": "Capa original de Os desafios do feminismo marxista na atualidade — Danilo Enrico Martuscelli (org.)",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/desafios-feminismo-marxista.pdf",
+        "size": 2439314
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
