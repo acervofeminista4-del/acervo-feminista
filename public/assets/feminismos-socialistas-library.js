@@ -43,6 +43,69 @@
         "size": 4354886
       }
     ]
+  },
+  {
+    "key": "socialistas-desafios-feminismo-marxista",
+    "title": "Os desafios do feminismo marxista na atualidade",
+    "author": "Danilo Enrico Martuscelli (org.)",
+    "year": 2020,
+    "language": "Português",
+    "description": "Dossiê temático organizado por marxismo21. 1ª edição, Chapecó, Coleção marxismo21, 2020. Capa e diagramação: Alexandre Marinho Pimenta (marxismo21).",
+    "cover": "/assets/library-covers/feminismos-socialistas/desafios-feminismo-marxista.png",
+    "coverAlt": "Capa original de Os desafios do feminismo marxista na atualidade — Danilo Enrico Martuscelli (org.)",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/desafios-feminismo-marxista.pdf",
+        "size": 2439314
+      }
+    ]
+  },
+  {
+    "key": "socialistas-caliba-historia-na-fogueira-parte-1",
+    "title": "Calibã e a Bruxa de Silvia Federici, ou a História na fogueira — Parte 1",
+    "author": "Yann Kindo e Christophe Darmangeat",
+    "year": 2024,
+    "language": "Português",
+    "description": "Primeira parte da nota de leitura sobre o livro de Silvia Federici. Publicação em português na Crítica Desapiedada, 9 de janeiro de 2024, conforme referência da primeira página. Imagem do cartão: primeira página original do artigo.",
+    "cover": "/assets/library-covers/feminismos-socialistas/caliba-historia-na-fogueira-parte-1.png",
+    "coverAlt": "Primeira página original de Calibã e a Bruxa de Silvia Federici, ou a História na fogueira — Parte 1, Yann Kindo e Christophe Darmangeat",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/caliba-historia-na-fogueira-parte-1.pdf",
+        "size": 915362
+      }
+    ]
+  },
+  {
+    "key": "socialistas-transgender-marxism",
+    "title": "Transgender Marxism",
+    "author": "Jules Joanne Gleeson e Elle O’Rourke (orgs.)",
+    "year": 2021,
+    "language": "English",
+    "description": "Pluto Press, 2021. Organização de Jules Joanne Gleeson e Elle O’Rourke; posfácio de Jordy Rosenberg. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/transgender-marxism.png",
+    "coverAlt": "Capa original de Transgender Marxism — Jules Joanne Gleeson e Elle O’Rourke (orgs.)",
+    "coverAspect": "918/1188",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/transgender-marxism.pdf",
+        "size": 2523132
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
