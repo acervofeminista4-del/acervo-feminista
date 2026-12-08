@@ -61,3 +61,7 @@ Coletivo Combahee River, tradução de Stefania Pereira e Letícia Simões Gomes
 ## Misogynoir Transformed: Black Women’s Digital Resistance
 
 Moya Bailey, New York University Press, 2021. Título, autoria e ano conferidos na folha de rosto e créditos do PDF enviado. Capa original renderizada integralmente da primeira página, sem recriação nem cortes, no mesmo `object-fit: contain` das demais obras. PDF preservado byte a byte: 243 páginas, 2.205.202 bytes, SHA-256 `0c3820b64bd25752c233e5ca00734175aa461466ff5c931533929ac5f862cf17`. Integra pasta, busca e filtros English/PDF.
+
+## The Anarchy of Colored Girls Assembled in a Riotous Manner
+
+Saidiya Hartman, julho de 2018. Referência informada no próprio PDF: *South Atlantic Quarterly*, 117(3), p. 465–490; arquivo da The Anarchist Library. Título, autoria e data conferidos na primeira e última páginas. Folha de rosto original renderizada integralmente como imagem do cartão, sem recriação nem cortes, usando `object-fit: contain` com fundo branco. PDF preservado byte a byte: 22 páginas, 119.322 bytes, SHA-256 `27e1c0264efb27dcae980f42da92ebdbd77565a585e5ec6ebb4ec55f083d8f71`. Integra pasta, busca e filtros English/PDF.
