@@ -148,7 +148,8 @@
       "Enfranchisement of Women",
       "The Enfranchisement of Women"
     ],
-    "cover": "/assets/library-covers/enfranchisement-women.png"
+    "cover": "/assets/library-covers/enfranchisement-women.png",
+    "coverPosition": "center top"
   },
   {
     "title": "Reivindicação dos direitos da mulher",
@@ -188,7 +189,7 @@
   function apply(item) {
     const entry = match(item);
     if (!entry) return item;
-    return { ...item, ...(entry.coverBackground ? { coverBackground: entry.coverBackground } : {}), cover: entry.cover, coverAlt: 'Capa de ' + entry.title + ' — ' + entry.author,
+    return { ...item, ...(entry.coverPosition ? { coverPosition: entry.coverPosition } : {}), ...(entry.coverBackground ? { coverBackground: entry.coverBackground } : {}), cover: entry.cover, coverAlt: 'Capa de ' + entry.title + ' — ' + entry.author,
       tags: [name, ...(item.tags || []).filter(tag => tag !== name)] };
   }
   window.acervoLibraryCollection = { name, covers, match, apply };
