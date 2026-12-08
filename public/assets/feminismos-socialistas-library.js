@@ -299,6 +299,27 @@
         "size": 2942453
       }
     ]
+  },
+  {
+    "key": "socialistas-on-sexuality-as-work",
+    "title": "On Sexuality as Work",
+    "author": "Silvia Federici",
+    "year": 1975,
+    "language": "English",
+    "description": "Ensaio de 1975, conforme a primeira página. Excerto identificado como capítulo 5. Imagem do cartão: primeira página original do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/on-sexuality-as-work.png",
+    "coverAlt": "Primeira página original de On Sexuality as Work — Silvia Federici",
+    "coverAspect": "630/893",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/on-sexuality-as-work.pdf",
+        "size": 379628
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
