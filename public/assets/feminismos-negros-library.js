@@ -1,6 +1,6 @@
 // Only PDFs supplied by the administrator are included; this is not a Drive import.
 (function () {
-  const name = 'Feminismos Negros';
+  const name = 'Feminismos Negros: História, Perspectiva e Crítica';
   const books = [{
     key: 'negros-enegrecer-o-feminismo',
     title: 'Enegrecer o feminismo: a situação da mulher negra na América Latina a partir de uma perspectiva de gênero',

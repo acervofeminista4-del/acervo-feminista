@@ -34,7 +34,7 @@ class Element {
 const nodes=Object.fromEntries(['lib-grid','lib-count','lib-q','lib-format','lib-lang','lib-all','lib-liberal-folder','lib-trans-folder','lib-negros-folder','lib-folder-title'].map(id=>[id,new Element()]));
 vm.runInContext(fs.readFileSync('public/assets/transfeminismos-library.js','utf8'),context);
 // Isolate existing collection fixtures; exercise the real new collection below.
-context.window.acervoFeminismosNegros={name:'Feminismos Negros',merge:items=>items};
+context.window.acervoFeminismosNegros={name:'Feminismos Negros: História, Perspectiva e Crítica',merge:items=>items};
 const callbacks=[];
 const html=fs.readFileSync('public/index.html','utf8');
 const inline=html.match(/<script id="acervo-library-a11y">([\s\S]*?)<\/script>/)[1];
@@ -261,7 +261,7 @@ assert.equal(nodes['lib-negros-folder'].attrs['aria-pressed'],'false');
 for(const page of generatedPages){
  const markup=fs.readFileSync(page,'utf8');
  assert.ok(markup.includes('id="lib-negros-folder"'),page);
- assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=20'),page);
+ assert.ok(markup.includes('/assets/feminismos-negros-library.js?v=21'),page);
 }
 console.log('PASS Sueli Carneiro: supplied PDF, original article first page, immutable deduplication, folder/search/format/language filters, API-offline fallback and all generated pages.');
 
@@ -586,3 +586,7 @@ for(const query of ['Hannah Joy Fischer','White Womanhood','Oppositional Epistem
  assert.equal(card.children[1].children.at(-1).children[0].href,fischer.files[0].src);
 }
 console.log('PASS Fischer: original thesis title page, supplied PDF, metadata and folder/search/filters.');
+
+assert.equal(negros.name,'Feminismos Negros: História, Perspectiva e Crítica');
+for(const book of negros.books)assert.ok(book.tags.includes(negros.name));
+for(const page of generatedPages)assert.ok(fs.readFileSync(page,'utf8').includes('>📁 Feminismos Negros: História, Perspectiva e Crítica</button>'));
