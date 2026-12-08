@@ -194,3 +194,18 @@ for(const query of ['Trans-Exclusionary Feminisms','Greta LaFleur','TSQ']){
 nodes['lib-lang'].value='pt';nodes['lib-trans-folder'].onclick();
 assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 console.log('PASS TSQ renderer: folder, title/author/series search, English/PDF filters, supplied cover and local PDF link work with API offline.');
+
+// The shared Drive folder is embedded independently of the managed catalog.
+const driveFolderId='1Hkoho6EoCuj6NQ7oph_hQD4jIgW9PvOw';
+const generatedPages=['public/index.html',...['secao','categoria','audiovisual'].flatMap(kind=>fs.readdirSync('public/'+kind).filter(slug=>fs.existsSync(`public/${kind}/${slug}/index.html`)).map(slug=>`public/${kind}/${slug}/index.html`))];
+for(const page of generatedPages){
+ const markup=fs.readFileSync(page,'utf8');
+ const library=markup.match(/<section id="section-biblioteca"[\s\S]*?<\/section>/)[0];
+ const drive=library.match(/<details id="lib-drive-folder"[\s\S]*?<\/details>/)[0];
+ assert.ok(drive.includes(`https://drive.google.com/embeddedfolderview?id=${driveFolderId}#list`),page);
+ assert.match(drive,/<iframe[^>]*title="Arquivos da pasta compartilhada no Google Drive"[^>]*aria-describedby="lib-drive-help"[^>]*loading="lazy"[^>]*width="100%"/);
+ assert.ok(drive.includes(`href="https://drive.google.com/drive/folders/${driveFolderId}?usp=drive_link" target="_blank" rel="noopener noreferrer"`),page);
+ assert.match(drive,/não entram na busca e nos filtros do catálogo do site/);
+ assert.ok(library.indexOf('</details>')<library.indexOf('<form id="lib-filters"'),page);
+}
+console.log(`PASS Drive folder: accessible responsive embed and fallback link, separate from catalog search, on ${generatedPages.length} pages.`);
