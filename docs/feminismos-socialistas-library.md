@@ -4,7 +4,7 @@ Coleção local iniciada com o PDF enviado **Coletânea Marxismo & Emancipação
 
 PDF preservado byte a byte: 3.641.778 bytes, SHA-256 `55507ca921e25bda2707d461f88264ce303072b4717b90bf634e7c4ed8028274`. A primeira página foi renderizada integralmente em PNG (893 × 1263), sem recriação nem recorte. O cartão adota essa mesma proporção por `coverAspect`, sem faixas adicionais, cortes ou distorção. Margens da própria página são preservadas.
 
-Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os oito PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
+Integra pasta, busca e filtros Português/PDF mesmo quando a API está indisponível. Combinação por título e autoria normalizados preserva chave, tags e formatos não PDF de registros administrados. Coleção versionada, não editável no painel administrativo. Os nove PDFs enviados foram importados; os demais arquivos listados no Drive ainda não foram enviados.
 
 Verificações: `node scripts/verify-socialistas.mjs`, `node scripts/verify-library-covers.mjs`, `node scripts/verify-transfeminismos.mjs`, `npm run build:seo`.
 
@@ -37,3 +37,7 @@ Taylisi de Souza Corrêa Leite (Taylisi Leite), Editora Contracorrente, São Pau
 ## Italian feminism, workerism and autonomy in the 1970s
 
 Título completo: **Italian feminism, workerism and autonomy in the 1970s: The struggle against unpaid reproductive labour and violence**, Patrick Cuninghame, revista @mnis. Título, autoria e revista confirmados na primeira página. Ano não cadastrado: o nome do arquivo sugere 2008, mas o texto cita acessos de 2009 e não apresenta data inequívoca de publicação. PDF de dez páginas preservado byte a byte (SHA-256 `4ca890a21ec387969408e95eda34abe1442124cb2b1d60a5dd1f4b50ef5c9f4c`). Sem capa editorial separada: primeira página original renderizada integralmente como imagem do cartão, na mesma proporção, sem cortes nem faixas adicionais. Participa da pasta, busca e filtros English/PDF.
+
+## Women and the Subversion of the Community
+
+Mariarosa Dalla Costa e Selma James. Título e autoras conforme a primeira página, sob o cabeçalho The Power of Women and the Subversion of the Community. Não foi presumido ano para esta edição digital. PDF de 36 páginas preservado byte a byte (SHA-256 `04829a76a90b051cac8cdb906157db09ae7878092ed126a1e508dfc1e4839d10`). Primeira página original usada integralmente como capa do cartão, com a mesma proporção da imagem, sem cortes nem faixas adicionais. Participa da pasta, busca por título/autoras e filtros English/PDF.

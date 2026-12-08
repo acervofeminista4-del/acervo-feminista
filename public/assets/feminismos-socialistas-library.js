@@ -169,6 +169,26 @@
         "size": 107576
       }
     ]
+  },
+  {
+    "key": "socialistas-women-subversion-community",
+    "title": "Women and the Subversion of the Community",
+    "author": "Mariarosa Dalla Costa e Selma James",
+    "language": "English",
+    "description": "Texto identificado na primeira página sob o cabeçalho The Power of Women and the Subversion of the Community. Imagem do cartão: primeira página original do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/women-subversion-community.png",
+    "coverAlt": "Primeira página original de Women and the Subversion of the Community — Mariarosa Dalla Costa e Selma James",
+    "coverAspect": "594/918",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/women-subversion-community.pdf",
+        "size": 3756066
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
