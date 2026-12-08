@@ -363,6 +363,28 @@
         "size": 464969
       }
     ]
+  },
+  {
+    "key": "socialistas-teoria-reproducao-social-bhattacharya",
+    "title": "Teoria da reprodução social: remapear a classe, recentralizar a opressão",
+    "author": "Tithi Bhattacharya (org.)",
+    "year": 2023,
+    "language": "Português",
+    "translator": "Juliana Penna",
+    "description": "Elefante, 1ª edição, São Paulo, junho de 2023. Tradução de Juliana Penna. Prefácio de Lise Vogel; inclui contribuição de Nancy Fraser. Capa de Celso Longo e Daniel Trench, original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/teoria-reproducao-social-bhattacharya.png",
+    "coverAlt": "Capa original de Teoria da reprodução social: remapear a classe, recentralizar a opressão — Tithi Bhattacharya",
+    "coverAspect": "918/1188",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/teoria-reproducao-social-bhattacharya.pdf",
+        "size": 1854444
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
