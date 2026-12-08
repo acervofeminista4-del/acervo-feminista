@@ -255,6 +255,28 @@
         "size": 895078
       }
     ]
+  },
+  {
+    "key": "socialistas-comunismo-e-familia",
+    "title": "O Comunismo e a Família",
+    "author": "Alexandra Kollontai",
+    "year": 1920,
+    "language": "Português",
+    "translator": "Carlos Henrique",
+    "description": "Texto de 1920. Fonte indicada no PDF: The Marxists Internet Archive. Tradução de Carlos Henrique. Imagem do cartão: primeira página original do arquivo enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/comunismo-e-familia.png",
+    "coverAlt": "Primeira página original de O Comunismo e a Família — Alexandra Kollontai",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/comunismo-e-familia.pdf",
+        "size": 182691
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
