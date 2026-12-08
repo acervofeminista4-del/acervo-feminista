@@ -233,6 +233,28 @@
         "size": 703251
       }
     ]
+  },
+  {
+    "key": "socialistas-feminismo-para-os-99",
+    "title": "Feminismo para os 99%: um manifesto",
+    "author": "Cinzia Arruzza, Tithi Bhattacharya e Nancy Fraser",
+    "year": 2019,
+    "language": "Português",
+    "translator": "Heci Regina Candiani",
+    "description": "Boitempo, 1ª edição, São Paulo, 2019. Prefácio à edição brasileira de Talíria Petrone. Capa de Hallina Beltrão, original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/feminismo-para-os-99.png",
+    "coverAlt": "Capa original de Feminismo para os 99%: um manifesto — Cinzia Arruzza, Tithi Bhattacharya e Nancy Fraser",
+    "coverAspect": "918/1188",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/feminismo-para-os-99.pdf",
+        "size": 895078
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
