@@ -200,6 +200,17 @@
     coverAlt: 'Capa original de Sojourning for Freedom — Erik S. McDuffie',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/sojourning-for-freedom.pdf', size: 2301710 }]
+  }, {
+    key: 'negros-afterlife-reproductive-slavery',
+    title: 'The Afterlife of Reproductive Slavery: Biocapitalism and Black Feminism’s Philosophy of History',
+    author: 'Alys Eve Weinbaum',
+    year: 2019,
+    language: 'English',
+    description: 'Duke University Press, 2019. Capa original presente no PDF enviado. Arte: Senga Nengudi, Performance Piece (1978); fotografia de Harmon Outlaw.',
+    cover: '/assets/library-covers/feminismos-negros/afterlife-reproductive-slavery.png',
+    coverAlt: 'Capa original de The Afterlife of Reproductive Slavery — Alys Eve Weinbaum',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/afterlife-reproductive-slavery.pdf', size: 2855699 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
