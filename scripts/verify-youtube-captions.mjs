@@ -134,7 +134,7 @@ const cardContext=vm.createContext({
 });
 vm.runInContext(html.slice(html.indexOf(' function makeCard('),html.indexOf(' function makeRow('))+';globalThis.card=makeCard;',cardContext);
 api.setCloud([amanda]);const widescreen=api.read().find(x=>x.key===amanda.key);
-assert.equal(cardContext.card(widescreen,0).attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem)');
+assert.equal(cardContext.card(widescreen,0).attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem);align-self:flex-start');
 assert.equal(cardContext.card({...amanda,posterAspect:undefined},0).attrs.style,undefined);
 console.log('PASS Amanda card: actual renderer uses responsive 16:9 only for this production, all other cards retain default geometry.');
 
@@ -147,7 +147,7 @@ for(const url of [nubiaUrl,'youtube.com/watch?v=TQa0La1YlFw','https://youtu.be/T
  assert.equal(found.posterAspect,'16/9');assert.equal(found.posterFit,'contain');
  assert.equal(found.poster,'/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');assert.equal(found.url,url);assert.equal(found.category,original.category);assert.equal(found.subtitles,original.subtitles);
  assert.equal(original.posterAspect,undefined);
- const card=cardContext.card(found,0);assert.equal(card.attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem)');
+ const card=cardContext.card(found,0);assert.equal(card.attrs.style,'aspect-ratio:16/9;width:min(80vw,28rem);align-self:flex-start');
  assert.equal(card.children[0].attrs.style,'object-fit:contain;background:#000');assert.equal(card.children[0].src,'/assets/audiovisual/nubia-moreira-movimento-feminista-negro-16-9.png');
 }
 for(const url of ['https://www.youtube.com/watch?v=other-video','https://example.invalid/watch?v=TQa0La1YlFw']){
