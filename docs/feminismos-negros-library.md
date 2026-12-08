@@ -49,3 +49,7 @@ Organização e introdução de Keeanga-Yamahtta Taylor, Haymarket Books, 2017. 
 ## Interseccionalidade
 
 Carla Akotirene, Sueli Carneiro / Pólen, 2019, coleção Feminismos Plurais coordenada por Djamila Ribeiro. Ano retirado da ficha catalográfica (2019), não do copyright geral (2018). Capa original da primeira página renderizada integralmente, sem recriação nem recorte, usando `object-fit: contain`. PDF preservado byte a byte: 113 páginas, 1.245.914 bytes, SHA-256 `80209510ba667dc4cf3be0e1da8427c735c258031fbbd364c7e1b672f48b36fc`. Integra pasta, busca e filtros Português/PDF.
+
+## Irmã outsider: ensaios e conferências
+
+Audre Lorde, tradução de Stephanie Borges, Autêntica Editora, 1ª edição, 2019. Dados confirmados nos créditos e ficha catalográfica do PDF enviado. Capa original de Diogo Droschi sobre imagem de Jack Mitchell/Getty Images, renderizada integralmente da primeira página, sem recriação nem cortes, usando o mesmo `object-fit: contain` das outras obras. PDF preservado byte a byte: 244 páginas, 1.760.461 bytes, SHA-256 `28c6ba503598cf62e8d1e24b10e2ee3e2b7e3386babe1d441e84a7ab28398405`. Integra pasta, busca e filtros Português/PDF.

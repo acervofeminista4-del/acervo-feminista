@@ -129,6 +129,18 @@
     coverAlt: 'Capa original de Interseccionalidade — Carla Akotirene',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/interseccionalidade.pdf', size: 1245914 }]
+  }, {
+    key: 'negros-irma-outsider',
+    title: 'Irmã outsider: ensaios e conferências',
+    author: 'Audre Lorde',
+    year: 2019,
+    language: 'Português',
+    translator: 'Stephanie Borges',
+    description: 'Autêntica Editora, 1ª edição, 2019. Capa original de Diogo Droschi sobre imagem de Jack Mitchell/Getty Images, presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/irma-outsider.png',
+    coverAlt: 'Capa original de Irmã outsider: ensaios e conferências — Audre Lorde',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/irma-outsider.pdf', size: 1760461 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
