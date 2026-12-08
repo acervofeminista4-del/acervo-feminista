@@ -24,7 +24,7 @@ Declaração do Combahee River Collective, 1977, em inglês. Título, autoria e 
 
 ## Pensamento feminista negro
 
-**Pensamento feminista negro: conhecimento, consciência e a política do empoderamento**, de **Patricia Hill Collins**, tradução de **Jamille Pinheiro Dias**, Boitempo, 1ª edição, 2019. Dados conferidos na ficha catalográfica e créditos do PDF enviado. A capa original, creditada a Flávia Bomfim, é a primeira página do arquivo e foi renderizada integralmente, sem arte criada ou recorte, com o mesmo `object-fit: contain` das demais obras. PDF preservado byte a byte: 589 páginas, 3.738.998 bytes, SHA-256 `f98c88912c63bfc7e5de2329cd67045d18206f907930e4142a8a48b52917439b`. Obra integrada à pasta, busca, idioma e formato.
+**Pensamento feminista negro: conhecimento, consciência e a política do empoderamento**, de **Patricia Hill Collins**, tradução de **Jamille Pinheiro Dias**, Boitempo, 1ª edição, 2019. Dados conferidos na ficha catalográfica e créditos do PDF enviado. A capa original, creditada a Flávia Bomfim, é a primeira página do arquivo e foi renderizada integralmente, sem arte criada ou recorte, com preenchimento `object-fit: cover` solicitado posteriormente. PDF preservado byte a byte: 589 páginas, 3.738.998 bytes, SHA-256 `f98c88912c63bfc7e5de2329cd67045d18206f907930e4142a8a48b52917439b`. Obra integrada à pasta, busca, idioma e formato.
 
 ## Convergences: Black Feminism and Continental Philosophy
 
@@ -40,7 +40,7 @@ Claudia Jones, *Estudos Feministas*, 25(3), 2017, p. 1001–1016. Tradução de 
 
 ## E eu não sou uma mulher? Mulheres negras e feminismo
 
-bell hooks, tradução de Bhuvi Libanio, Rosa dos Tempos, 1ª edição, 2019. Dados conferidos nos créditos e ficha catalográfica do PDF enviado. Capa substituída pela imagem enviada separadamente pela administradora (181 × 279 px), preservada byte a byte em `e-eu-nao-sou-uma-mulher-v2.png`. Apenas este cartão usa `coverFit: cover`: preenche toda a área 2:3, centralizado, sem distorção e com pequeno recorte vertical quando necessário. O ajuste também é preservado ao combinar registros gerenciados. PDF preservado byte a byte: 286 páginas, 1.571.529 bytes, SHA-256 `3947e35ad3f5d4a59fdb36b125adbf240d1ab7609c034a04c08c81a3ad684713`. Integra pasta, busca e filtros Português/PDF.
+bell hooks, tradução de Bhuvi Libanio, Rosa dos Tempos, 1ª edição, 2019. Dados conferidos nos créditos e ficha catalográfica do PDF enviado. Capa substituída pela imagem enviada separadamente pela administradora (181 × 279 px), preservada byte a byte em `e-eu-nao-sou-uma-mulher-v2.png`. Este cartão usa `coverFit: cover`: preenche toda a área 2:3, centralizado, sem distorção e com pequeno recorte vertical quando necessário. O ajuste também é preservado ao combinar registros gerenciados. PDF preservado byte a byte: 286 páginas, 1.571.529 bytes, SHA-256 `3947e35ad3f5d4a59fdb36b125adbf240d1ab7609c034a04c08c81a3ad684713`. Integra pasta, busca e filtros Português/PDF.
 
 ## How We Get Free: Black Feminism and the Combahee River Collective
 
@@ -48,11 +48,11 @@ Organização e introdução de Keeanga-Yamahtta Taylor, Haymarket Books, 2017. 
 
 ## Interseccionalidade
 
-Carla Akotirene, Sueli Carneiro / Pólen, 2019, coleção Feminismos Plurais coordenada por Djamila Ribeiro. Ano retirado da ficha catalográfica (2019), não do copyright geral (2018). Capa original da primeira página renderizada integralmente, sem recriação nem recorte, usando `object-fit: contain`. PDF preservado byte a byte: 113 páginas, 1.245.914 bytes, SHA-256 `80209510ba667dc4cf3be0e1da8427c735c258031fbbd364c7e1b672f48b36fc`. Integra pasta, busca e filtros Português/PDF.
+Carla Akotirene, Sueli Carneiro / Pólen, 2019, coleção Feminismos Plurais coordenada por Djamila Ribeiro. Ano retirado da ficha catalográfica (2019), não do copyright geral (2018). Capa original da primeira página renderizada integralmente, sem recriação nem recorte, usando `object-fit: cover` solicitado posteriormente. PDF preservado byte a byte: 113 páginas, 1.245.914 bytes, SHA-256 `80209510ba667dc4cf3be0e1da8427c735c258031fbbd364c7e1b672f48b36fc`. Integra pasta, busca e filtros Português/PDF.
 
 ## Irmã outsider: ensaios e conferências
 
-Audre Lorde, tradução de Stephanie Borges, Autêntica Editora, 1ª edição, 2019. Dados confirmados nos créditos e ficha catalográfica do PDF enviado. Capa original de Diogo Droschi sobre imagem de Jack Mitchell/Getty Images, renderizada integralmente da primeira página, sem recriação nem cortes, usando o mesmo `object-fit: contain` das outras obras. PDF preservado byte a byte: 244 páginas, 1.760.461 bytes, SHA-256 `28c6ba503598cf62e8d1e24b10e2ee3e2b7e3386babe1d441e84a7ab28398405`. Integra pasta, busca e filtros Português/PDF.
+Audre Lorde, tradução de Stephanie Borges, Autêntica Editora, 1ª edição, 2019. Dados confirmados nos créditos e ficha catalográfica do PDF enviado. Capa original de Diogo Droschi sobre imagem de Jack Mitchell/Getty Images, renderizada integralmente da primeira página, sem recriação nem cortes, usando `object-fit: cover` solicitado posteriormente. PDF preservado byte a byte: 244 páginas, 1.760.461 bytes, SHA-256 `28c6ba503598cf62e8d1e24b10e2ee3e2b7e3386babe1d441e84a7ab28398405`. Integra pasta, busca e filtros Português/PDF.
 
 ## Manifesto do Coletivo Combahee River
 
@@ -84,4 +84,8 @@ Angela Davis, tradução de Heci Regina Candiani, Boitempo, 1ª edição, 2016. 
 
 ## Fundos ajustados às capas
 
-Cada uma das 19 capas recebe `coverBackground` correspondente à mediana RGB dos pixels nas faixas de cinco pixels das quatro bordas da imagem. Folhas de rosto e capas com bordas brancas permanecem com fundo branco. O ajuste fica restrito a esta coleção; capas e PDFs permanecem intactos. As demais capas mantêm `object-fit: contain`, centralizado, sem cortes ou distorção; a exceção de bell hooks está descrita acima. A cor também é preservada ao combinar registros gerenciados.
+Cada uma das 19 capas recebe `coverBackground` correspondente à mediana RGB dos pixels nas faixas de cinco pixels das quatro bordas da imagem. Folhas de rosto e capas com bordas brancas permanecem com fundo branco. O ajuste fica restrito a esta coleção; capas e PDFs permanecem intactos. As demais capas mantêm `object-fit: contain`, centralizado, sem cortes ou distorção; as quatro exceções estão descritas nesta página. A cor também é preservada ao combinar registros gerenciados.
+
+## Preenchimento dos cartões
+
+A pedido da administradora, **Interseccionalidade**, **Pensamento feminista negro** e **Irmã outsider** também usam `coverFit: cover`, como a capa de bell hooks. As imagens preenchem o quadro 2:3, centralizadas e sem distorção, com eventual recorte das bordas para não deixar faixas vazias. O ajuste persiste ao combinar registros administrados. Imagens e PDFs não foram alterados; as demais obras mantêm o ajuste anterior.

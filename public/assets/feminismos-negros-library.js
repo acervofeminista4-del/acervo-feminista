@@ -57,6 +57,7 @@
     description: 'Boitempo, 1ª edição, 2019. Capa original de Flávia Bomfim, presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/pensamento-feminista-negro.png',
     coverAlt: 'Capa original de Pensamento feminista negro — Patricia Hill Collins',
+    coverFit: 'cover',
     coverBackground: '#bebcc5',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/pensamento-feminista-negro.pdf', size: 3738998 }]
@@ -133,6 +134,7 @@
     description: 'Sueli Carneiro / Pólen, 2019. Coleção Feminismos Plurais, coordenada por Djamila Ribeiro. Capa original presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/interseccionalidade.png',
     coverAlt: 'Capa original de Interseccionalidade — Carla Akotirene',
+    coverFit: 'cover',
     coverBackground: '#243581',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/interseccionalidade.pdf', size: 1245914 }]
@@ -146,6 +148,7 @@
     description: 'Autêntica Editora, 1ª edição, 2019. Capa original de Diogo Droschi sobre imagem de Jack Mitchell/Getty Images, presente no PDF enviado.',
     cover: '/assets/library-covers/feminismos-negros/irma-outsider.png',
     coverAlt: 'Capa original de Irmã outsider: ensaios e conferências — Audre Lorde',
+    coverFit: 'cover',
     coverBackground: '#231f3c',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/irma-outsider.pdf', size: 1760461 }]
