@@ -6,7 +6,7 @@ A imagem do cartão é a primeira página original do artigo, renderizada direta
 
 O PDF em `public/livros/feminismos-negros/enegrecer-o-feminismo.pdf` foi preservado byte a byte (SHA-256 `3ca5d0a473c9d14a59a6c21180e86eb853f2338e1d618c0f90a698faf5b442d9`, 73.008 bytes). A coleção versionada não é editável no painel administrativo. A pasta, a busca, o idioma e o formato combinam com os demais filtros, inclusive se a API do catálogo estiver indisponível. Correspondência exata de título/autoria evita duplicação de registros gerenciados, preservando sua chave, outros formatos e tags.
 
-A incorporação do Drive continua disponível para os demais arquivos ainda não enviados; eles não foram importados nem receberam capas fictícias.
+A incorporação e o link da pasta do Drive foram removidos da Biblioteca a pedido da administradora. A coleção local continua disponível com as 19 obras enviadas; arquivos do Drive não enviados não foram importados.
 
 Verificação: `node scripts/verify-library-covers.mjs`, `node scripts/verify-transfeminismos.mjs` e `npm run build:seo`. Validação visual no preview segue bloqueada pela regra existente que redireciona `*.vercel.app` para produção; ela não foi alterada.
 
