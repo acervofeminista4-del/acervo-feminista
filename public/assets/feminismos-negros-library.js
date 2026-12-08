@@ -107,6 +107,17 @@
     coverAlt: 'Capa original de E eu não sou uma mulher? Mulheres negras e feminismo — bell hooks',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/e-eu-nao-sou-uma-mulher.pdf', size: 1571529 }]
+  }, {
+    key: 'negros-how-we-get-free',
+    title: 'How We Get Free: Black Feminism and the Combahee River Collective',
+    author: 'Keeanga-Yamahtta Taylor (org.)',
+    year: 2017,
+    language: 'English',
+    description: 'Haymarket Books, 2017. Organização e introdução de Keeanga-Yamahtta Taylor. Capa original de Abby Weintraub, presente no PDF enviado.',
+    cover: '/assets/library-covers/feminismos-negros/how-we-get-free.png',
+    coverAlt: 'Capa original de How We Get Free: Black Feminism and the Combahee River Collective — Keeanga-Yamahtta Taylor (org.)',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/how-we-get-free.pdf', size: 975618 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
