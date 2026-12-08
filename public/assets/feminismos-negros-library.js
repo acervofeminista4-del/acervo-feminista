@@ -211,6 +211,18 @@
     coverAlt: 'Capa original de The Afterlife of Reproductive Slavery — Alys Eve Weinbaum',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/afterlife-reproductive-slavery.pdf', size: 2855699 }]
+  }, {
+    key: 'negros-white-womanhood',
+    title: 'White Womanhood: Finding Oppositional Epistemologies and Community at the Intersection of Whiteness and Womanhood',
+    author: 'Hannah Joy Fischer',
+    year: 2023,
+    language: 'English',
+    description: 'Tese de doutorado em Educação, University of San Francisco, 2023. Folha de rosto original da tese (segunda página do PDF) usada como imagem do cartão.',
+    cover: '/assets/library-covers/feminismos-negros/white-womanhood.png',
+    coverAlt: 'Folha de rosto original de White Womanhood — Hannah Joy Fischer, University of San Francisco, 2023',
+    coverBackground: '#ffffff',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/white-womanhood.pdf', size: 981618 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
