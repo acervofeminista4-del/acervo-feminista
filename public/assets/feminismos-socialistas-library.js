@@ -189,6 +189,28 @@
         "size": 3756066
       }
     ]
+  },
+  {
+    "key": "socialistas-dossie-sylvia-pankhurst",
+    "title": "Dossiê Sylvia Pankhurst",
+    "author": "Sylvia Pankhurst; Maria Teresa Mhereb (apresentação)",
+    "year": 2021,
+    "language": "Português",
+    "translator": "Helena Barbosa e Maria Teresa Mhereb",
+    "description": "LUCÍA, São Paulo, v. 1, n. 1, março de 2021. Seleção dos textos, tradução e notas de Helena Barbosa e Maria Teresa Mhereb. Reúne três artigos de Sylvia Pankhurst, de 1914, 1921 e 1924. Imagem do cartão: primeira página original do dossiê.",
+    "cover": "/assets/library-covers/feminismos-socialistas/dossie-sylvia-pankhurst.png",
+    "coverAlt": "Primeira página original de Dossiê Sylvia Pankhurst — revista LUCÍA, 2021",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/dossie-sylvia-pankhurst.pdf",
+        "size": 2314799
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
