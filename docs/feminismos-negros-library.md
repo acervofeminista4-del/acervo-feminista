@@ -53,3 +53,7 @@ Carla Akotirene, Sueli Carneiro / Pólen, 2019, coleção Feminismos Plurais coo
 ## Irmã outsider: ensaios e conferências
 
 Audre Lorde, tradução de Stephanie Borges, Autêntica Editora, 1ª edição, 2019. Dados confirmados nos créditos e ficha catalográfica do PDF enviado. Capa original de Diogo Droschi sobre imagem de Jack Mitchell/Getty Images, renderizada integralmente da primeira página, sem recriação nem cortes, usando o mesmo `object-fit: contain` das outras obras. PDF preservado byte a byte: 244 páginas, 1.760.461 bytes, SHA-256 `28c6ba503598cf62e8d1e24b10e2ee3e2b7e3386babe1d441e84a7ab28398405`. Integra pasta, busca e filtros Português/PDF.
+
+## Manifesto do Coletivo Combahee River
+
+Coletivo Combahee River, tradução de Stefania Pereira e Letícia Simões Gomes, *Plural*, v. 26, n. 1, 2019, p. 197–207. Documento original de abril de 1977; ano do registro corresponde à tradução de 2019. Metadados conferidos na primeira página do anexo. Essa página original foi renderizada integralmente como imagem do cartão, sem recriação nem cortes, usando `object-fit: contain` e fundo branco. PDF preservado byte a byte: 11 páginas, 578.550 bytes, SHA-256 `888464f1102a4499c37d63f8cd23cebc58a8726a3c0ee3457f152e8a131f7c4a`. Tradução mantida separada do manifesto em inglês e da coletânea *How We Get Free*, com pasta, busca e filtros Português/PDF.

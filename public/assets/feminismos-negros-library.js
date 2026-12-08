@@ -141,6 +141,19 @@
     coverAlt: 'Capa original de Irmã outsider: ensaios e conferências — Audre Lorde',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/irma-outsider.pdf', size: 1760461 }]
+  }, {
+    key: 'negros-manifesto-combahee-pt',
+    title: 'Manifesto do Coletivo Combahee River',
+    author: 'Coletivo Combahee River',
+    year: 2019,
+    language: 'Português',
+    translator: 'Stefania Pereira e Letícia Simões Gomes',
+    description: 'Plural, v. 26, n. 1, 2019, p. 197–207. Tradução do documento de abril de 1977. Primeira página original do artigo usada como imagem do cartão.',
+    cover: '/assets/library-covers/feminismos-negros/manifesto-combahee-river-pt.png',
+    coverAlt: 'Primeira página original de Manifesto do Coletivo Combahee River — tradução em português na revista Plural',
+    coverBackground: '#ffffff',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/manifesto-combahee-river-pt.pdf', size: 578550 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
