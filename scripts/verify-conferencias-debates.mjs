@@ -16,7 +16,7 @@ assert.ok(!saved.error);assert.ok(writes.length);assert.ok(writes.some(args=>arg
 const html=fs.readFileSync('public/index.html','utf8');
 class Element{constructor(){this.children=[];this.attrs={};this.style={};this.listeners={};}append(...x){this.children.push(...x)}setAttribute(k,v){this.attrs[k]=v}addEventListener(k,v){this.listeners[k]=v}}
 const list=new Element();let selected;
-const ui=vm.createContext({document:{createTextNode:text=>({textContent:text})},window:{addEventListener(){}},requestAnimationFrame(){},el:(t,c,x)=>{const e=new Element();e.textContent=x;e.className=c;return e;},icon:()=>new Element(),$:()=>list,read:()=>[{category:'Conferências & Debates',title:'Debate de teste'}],renderBillboard(){},makeCard:item=>({title:item.title}),openManage:cat=>{selected=cat;}});
+const ui=vm.createContext({URL,document:{createTextNode:text=>({textContent:text})},window:{addEventListener(){}},requestAnimationFrame(){},el:(t,c,x)=>{const e=new Element();e.textContent=x;e.className=c;return e;},icon:()=>new Element(),$:()=>list,read:()=>[{category:'Conferências & Debates',title:'Debate de teste'}],renderBillboard(){},makeCard:item=>({title:item.title}),openManage:cat=>{selected=cat;}});
 const constants=html.slice(html.indexOf(' const AV_CATS='),html.indexOf(' function el(tag,cls,text)'));
 vm.runInContext(constants,ui);
 const rows=html.slice(html.indexOf(' function makeRow('),html.indexOf(" document.addEventListener('DOMContentLoaded'",html.indexOf(' function makeRow(')));
@@ -64,10 +64,15 @@ for(const path of ['public/index.html','public/admin.html'])assert.ok(fs.readFil
 console.log('PASS title capitalization: every audiovisual row uses capitalized main words, public/admin gallery label capitalized without changing stored category.');
 
 const videoId='TQa0La1YlFw';
-for(const url of ['https://www.youtube.com/watch?v='+videoId,'https://youtu.be/'+videoId,'https://www.youtube.com/embed/'+videoId]){
+for(const url of ['youtube.com/watch?v='+videoId,'https://www.youtube.com/watch?v='+videoId,'https://youtu.be/'+videoId,'https://www.youtube.com/embed/'+videoId]){
  const original={entry_key:'av-existing',title:'Movimento feminista negro no Brasil | Núbia Moreira',section:'Filmes & Documentários',body:'Descrição preservada',metadata:{url,poster:'/poster.png',subtitles:[{lang:'pt',src:'/legenda.vtt'}]}};
  const mapped=context.mapAudiovisual(original);assert.equal(mapped.category,'Palestras & Debates');assert.equal(mapped.url,url);assert.equal(mapped.poster,original.metadata.poster);assert.equal(mapped.subtitles,original.metadata.subtitles);assert.equal(original.section,'Filmes & Documentários');
  await context.saveAudiovisual({title:original.title,category:'Filmes & Documentários',url});assert.ok(writes.at(-1).includes('Palestras & Debates'));
 }
 for(const url of ['https://www.youtube.com/watch?v=other-id','https://example.invalid/watch?v='+videoId])assert.equal(context.mapAudiovisual({section:'Filmes & Documentários',metadata:{url}}).category,'Filmes & Documentários');
 console.log('PASS Núbia Moreira: exact YouTube video classified in Palestras & Debates on catalog read/save; links, subtitles and other productions preserved.');
+
+ui.read=()=>[{category:'Filmes & Documentários',title:'Núbia Moreira',url:'youtube.com/watch?v=TQa0La1YlFw'}];list.children=[];ui.render();
+assert.equal(list.children.find(row=>row.attrs['aria-label']==='Palestras & Debates').children[0].children[1].textContent,'1 título');
+assert.equal(list.children.find(row=>row.attrs['aria-label']==='Filmes & Documentários').children[0].children[1].textContent,'0 títulos');
+console.log('PASS reported no-protocol URL: server mapping/save and actual frontend place the video exclusively in Palestras & Debates, including stale catalog categories.');
