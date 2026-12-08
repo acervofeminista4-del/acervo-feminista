@@ -64,6 +64,13 @@ vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>se
 nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,21);assert.equal(nodes['lib-folder-title'].textContent,context.window.acervoTransfeminismos.name);
 nodes['lib-q'].value='Marquis Bey';nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
 const frame=nodes['lib-grid'].children[0].children[0].children[0];assert.equal(frame.children.length,2);assert.equal(frame.children[0].attrs['aria-hidden'],'true');assert.ok(frame.children[1].alt.includes('Black Trans Feminism'));
+nodes['lib-q'].value='Transfeminist International';nodes['lib-trans-folder'].onclick();
+assert.equal(nodes['lib-grid'].children.length,1);
+const internationalCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(internationalCard.children[0].children[1].attrs.style,'object-fit:cover;object-position:right center');
+assert.equal(internationalCard.children[0].children[1].src,'/assets/library-covers/transfeminismos/transfeminist-international.jpg');
+assert.equal(internationalCard.children[1].children.at(-1).children[0].href,'/livros/transfeminismos/transfeminist-international.pdf');
+assert.equal(localBooks.filter(book=>book.coverPosition).length,1);
 nodes['lib-q'].value='';nodes['lib-lang'].value='pt';nodes['lib-trans-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,6);
 nodes['lib-lang'].value='';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 console.log('PASS local collection UI: 21 books even if API fails; folder/search/language combine; two-layer cover with decorative background.');

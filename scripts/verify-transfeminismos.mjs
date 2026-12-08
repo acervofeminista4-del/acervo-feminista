@@ -92,3 +92,17 @@ assert.equal(mergedTsq.files[0].src,'/existing-tsq.epub');
 assert.equal(mergedTsq.files[1].src,tsq.files[0].src);
 assert.equal(managedTsq.coverBackground,undefined);
 console.log('PASS TSQ background: border-matched gray survives managed-record merge without changing original record or files.');
+
+// This landscape image includes the back cover; show its right/front panel.
+const international=data.find(book=>book.key==='trans-transfeminist-international');
+assert.equal(international.coverPosition,'right center');
+assert.equal(data.filter(book=>book.coverPosition).length,1);
+const managedInternational={...international,key:'managed-international',coverPosition:undefined,files:[{format:'epub',src:'/keep.epub'}],tags:['existing']};
+const positioned=merge([managedInternational],[international])[0];
+assert.equal(positioned.coverPosition,'right center');
+assert.equal(positioned.key,'managed-international');
+assert.equal(positioned.files[0].src,'/keep.epub');
+assert.equal(positioned.files[1].src,international.files[0].src);
+assert.ok(positioned.tags.includes('existing'));
+assert.equal(managedInternational.coverPosition,undefined);
+console.log('PASS Transfeminist International: right/front panel framing survives managed merge without changing files or source records.');

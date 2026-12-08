@@ -35,3 +35,7 @@ Edição especial de *TSQ: Transgender Studies Quarterly*, volume 9, nº 3 (agos
 ### Fundo do cartão TSQ
 
 O cartão usa `coverBackground: "#363335"`, cinza-escuro calculado pela mediana RGB dos pixels nas faixas de cinco pixels das quatro bordas da capa fornecida. O ajuste usa a propriedade já existente e fica restrito a essa edição, inclusive ao combinar um registro gerenciado. A capa segue inteira em `object-fit: contain`; imagem, PDF e demais cartões não são modificados.
+
+## Título centralizado de Transfeminist International!
+
+A primeira página é uma capa aberta horizontal (800 × 568 px); o título está na metade direita, correspondente à frente do livro. Apenas esta obra usa `coverPosition: right center` no cartão, mantendo `object-fit: cover` e o quadro preenchido. Isso enquadra a frente e centraliza seu título, em vez de recortar o meio da capa aberta. O ajuste é preservado ao combinar registros administrados. Imagem e PDF originais permanecem intactos; as outras capas continuam com o posicionamento central padrão adotado para toda a Biblioteca.
