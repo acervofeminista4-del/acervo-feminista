@@ -106,18 +106,128 @@
         "size": 2523132
       }
     ]
+  },
+  {
+    "key": "socialistas-revolutionary-feminism",
+    "title": "Revolutionary Feminism — Communist Interventions, Volume III",
+    "author": "Communist Research Cluster",
+    "year": 2016,
+    "language": "English",
+    "description": "Communist Interventions, Volume III, 2016. Capa original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/revolutionary-feminism.png",
+    "coverAlt": "Capa original de Revolutionary Feminism — Communist Interventions, Volume III, Communist Research Cluster",
+    "coverAspect": "918/1188",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/revolutionary-feminism.pdf",
+        "size": 1776084
+      }
+    ]
+  },
+  {
+    "key": "socialistas-critica-feminismo-liberal",
+    "title": "Crítica ao feminismo liberal: valor-clivagem e marxismo feminista",
+    "author": "Taylisi Leite",
+    "year": 2020,
+    "language": "Português",
+    "description": "Editora Contracorrente, São Paulo, 2020. Autora: Taylisi de Souza Corrêa Leite. Capa de Maikon Nery, original da primeira página do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/critica-feminismo-liberal.png",
+    "coverAlt": "Capa original de Crítica ao feminismo liberal: valor-clivagem e marxismo feminista — Taylisi Leite",
+    "coverAspect": "918/1188",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica",
+      "Feminismos Liberais: Críticas a corrente, Perspectivas e História"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/critica-feminismo-liberal.pdf",
+        "size": 2998466
+      }
+    ]
+  },
+  {
+    "key": "socialistas-italian-feminism-workerism-autonomy",
+    "title": "Italian feminism, workerism and autonomy in the 1970s: The struggle against unpaid reproductive labour and violence",
+    "author": "Patrick Cuninghame",
+    "language": "English",
+    "description": "Artigo da revista @mnis — Revue de Civilisation Contemporaine de l’Université de Bretagne Occidentale. Imagem do cartão: primeira página original do artigo.",
+    "cover": "/assets/library-covers/feminismos-socialistas/italian-feminism-workerism-autonomy.png",
+    "coverAlt": "Primeira página original de Italian feminism, workerism and autonomy in the 1970s — Patrick Cuninghame",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/italian-feminism-workerism-autonomy.pdf",
+        "size": 107576
+      }
+    ]
+  },
+  {
+    "key": "socialistas-women-subversion-community",
+    "title": "Women and the Subversion of the Community",
+    "author": "Mariarosa Dalla Costa e Selma James",
+    "language": "English",
+    "description": "Texto identificado na primeira página sob o cabeçalho The Power of Women and the Subversion of the Community. Imagem do cartão: primeira página original do PDF enviado.",
+    "cover": "/assets/library-covers/feminismos-socialistas/women-subversion-community.png",
+    "coverAlt": "Primeira página original de Women and the Subversion of the Community — Mariarosa Dalla Costa e Selma James",
+    "coverAspect": "594/918",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/women-subversion-community.pdf",
+        "size": 3756066
+      }
+    ]
+  },
+  {
+    "key": "socialistas-dossie-sylvia-pankhurst",
+    "title": "Dossiê Sylvia Pankhurst",
+    "author": "Sylvia Pankhurst; Maria Teresa Mhereb (apresentação)",
+    "year": 2021,
+    "language": "Português",
+    "translator": "Helena Barbosa e Maria Teresa Mhereb",
+    "description": "LUCÍA, São Paulo, v. 1, n. 1, março de 2021. Seleção dos textos, tradução e notas de Helena Barbosa e Maria Teresa Mhereb. Reúne três artigos de Sylvia Pankhurst, de 1914, 1921 e 1924. Imagem do cartão: primeira página original do dossiê.",
+    "cover": "/assets/library-covers/feminismos-socialistas/dossie-sylvia-pankhurst.png",
+    "coverAlt": "Primeira página original de Dossiê Sylvia Pankhurst — revista LUCÍA, 2021",
+    "coverAspect": "893/1263",
+    "tags": [
+      "Feminismos Comunistas/Socialistas:História, Perspectiva e Crítica"
+    ],
+    "files": [
+      {
+        "format": "pdf",
+        "src": "/livros/feminismos-socialistas/dossie-sylvia-pankhurst.pdf",
+        "size": 2314799
+      }
+    ]
   }
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
     const result = [...managed];
     for (const book of books) {
-      const index = result.findIndex(item => norm(item.title) === norm(book.title) && norm(item.author) === norm(book.author));
+      const index = result.findIndex(item => {
+        if (norm(item.title) === norm(book.title) && norm(item.author) === norm(book.author)) return true;
+        if (book.key !== 'socialistas-critica-feminismo-liberal') return false;
+        return ['critica ao feminismo liberal', norm(book.title)].includes(norm(item.title)) &&
+          ['taylisi leite', 'taylisi de souza correa leite'].includes(norm(item.author));
+      });
       if (index < 0) result.push(book);
       else {
         const item = result[index];
         result[index] = { ...item, cover: book.cover, coverAlt: book.coverAlt, coverAspect: book.coverAspect,
-          tags: [name, ...(item.tags || []).filter(tag => tag !== name)],
+          tags: [...new Set([...book.tags, ...(item.tags || [])])],
           files: [...(item.files || []).filter(file => file.format !== 'pdf'), ...book.files] };
       }
     }
