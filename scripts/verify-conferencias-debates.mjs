@@ -57,3 +57,8 @@ vm.runInContext("read=()=>[{category:'Palestras e Debates',title:'Debate antigo'
 for(const label of ['Palestras & Debates','Aulas & Conferências'])assert.equal(list.children.find(row=>row.attrs['aria-label']===label).children[0].children[1].textContent,'1 título');
 for(const row of list.children)assert.ok(!/ e /i.test(row.attrs['aria-label']),row.attrs['aria-label']);
 console.log('PASS ampersands: all audiovisual row names standardized; previous names preserve their videos.');
+
+const expectedRowNames=['Filmes & Documentários','Palestras & Debates','Entrevistas','Aulas & Conferências','Áudios & Podcasts','Registros de Manifestações','Galeria de Imagens'];
+assert.deepEqual(list.children.map(row=>row.attrs['aria-label']).filter(name=>name!=='Adicionados recentemente'),expectedRowNames);
+for(const path of ['public/index.html','public/admin.html'])assert.ok(fs.readFileSync(path,'utf8').includes('<option value="Galeria de imagens">Galeria de Imagens</option>'));
+console.log('PASS title capitalization: every audiovisual row uses capitalized main words, public/admin gallery label capitalized without changing stored category.');
