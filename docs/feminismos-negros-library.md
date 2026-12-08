@@ -25,3 +25,7 @@ Declaração do Combahee River Collective, 1977, em inglês. Título, autoria e 
 ## Pensamento feminista negro
 
 **Pensamento feminista negro: conhecimento, consciência e a política do empoderamento**, de **Patricia Hill Collins**, tradução de **Jamille Pinheiro Dias**, Boitempo, 1ª edição, 2019. Dados conferidos na ficha catalográfica e créditos do PDF enviado. A capa original, creditada a Flávia Bomfim, é a primeira página do arquivo e foi renderizada integralmente, sem arte criada ou recorte, com o mesmo `object-fit: contain` das demais obras. PDF preservado byte a byte: 589 páginas, 3.738.998 bytes, SHA-256 `f98c88912c63bfc7e5de2329cd67045d18206f907930e4142a8a48b52917439b`. Obra integrada à pasta, busca, idioma e formato.
+
+## Convergences: Black Feminism and Continental Philosophy
+
+Organizado por Maria del Guadalupe Davidson, Kathryn T. Gines e Donna-Dale L. Marcano, SUNY Press, 2010, em inglês. Título, organizadoras e ano conferidos na folha de rosto e créditos do próprio PDF. Capa original renderizada integralmente da primeira página, sem recriação nem recorte, no mesmo `object-fit: contain` das outras obras. Crédito da escultura da capa: Sohail H. Shehada. PDF preservado byte a byte: 282 páginas, 1.426.204 bytes, SHA-256 `6807bc451c312f0c30ad11179a1ca97c914edbfdce3162da572152fa6b55869d`. Integra pasta, busca e filtros de idioma/formato.

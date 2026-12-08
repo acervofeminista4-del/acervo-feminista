@@ -58,6 +58,17 @@
     coverAlt: 'Capa original de Pensamento feminista negro — Patricia Hill Collins',
     tags: [name],
     files: [{ format: 'pdf', src: '/livros/feminismos-negros/pensamento-feminista-negro.pdf', size: 3738998 }]
+  }, {
+    key: 'negros-convergences',
+    title: 'Convergences: Black Feminism and Continental Philosophy',
+    author: 'Maria del Guadalupe Davidson, Kathryn T. Gines e Donna-Dale L. Marcano (orgs.)',
+    year: 2010,
+    language: 'English',
+    description: 'SUNY Press, 2010. SUNY series in Gender Theory. Capa original do PDF enviado; escultura da capa de Sohail H. Shehada.',
+    cover: '/assets/library-covers/feminismos-negros/convergences.png',
+    coverAlt: 'Capa original de Convergences: Black Feminism and Continental Philosophy — Maria del Guadalupe Davidson, Kathryn T. Gines e Donna-Dale L. Marcano (orgs.)',
+    tags: [name],
+    files: [{ format: 'pdf', src: '/livros/feminismos-negros/convergences.pdf', size: 1426204 }]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
