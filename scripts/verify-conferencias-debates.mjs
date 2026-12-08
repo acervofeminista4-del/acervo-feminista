@@ -58,7 +58,7 @@ for(const label of ['Palestras & Debates','Aulas & Conferências'])assert.equal(
 for(const row of list.children)assert.ok(!/ e /i.test(row.attrs['aria-label']),row.attrs['aria-label']);
 console.log('PASS ampersands: all audiovisual row names standardized; previous names preserve their videos.');
 
-const expectedRowNames=['Filmes & Documentários','Palestras & Debates','Entrevistas','Aulas & Conferências','Áudios & Podcasts','Registros de Manifestações','Galeria de Imagens'];
+const expectedRowNames=['Filmes & Documentários','Palestras & Debates','Entrevistas','Aulas & Conferências','Seminário','Áudios & Podcasts','Registros de Manifestações','Galeria de Imagens'];
 assert.deepEqual(list.children.map(row=>row.attrs['aria-label']).filter(name=>name!=='Adicionados recentemente'),expectedRowNames);
 for(const path of ['public/index.html','public/admin.html'])assert.ok(fs.readFileSync(path,'utf8').includes('<option value="Galeria de imagens">Galeria de Imagens</option>'));
 console.log('PASS title capitalization: every audiovisual row uses capitalized main words, public/admin gallery label capitalized without changing stored category.');
@@ -76,3 +76,56 @@ ui.read=()=>[{category:'Filmes & Documentários',title:'Núbia Moreira',url:'you
 assert.equal(list.children.find(row=>row.attrs['aria-label']==='Palestras & Debates').children[0].children[1].textContent,'1 título');
 assert.equal(list.children.find(row=>row.attrs['aria-label']==='Filmes & Documentários').children[0].children[1].textContent,'0 títulos');
 console.log('PASS reported no-protocol URL: server mapping/save and actual frontend place the video exclusively in Palestras & Debates, including stale catalog categories.');
+
+
+// Both forms keep every existing option and submit the new category unchanged.
+const existingCategories=['Filmes & Documentários','Palestras & Debates','Entrevistas','Aulas & Conferências','Áudios','Registros de Manifestações','Galeria de imagens'];
+const categories=[...existingCategories.slice(0,4),'Seminário',...existingCategories.slice(4)];
+function optionValues(page,id){
+ const select=page.match(new RegExp('<select[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)</select>'));
+ assert.ok(select, id);
+ return [...select[1].matchAll(/<option(?: value="([^"]*)")?>([^<]*)<\/option>/g)].map(m=>(m[1]||m[2]).replaceAll('&amp;','&'));
+}
+assert.deepEqual(optionValues(html,'av-category'),categories);
+assert.deepEqual(optionValues(fs.readFileSync('public/admin.html','utf8'),'av-form-category'),categories);
+for(const r of ROUTES)assert.deepEqual(optionValues(fs.readFileSync('public'+routePath(r)+'index.html','utf8'),'av-category'),categories);
+for(const c of categories){
+ assert.equal(context.normalizeAvCategory(c),c);
+ const url='https://example.invalid/seminario.mp4';
+ assert.equal((await context.saveAudiovisual({title:'Teste de categoria',category:c,url,images:[{src:'/teste.png',alt:'Imagem de teste'}]})).ok,true);
+ assert.ok(writes.at(-1).includes(c));
+ assert.equal(context.mapAudiovisual({section:c,metadata:{url}}).category,c);
+}
+vm.runInContext("read=()=>[{category:'Seminário',title:'Seminário de teste'}];",ui);list.children=[];ui.render();
+const seminarRow=list.children.find(row=>row.attrs['aria-label']==='Seminário');
+assert.equal(seminarRow.children[0].children[1].textContent,'1 título');
+seminarRow.children[1].children[1].children.at(-1).listeners.click();assert.equal(selected,'Seminário');
+
+let publicItem;
+const publicFields={'av-title':{value:'Seminário de teste'},'av-category':{value:'Seminário'},'av-url':{value:'https://example.invalid/seminario.mp4'},'av-description':{value:'Descrição preservada'}};
+const publicSubmit=vm.createContext({$:id=>publicFields[id],videoSource:()=>true,window:{acervoAdmin:{saveAudiovisual:async item=>{publicItem=item;return{key:'av-test'};}}},cloudItems:[],render(){},play(){},alert:msg=>assert.fail(msg)});
+const publicHandler=html.slice(html.indexOf("  $('av-add-form')?.addEventListener"),html.indexOf("  $('av-file')?.addEventListener('change',e=>"));
+let onPublicSubmit;
+publicFields['av-add-form']={addEventListener:(type,fn)=>{onPublicSubmit=fn;}};
+vm.runInContext(publicHandler,publicSubmit);
+onPublicSubmit({preventDefault(){},target:{querySelector:()=>null,reset(){}}});
+await new Promise(resolve=>setImmediate(resolve));
+assert.equal(publicItem.category,'Seminário');assert.equal(publicItem.title,'Seminário de teste');
+
+const adminFields={};let onAdminSubmit,adminPayload;
+const adminSource=fs.readFileSync('client/catalog-admin.js','utf8');
+const adminHandler=adminSource.slice(adminSource.indexOf("  $('av-form').addEventListener('submit'"),adminSource.indexOf('  /* ---------- Biblioteca'));
+const adminSubmit=vm.createContext({
+ $:id=>adminFields[id]??={value:'',addEventListener:(type,fn)=>{onAdminSubmit=fn;}},
+ mediaUploader:{isBusy:()=>false,hasSelection:()=>false},avImages:[],avSubs:{},
+ api:async(path,options)=>{adminPayload=JSON.parse(options.body);return{key:'av-test'};},
+ message:(id,msg,kind)=>{assert.notEqual(kind,'error',msg);},loadAv(){},
+});
+vm.runInContext(adminHandler,adminSubmit);
+adminFields['av-form-category']={value:'Seminário'};
+adminFields['av-form-title']={value:'Seminário de teste'};
+adminFields['av-form-url']={value:'https://example.invalid/seminario.mp4'};
+await onAdminSubmit({preventDefault(){}});
+assert.equal(adminPayload.action,'saveAudiovisual');assert.equal(adminPayload.item.category,'Seminário');
+assert.equal(adminPayload.item.title,'Seminário de teste');
+console.log('PASS Seminário: all seven existing options preserved in both forms and generated pages; real public/admin submit handlers retain the category; server save/read and new audiovisual row verified with mocked persistence.');
