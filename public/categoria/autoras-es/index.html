@@ -3197,7 +3197,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  function withRadicalFolder(item){
   const title=norm(item.title).trim();
   if(!/^scapegoat(?:$|[\s:—–-])/.test(title)||!norm(item.author).includes('andrea dworkin'))return item;
-  return {...item,tags:[RADICAL_FOLDER,...(item.tags||[]).filter(tag=>tag!==RADICAL_FOLDER)]}
+  return {...item,cover:'/assets/library-covers/scapegoat-andrea-dworkin.png',coverAlt:'Capa de Scapegoat: The Jews, Israel and Women’s Liberation — Andrea Dworkin',coverAspect:'362/552',tags:[RADICAL_FOLDER,...(item.tags||[]).filter(tag=>tag!==RADICAL_FOLDER)]}
  }
  let items=[],folderOpen=false;
  function el(t,c,x){const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
