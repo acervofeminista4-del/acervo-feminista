@@ -3205,8 +3205,11 @@ summary: "Entrada submetida ao repositório enciclopédico."
   return {...item,cover:'/assets/library-covers/terfism-zionism-first-page.png',coverAlt:'Primeira página de TERFism, Zionism, and Right-Wing Annihilationism — C. Heike Schotten',coverAspect:'1008/1440',tags:[RADICAL_FOLDER,...(item.tags||[]).filter(tag=>tag!==RADICAL_FOLDER)]}
  }
  function withScumFolder(item){
-  const title=norm(item.title).replace(/[^a-z0-9]+/g,' ').trim();
-  if(!/^(?:scum manifesto|manifesto scum)(?:$| )/.test(title))return item;
+  const title=norm(item.title).replace(/\bs[\s.]*c[\s.]*u[\s.]*m\b/g,'scum').replace(/[^a-z0-9]+/g,' ').trim();
+  const author=norm(item.author).replace(/[^a-z0-9]+/g,' ').trim();
+  const named=/^(?:scum manifesto|scum manifest|manifesto scum|manifest scum)(?:$| )/.test(title);
+  const authored=/\bsolanas\b/.test(author)&&/\bscum\b/.test(title);
+  if(!named&&!authored)return item;
   return {...item,tags:[RADICAL_FOLDER,...(item.tags||[]).filter(tag=>tag!==RADICAL_FOLDER)]}
  }
  let items=[],folderOpen=false;

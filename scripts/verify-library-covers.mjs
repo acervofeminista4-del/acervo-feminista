@@ -725,7 +725,7 @@ console.log('PASS Schotten: first-page cover with native ratio, exact title, ori
 const scumHelper=html.slice(html.indexOf(' function withScumFolder('),html.indexOf(' let items=[],folderOpen=false;'));
 const scumContext=vm.createContext({RADICAL_FOLDER:'Feminismo Radical: História, Perspectiva e Crítica a Corrente',norm:v=>String(v||'').toLowerCase()});
 vm.runInContext(scumHelper+';globalThis.apply=withScumFolder;',scumContext);
-for(const title of ['SCUM Manifesto','Manifesto SCUM','SCUM Manifesto: Valerie Solanas']){
+for(const title of ['SCUM Manifesto','Manifesto SCUM','SCUM Manifesto: Valerie Solanas','Manifesto S.C.U.M.','S.C.U.M. Manifesto','Manifesto - SCUM','SCUM MANIFEST','SCUM','Valerie Solanas — Manifesto SCUM']){
  const original={key:'existing-scum',title,author:'Valerie Solanas',cover:'/existing.png',files:[{format:'pdf',src:'/existing.pdf'}],tags:['Original']};
  const result=scumContext.apply(original);
  assert.equal(result.tags[0],'Feminismo Radical: História, Perspectiva e Crítica a Corrente');assert.ok(result.tags.includes('Original'));
@@ -734,3 +734,9 @@ for(const title of ['SCUM Manifesto','Manifesto SCUM','SCUM Manifesto: Valerie S
 }
 const otherScum={title:'Uma crítica ao SCUM Manifesto',tags:['Original']};assert.equal(scumContext.apply(otherScum),otherScum);
 console.log('PASS SCUM Manifesto: Radical classification, title variants, PDF/cover/identity/tags preserved, unrelated works untouched.');
+
+for(const title of ['SCUM Manifesto','Manifesto S.C.U.M.','S.C.U.M. Manifesto']){
+ const original={title,files:[],tags:[]};assert.equal(scumContext.apply(original).tags[0],'Feminismo Radical: História, Perspectiva e Crítica a Corrente');
+}
+assert.equal(scumContext.apply({title:'SCUM',author:'Outra autora'}).tags,undefined);
+console.log('PASS SCUM spelling variants: dotted acronym, punctuation, reversed order, author-prefixed title and Solanas short title; stored title unchanged.');
