@@ -3202,7 +3202,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
  function withSchottenCover(item){
   const title=norm(item.title).replace(/[^a-z0-9]+/g,' ').trim();
   if(title!=='terfism zionism and right wing annihilationism toward an internationalist genealogy of extinction phobia')return item;
-  return {...item,cover:'/assets/library-covers/terfism-zionism-first-page.png',coverAlt:'Primeira página de TERFism, Zionism, and Right-Wing Annihilationism — C. Heike Schotten',coverAspect:'1008/1440'}
+  return {...item,cover:'/assets/library-covers/terfism-zionism-first-page.png',coverAlt:'Primeira página de TERFism, Zionism, and Right-Wing Annihilationism — C. Heike Schotten',coverAspect:'1008/1440',tags:[RADICAL_FOLDER,...(item.tags||[]).filter(tag=>tag!==RADICAL_FOLDER)]}
  }
  let items=[],folderOpen=false;
  function el(t,c,x){const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}

@@ -711,12 +711,12 @@ console.log('PASS Scapegoat cover: supplied bytes unchanged, native image aspect
 
 
 const schottenHelper=html.slice(html.indexOf(' function withSchottenCover('),html.indexOf(' let items=[],folderOpen=false;'));
-const schottenContext=vm.createContext({norm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()});
+const schottenContext=vm.createContext({RADICAL_FOLDER:'Feminismo Radical: História, Perspectiva e Crítica a Corrente',norm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()});
 vm.runInContext(schottenHelper+';globalThis.apply=withSchottenCover;',schottenContext);
 const article={key:'existing-schotten',title:'TERFism, Zionism, and Right-Wing Annihilationism: Toward an Internationalist Genealogy of Extinction Phobia',author:'C. Heike Schotten',files:[{format:'pdf',src:'/existing-article.pdf'}],tags:['Original'],cover:'/old.jpg'};
 const covered=schottenContext.apply(article);
 assert.equal(covered.cover,'/assets/library-covers/terfism-zionism-first-page.png');assert.equal(covered.coverAspect,'1008/1440');
-assert.equal(covered.files,article.files);assert.equal(covered.tags,article.tags);assert.equal(covered.key,article.key);assert.equal(article.cover,'/old.jpg');
+assert.equal(covered.files,article.files);assert.equal(covered.tags[0],'Feminismo Radical: História, Perspectiva e Crítica a Corrente');assert.ok(covered.tags.includes('Original'));assert.deepEqual(article.tags,['Original']);assert.equal(schottenContext.apply(covered).tags.filter(tag=>tag===covered.tags[0]).length,1);assert.equal(covered.key,article.key);assert.equal(article.cover,'/old.jpg');
 assert.equal(schottenContext.apply({...article,title:'Outro artigo'}).cover,'/old.jpg');
 const schottenPng=fs.readFileSync('public'+covered.cover);assert.equal(schottenPng.readUInt32BE(16),1008);assert.equal(schottenPng.readUInt32BE(20),1440);
 console.log('PASS Schotten: first-page cover with native ratio, exact title, original PDF/tags/identity preserved.');
