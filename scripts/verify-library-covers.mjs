@@ -708,3 +708,15 @@ const scapegoatImage=fs.readFileSync('public/assets/library-covers/scapegoat-and
 assert.equal(createHash('sha256').update(scapegoatImage).digest('hex'),'70fd3544ffd930df7d1bb8fdf4c52a1e1796daed4b955f4ce62b418e2d7cd508');
 assert.equal(classified.coverAspect,scapegoatImage.readUInt32BE(16)+'/'+scapegoatImage.readUInt32BE(20));
 console.log('PASS Scapegoat cover: supplied bytes unchanged, native image aspect, existing PDF and catalog identity retained.');
+
+
+const schottenHelper=html.slice(html.indexOf(' function withSchottenCover('),html.indexOf(' let items=[],folderOpen=false;'));
+const schottenContext=vm.createContext({norm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()});
+vm.runInContext(schottenHelper+';globalThis.apply=withSchottenCover;',schottenContext);
+const article={key:'existing-schotten',title:'TERFism, Zionism, and Right-Wing Annihilationism: Toward an Internationalist Genealogy of Extinction Phobia',author:'C. Heike Schotten',files:[{format:'pdf',src:'/existing-article.pdf'}],tags:['Original'],cover:'/old.jpg'};
+const covered=schottenContext.apply(article);
+assert.equal(covered.cover,'/assets/library-covers/terfism-zionism-first-page.png');assert.equal(covered.coverAspect,'1008/1440');
+assert.equal(covered.files,article.files);assert.equal(covered.tags,article.tags);assert.equal(covered.key,article.key);assert.equal(article.cover,'/old.jpg');
+assert.equal(schottenContext.apply({...article,title:'Outro artigo'}).cover,'/old.jpg');
+const schottenPng=fs.readFileSync('public'+covered.cover);assert.equal(schottenPng.readUInt32BE(16),1008);assert.equal(schottenPng.readUInt32BE(20),1440);
+console.log('PASS Schotten: first-page cover with native ratio, exact title, original PDF/tags/identity preserved.');
