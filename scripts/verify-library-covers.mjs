@@ -688,3 +688,17 @@ assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 nodes['lib-all'].onclick();assert.equal(nodes['lib-radical-folder'].attrs['aria-pressed'],'false');assert.equal(nodes['lib-grid'].children.length,beforeRadical);
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('id="lib-radical-folder"'));
 console.log('PASS Radical folder: exact requested label, selectable empty state, selection reset, existing collection preserved, all generated pages.');
+
+
+// Existing managed Scapegoat is classified, never recreated or stripped of metadata.
+const radicalHelper=html.slice(html.indexOf(' const RADICAL_FOLDER='),html.indexOf(' let items=[],folderOpen=false;'));
+const radicalContext=vm.createContext({norm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()});
+vm.runInContext(radicalHelper+';globalThis.classify=withRadicalFolder;',radicalContext);
+const scapegoat={key:'existing-scapegoat',title:'Scapegoat: The Jews, Israel, and Women’s Liberation',author:'Andrea Dworkin',cover:'/existing-cover.png',files:[{format:'pdf',src:'/existing.pdf'}],tags:['Original']};
+const classified=radicalContext.classify(scapegoat);
+assert.equal(classified.tags[0],'Feminismo Radical: História, Perspectiva e Crítica a Corrente');
+assert.equal(classified.files,scapegoat.files);assert.equal(classified.cover,scapegoat.cover);assert.equal(classified.key,scapegoat.key);
+assert.deepEqual(scapegoat.tags,['Original']);assert.ok(classified.tags.includes('Original'));
+assert.equal(radicalContext.classify(classified).tags.filter(x=>x===classified.tags[0]).length,1);
+for(const other of [{...scapegoat,author:'Outra autora'},{...scapegoat,title:'Whipping Girl: Scapegoating of Femininity'}])assert.equal(radicalContext.classify(other),other);
+console.log('PASS Scapegoat: exact book/author matching, Radical folder tag, original PDF/cover/key/tags preserved, no duplicate classification.');
