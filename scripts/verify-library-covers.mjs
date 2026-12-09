@@ -32,7 +32,7 @@ class Element {
  setAttribute(k,v){this.attrs[k]=v}
  addEventListener(){}
 }
-const nodes=Object.fromEntries(['lib-grid','lib-count','lib-q','lib-format','lib-lang','lib-all','lib-liberal-folder','lib-trans-folder','lib-negros-folder','lib-folder-title'].map(id=>[id,new Element()]));
+const nodes=Object.fromEntries(['lib-grid','lib-count','lib-q','lib-format','lib-lang','lib-all','lib-liberal-folder','lib-trans-folder','lib-negros-folder','lib-radical-folder','lib-folder-title'].map(id=>[id,new Element()]));
 vm.runInContext(fs.readFileSync('public/assets/transfeminismos-library.js','utf8'),context);
 // Isolate existing collection fixtures; exercise the real new collection below.
 context.window.acervoFeminismosNegros={name:'Feminismos Negros: História, Perspectiva e Crítica',merge:items=>items};
@@ -676,3 +676,15 @@ assert.equal(originalJones.cover,'/old.png');assert.equal(originalJones.coverAsp
 assert.equal(mergedJones.key,originalJones.key);
 assert.equal(negros.books.filter(book=>book.coverAspect).length,1);
 console.log('PASS supplied Jones cover: identical uploaded bytes, native aspect ratio, no crop or bands, managed merge, original PDF unchanged.');
+
+
+// New empty folder must not misclassify or remove existing works.
+nodes['lib-q'].value='';nodes['lib-format'].value='';nodes['lib-lang'].value='';nodes['lib-all'].onclick();
+const beforeRadical=nodes['lib-grid'].children.length;
+nodes['lib-radical-folder'].onclick();
+assert.equal(nodes['lib-radical-folder'].attrs['aria-pressed'],'true');
+assert.equal(nodes['lib-folder-title'].textContent,'Feminismo Radical: História, Perspectiva e Crítica a Corrente');
+assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
+nodes['lib-all'].onclick();assert.equal(nodes['lib-radical-folder'].attrs['aria-pressed'],'false');assert.equal(nodes['lib-grid'].children.length,beforeRadical);
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('id="lib-radical-folder"'));
+console.log('PASS Radical folder: exact requested label, selectable empty state, selection reset, existing collection preserved, all generated pages.');
