@@ -1,0 +1,32 @@
+// Local article supplied by the administrator; the original PDF is unchanged.
+(function () {
+  const name = 'Feminismo Radical: História, Perspectiva e Crítica a Corrente';
+  const books = [{
+    key: 'radical-palestinian-womens-disappearing-act',
+    title: 'Palestinian Women’s Disappearing Act: The Suicide Bomber Through Western Feminist Eyes',
+    author: 'Amal Amireh',
+    language: 'English',
+    description: 'Artigo em inglês sobre representações das mulheres palestinas em escritos feministas ocidentais. PDF original de 15 páginas; capa extraída da primeira página do artigo.',
+    cover: '/assets/library-covers/palestinian-womens-disappearing-act-first-page.png',
+    coverAlt: 'Primeira página de Palestinian Women’s Disappearing Act — Amal Amireh',
+    coverAspect: '918/1188',
+    tags: [name],
+    files: [{format: 'pdf', src: '/livros/feminismo-radical/palestinian-womens-disappearing-act.pdf', size: 251338}]
+  }];
+  const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function merge(managed) {
+    const result = [...managed];
+    for (const book of books) {
+      const index = result.findIndex(item => norm(item.title) === norm(book.title) && norm(item.author) === norm(book.author));
+      if (index < 0) result.push(book);
+      else {
+        const item = result[index];
+        result[index] = {...item, cover: book.cover, coverAlt: book.coverAlt, coverAspect: book.coverAspect,
+          tags: [...new Set([...book.tags, ...(item.tags || [])])],
+          files: [...(item.files || []).filter(file => file.format !== 'pdf'), ...book.files]};
+      }
+    }
+    return result;
+  }
+  window.acervoFeminismoRadical = {name, books, merge};
+})();

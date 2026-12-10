@@ -734,3 +734,37 @@ for(const title of ['SCUM Manifesto','Manifesto SCUM','SCUM Manifesto: Valerie S
 }
 const otherScum={title:'Uma crítica ao SCUM Manifesto',tags:['Original']};assert.equal(scumContext.apply(otherScum),otherScum);
 console.log('PASS SCUM Manifesto: Radical classification, title variants, PDF/cover/identity/tags preserved, unrelated works untouched.');
+
+// Supplied Amal Amireh article: local fallback, original PDF and first-page cover.
+vm.runInContext(fs.readFileSync('public/assets/feminismo-radical-library.js','utf8'),context);
+const radical=context.window.acervoFeminismoRadical;
+const amireh=radical.books[0];
+assert.equal(radical.books.length,1);
+assert.equal(amireh.author,'Amal Amireh');
+assert.equal(amireh.tags[0],radical.name);
+assert.equal(createHash('sha256').update(fs.readFileSync('public'+amireh.files[0].src)).digest('hex'),'575eca4a2b0d87831e32b1e347f8b0d1a031ddbea59f36f61c479eb411f77bd5');
+assert.equal(fs.statSync('public'+amireh.files[0].src).size,amireh.files[0].size);
+const amirehCover=fs.readFileSync('public'+amireh.cover);
+assert.equal(amireh.coverAspect,amirehCover.readUInt32BE(16)+'/'+amirehCover.readUInt32BE(20));
+const managedAmireh={...amireh,key:'managed-amireh',title:amireh.title.replace('’',"'"),cover:'/old.png',tags:['Original'],files:[{format:'epub',src:'/original.epub'},{format:'pdf',src:'/old.pdf'}]};
+const mergedAmireh=radical.merge([managedAmireh]);
+assert.equal(mergedAmireh.length,1);assert.equal(mergedAmireh[0].key,'managed-amireh');
+assert.ok(mergedAmireh[0].tags.includes('Original'));assert.equal(mergedAmireh[0].files[0].src,'/original.epub');
+assert.equal(mergedAmireh[0].files[1].src,amireh.files[0].src);assert.equal(managedAmireh.cover,'/old.png');
+assert.equal(radical.merge(mergedAmireh).length,1);
+assert.equal(radical.merge([{...managedAmireh,author:'Outra autora'}]).length,2);
+context.fetch=async()=>{throw new Error('offline')};
+nodes['lib-q'].value='';nodes['lib-format'].value='';nodes['lib-lang'].value='';
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+nodes['lib-radical-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
+for(const query of ['Palestinian','Amal Amireh']){
+ nodes['lib-q'].value=query;nodes['lib-format'].value='pdf';nodes['lib-lang'].value='en';nodes['lib-radical-folder'].onclick();
+ assert.equal(nodes['lib-grid'].children.length,1);
+ const card=nodes['lib-grid'].children[0].children[0];
+ assert.equal(card.children[0].children[1].src,amireh.cover);
+ assert.equal(card.children[0].attrs.style,'aspect-ratio:'+amireh.coverAspect);
+ assert.equal(card.children[1].children.at(-1).children[0].href,amireh.files[0].src);
+}
+nodes['lib-lang'].value='pt';nodes['lib-radical-folder'].onclick();assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('/assets/feminismo-radical-library.js?v=1'));
+console.log('PASS Amal Amireh: identical uploaded PDF, native cover ratio, immutable deduplication, Radical folder/title/author/PDF/English filters, offline fallback and generated pages.');
