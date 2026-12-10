@@ -3220,6 +3220,12 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(!/^gyn ecology(?:$| )/.test(title)||!norm(item.author).includes('mary daly'))return item;
   return {...item,cover:'/assets/library-covers/gyn-ecology-mary-daly.png',coverAlt:'Capa de Gyn/Ecology: The Metaethics of Radical Feminism — Mary Daly',coverAspect:'185/273'}
  }
+ function withAmazonOdysseyCover(item){
+  const title=norm(item.title).replace(/[^a-z0-9]+/g,' ').trim();
+  const author=norm(item.author).replace(/[^a-z0-9]+/g,' ').trim();
+  if(title!=='amazon odyssey'||author!=='ti grace atkinson')return item;
+  return {...item,coverNatural:true}
+ }
  function withLesbianNationCover(item){
   const title=norm(item.title).replace(/[^a-z0-9]+/g,' ').trim();
   if(!/^lesbian nation(?:$| )/.test(title)||norm(item.author).trim()!=='jill johnston')return item;
@@ -3250,7 +3256,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(!items.length){const li=el('li','text-sm text-muted','A biblioteca está sendo montada. As primeiras obras aparecem aqui assim que forem publicadas pela área administrativa.');grid.append(li);return}
   if(!list.length){grid.append(el('li','text-sm text-muted','Nenhuma obra encontrada com esses filtros.'));return}
   list.forEach(it=>{const li=el('li');const card=el('article','lib-card');card.setAttribute('aria-labelledby','lib-t-'+it.key);
-   const cover=el('div','lib-cover');if(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(it.coverBackground||''))cover.setAttribute('style','background-color:'+it.coverBackground);if(/^\d{1,4}\/\d{1,4}$/.test(it.coverAspect||''))cover.setAttribute('style','aspect-ratio:'+it.coverAspect);if(it.cover){const img=document.createElement('img');img.src=it.cover;img.alt=it.coverAlt||('Capa de '+it.title);img.loading='lazy';if(it.coverFit==='cover')img.setAttribute('style','object-fit:cover');if(['right center','center top'].includes(it.coverPosition))img.setAttribute('style','object-fit:cover;object-position:'+it.coverPosition);const backdrop=document.createElement('img');backdrop.src=it.cover;backdrop.alt='';backdrop.className='lib-cover-backdrop';backdrop.loading='lazy';backdrop.setAttribute('aria-hidden','true');cover.append(backdrop,img)}else{const i=el('i','fa-solid fa-book');i.setAttribute('aria-hidden','true');cover.append(i)}
+   const cover=el('div','lib-cover');if(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(it.coverBackground||''))cover.setAttribute('style','background-color:'+it.coverBackground);if(/^\d{1,4}\/\d{1,4}$/.test(it.coverAspect||''))cover.setAttribute('style','aspect-ratio:'+it.coverAspect);if(it.cover){const img=document.createElement('img');img.src=it.cover;img.alt=it.coverAlt||('Capa de '+it.title);img.loading='lazy';if(it.coverFit==='cover')img.setAttribute('style','object-fit:cover');if(['right center','center top'].includes(it.coverPosition))img.setAttribute('style','object-fit:cover;object-position:'+it.coverPosition);const backdrop=document.createElement('img');backdrop.src=it.cover;backdrop.alt='';backdrop.className='lib-cover-backdrop';backdrop.loading='lazy';backdrop.setAttribute('aria-hidden','true');if(it.coverNatural){cover.setAttribute('style','aspect-ratio:auto');img.setAttribute('style','position:relative;height:auto;object-fit:contain;object-position:center')}cover.append(backdrop,img)}else{const i=el('i','fa-solid fa-book');i.setAttribute('aria-hidden','true');cover.append(i)}
    const body=el('div','lib-body');if(it.tags&&it.tags[0])body.append(el('p','lib-coll',it.tags[0]));const h=el('h3',null,it.title);h.id='lib-t-'+it.key;body.append(h);
    const meta=[it.author,it.year,it.language,it.translator?'trad. '+it.translator:''].filter(Boolean).join(' · ');if(meta)body.append(el('p','lib-meta',meta));
    if(it.description)body.append(el('p','lib-desc',it.description));
@@ -3269,7 +3275,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   ]).then(([d,supplied])=>{items=window.acervoFeminismosNegros.merge(window.acervoTransfeminismos.merge((d&&Array.isArray(d.library)?d.library:[]).filter(x=>Array.isArray(x.files)&&x.files.length).map(window.acervoLibraryCollection.apply),supplied||[]));
    if(window.acervoFeminismosSocialistas)items=window.acervoFeminismosSocialistas.merge(items);
    if(window.acervoFeminismoRadical)items=window.acervoFeminismoRadical.merge(items);
-   items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover).map(withBrownmillerFolder).map(withStoneFolder).map(withRaymondFolder).map(withLesbianNationCover);
+   items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover).map(withBrownmillerFolder).map(withStoneFolder).map(withRaymondFolder).map(withLesbianNationCover).map(withAmazonOdysseyCover);
    if(!supplied)$('lib-count').setAttribute('title','Não foi possível carregar a coleção de Transfeminismos. Recarregue para tentar novamente.');
    const s=$('lib-lang');[...new Set(items.map(x=>langCode(x.language)).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;s.append(o)});render()}).catch(()=>{$('lib-count').textContent='Biblioteca indisponível no momento.'})});
 })();
