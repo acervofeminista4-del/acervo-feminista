@@ -946,3 +946,22 @@ assert.equal(lesbianCard.children[0].attrs.style,'aspect-ratio:324/500');
 assert.equal(lesbianCard.children[1].children.at(-1).children[0].href,lesbianNation.files[0].src);
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withLesbianNationCover)'));
 console.log('PASS Lesbian Nation: identical supplied cover, native ratio, title/author safety, immutable metadata and original PDF in actual renderer.');
+
+// Amazon Odyssey: natural image height removes frame cropping and letterboxing.
+vm.runInContext('globalThis.fitAmazon=withAmazonOdysseyCover;',radicalContext);
+const amazon={key:'amazon',title:'Amazon Odyssey',author:'Ti-Grace Atkinson',language:'English',cover:'/original-amazon.jpg',tags:['Original'],files:[{format:'pdf',src:'/original-amazon.pdf'}]};
+const fittedAmazon=radicalContext.fitAmazon(amazon);
+assert.equal(fittedAmazon.coverNatural,true);
+for(const key of ['key','title','author','cover','tags','files'])assert.equal(fittedAmazon[key],amazon[key]);
+assert.equal(amazon.coverNatural,undefined);
+for(const other of [{...amazon,title:'Another Odyssey'},{...amazon,author:'Outra pessoa'}])assert.equal(radicalContext.fitAmazon(other),other);
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[amazon]}});
+nodes['lib-q'].value='Amazon Odyssey';nodes['lib-lang'].value='en';nodes['lib-format'].value='pdf';
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));nodes['lib-all'].onclick();
+const amazonCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(amazonCard.children[0].attrs.style,'aspect-ratio:auto');
+assert.equal(amazonCard.children[0].children[1].attrs.style,'position:relative;height:auto;object-fit:contain;object-position:center');
+assert.equal(amazonCard.children[0].children[1].src,amazon.cover);
+assert.equal(amazonCard.children[1].children.at(-1).children[0].href,amazon.files[0].src);
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withAmazonOdysseyCover)'));
+console.log('PASS Amazon Odyssey: natural aspect, no fixed-height crop/letterbox, original cover/PDF/tags retained, unrelated works untouched.');
