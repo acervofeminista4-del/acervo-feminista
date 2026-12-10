@@ -3220,6 +3220,11 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(!/^gyn ecology(?:$| )/.test(title)||!norm(item.author).includes('mary daly'))return item;
   return {...item,cover:'/assets/library-covers/gyn-ecology-mary-daly.png',coverAlt:'Capa de Gyn/Ecology: The Metaethics of Radical Feminism — Mary Daly',coverAspect:'185/273'}
  }
+ function withStoneFolder(item){
+  const title=norm(item.title).replace(/[^a-z0-9]+/g,' ').trim();
+  if(title!=='the empire strikes back a posttranssexual manifesto'||norm(item.author).trim()!=='sandy stone')return item;
+  return {...item,tags:[RADICAL_FOLDER,...(item.tags||[]).filter(tag=>tag!==RADICAL_FOLDER)]}
+ }
  function withBrownmillerFolder(item){
   const title=norm(item.title).replace(/[^a-z0-9]+/g,' ').trim();
   if(!/^against our will(?:$| )/.test(title)||!norm(item.author).includes('susan brownmiller'))return item;
@@ -3252,7 +3257,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   ]).then(([d,supplied])=>{items=window.acervoFeminismosNegros.merge(window.acervoTransfeminismos.merge((d&&Array.isArray(d.library)?d.library:[]).filter(x=>Array.isArray(x.files)&&x.files.length).map(window.acervoLibraryCollection.apply),supplied||[]));
    if(window.acervoFeminismosSocialistas)items=window.acervoFeminismosSocialistas.merge(items);
    if(window.acervoFeminismoRadical)items=window.acervoFeminismoRadical.merge(items);
-   items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover).map(withBrownmillerFolder);
+   items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover).map(withBrownmillerFolder).map(withStoneFolder);
    if(!supplied)$('lib-count').setAttribute('title','Não foi possível carregar a coleção de Transfeminismos. Recarregue para tentar novamente.');
    const s=$('lib-lang');[...new Set(items.map(x=>langCode(x.language)).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;s.append(o)});render()}).catch(()=>{$('lib-count').textContent='Biblioteca indisponível no momento.'})});
 })();

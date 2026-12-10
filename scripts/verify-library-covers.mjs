@@ -872,3 +872,29 @@ for(const query of ['Against Our Will','Susan Brownmiller']){
 }
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withBrownmillerFolder)'));
 console.log('PASS Brownmiller: Radical classification, title/author safety, immutable tags, original cover/PDF/key preserved and actual folder/search/PDF/English renderer.');
+
+// Sandy Stone: include only the requested English work, preserving its existing collection.
+const stone=localBooks.find(book=>book.key==='trans-empire-strikes-back-en');
+const stoneBefore=JSON.stringify(stone);
+for(const managed of [[],[{...stone,key:'managed-stone',tags:['Original']}]] ){
+ context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?localBooks:{library:managed}});
+ nodes['lib-q'].value=stone.title;nodes['lib-lang'].value='en';nodes['lib-format'].value='pdf';
+ vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+ for(const folder of ['lib-radical-folder','lib-trans-folder','lib-all']){
+  nodes[folder].onclick();
+  assert.equal(nodes['lib-grid'].children.length,1);
+  const card=nodes['lib-grid'].children[0].children[0];
+  assert.equal(card.children[1].children[1].textContent,stone.title);
+  assert.equal(card.children[0].children[1].src,stone.cover);
+  assert.equal(card.children[1].children.at(-1).children[0].href,stone.files[0].src);
+ }
+}
+assert.equal(JSON.stringify(stone),stoneBefore);
+console.log('PASS Sandy Stone: English work visible in Radical and Transfeminismos, no duplicate with managed catalog, original cover/PDF preserved.');
+vm.runInContext('globalThis.classifyStone=withStoneFolder;',radicalContext);
+const classifiedStone=radicalContext.classifyStone(stone);
+assert.equal(classifiedStone.files,stone.files);assert.equal(classifiedStone.key,stone.key);
+assert.ok(classifiedStone.tags.includes(context.window.acervoTransfeminismos.name));
+assert.equal(radicalContext.classifyStone(classifiedStone).tags.filter(tag=>tag===radical.name).length,1);
+for(const other of [{...stone,author:'Outra pessoa'},{...stone,title:'O Império contra-ataca: um manifesto pós-transexual'}, {...stone,title:'Uma crítica a '+stone.title}])assert.equal(radicalContext.classifyStone(other),other);
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withStoneFolder)'));
