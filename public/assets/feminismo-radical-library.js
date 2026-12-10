@@ -19,9 +19,9 @@
     year: 1979,
     language: 'English',
     description: 'Sojourner Truth Organization, Chicago. 2ª impressão, 1979. PDF original de 29 páginas.',
-    cover: '/assets/library-covers/rape-racism-white-womens-movement.png',
-    coverAlt: "Primeira página de Rape, Racism, and the White Women's Movement — Alison Edwards",
-    coverAspect: '1188/918',
+    cover: '/assets/library-covers/rape-racism-white-womens-movement-v2.png',
+    coverAlt: "Capa de Rape, Racism, and the White Women's Movement — Alison Edwards",
+    coverAspect: '183/275',
     tags: [name],
     files: [{format: 'pdf', src: '/livros/feminismo-radical/rape-racism-white-womens-movement.pdf', size: 2000024}]
   }];
