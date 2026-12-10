@@ -766,7 +766,7 @@ for(const query of ['Palestinian','Amal Amireh']){
  assert.equal(card.children[1].children.at(-1).children[0].href,amireh.files[0].src);
 }
 nodes['lib-lang'].value='pt';nodes['lib-radical-folder'].onclick();assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('/assets/feminismo-radical-library.js?v=2'));
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('/assets/feminismo-radical-library.js?v=3'));
 console.log('PASS Amal Amireh: identical uploaded PDF, native cover ratio, immutable deduplication, Radical folder/title/author/PDF/English filters, offline fallback and generated pages.');
 
 // Existing Mary Daly letter: classify and cover without creating a new record/PDF.
@@ -845,3 +845,7 @@ for(const query of [rrwwm.title,'Alison Edwards']){
  assert.equal(card.children[1].children.at(-1).children[0].href,rrwwm.files[0].src);
 }
 console.log('PASS Rape/Racism: original PDF SHA-256, first-page dimensions, metadata, immutable deduplication, local fallback and real folder/title/author/English/PDF rendering.');
+
+assert.equal(createHash('sha256').update(rrwwmImage).digest('hex'),'9a22b362201d44d1a78b81e4997294cceb9521408962a4a38d72e2ae18e700f4');
+assert.equal(rrwwm.coverAspect,'183/275');
+console.log('PASS replacement Rape/Racism cover: exact supplied image, native ratio, original PDF unchanged.');
