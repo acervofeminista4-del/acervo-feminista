@@ -923,3 +923,26 @@ for(const title of ['The Transsexual Empire',raymond.title,'The Transexual Empir
 for(const other of [{...raymond,author:'Outra pessoa'},{...raymond,title:stone.title,author:stone.author},{...raymond,title:'Uma crítica a The Transsexual Empire'}])assert.equal(radicalContext.classifyRaymond(other),other);
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withRaymondFolder)'));
 console.log('PASS Raymond: Radical classification, title/author safety, immutable tags, original cover/PDF/key preserved and actual folder/search/PDF/English renderer.');
+
+// Lesbian Nation: exact supplied cover, native ratio, existing downloads/tags unchanged.
+const lesbianCover=fs.readFileSync('public/assets/library-covers/lesbian-nation.png');
+assert.equal(createHash('sha256').update(lesbianCover).digest('hex'),'6cb8e70914d7a9762197999bcd3a22003ec4cc1b573c91aa3c95e7a41b1f42f7');
+assert.equal(lesbianCover.readUInt32BE(16),324);assert.equal(lesbianCover.readUInt32BE(20),500);
+vm.runInContext('globalThis.coverLesbianNation=withLesbianNationCover;',radicalContext);
+const lesbianNation={key:'existing-lesbian-nation',title:'Lesbian Nation: The Feminist Solution',author:'Jill Johnston',language:'English',cover:'/old-cover.jpg',tags:['Original'],files:[{format:'pdf',src:'/original-lesbian-nation.pdf'}]};
+for(const title of ['Lesbian Nation',lesbianNation.title]){
+ const original={...lesbianNation,title};const result=radicalContext.coverLesbianNation(original);
+ assert.equal(result.cover,'/assets/library-covers/lesbian-nation.png');assert.equal(result.coverAspect,'324/500');
+ for(const key of ['key','title','author','files','tags','language'])assert.equal(result[key],original[key]);
+ assert.equal(original.cover,'/old-cover.jpg');
+}
+for(const other of [{...lesbianNation,author:'Outra pessoa'},{...lesbianNation,title:'Uma crítica a Lesbian Nation'}])assert.equal(radicalContext.coverLesbianNation(other),other);
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[lesbianNation]}});
+nodes['lib-q'].value='Lesbian Nation';nodes['lib-lang'].value='en';nodes['lib-format'].value='pdf';
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));nodes['lib-all'].onclick();
+const lesbianCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(lesbianCard.children[0].children[1].src,'/assets/library-covers/lesbian-nation.png');
+assert.equal(lesbianCard.children[0].attrs.style,'aspect-ratio:324/500');
+assert.equal(lesbianCard.children[1].children.at(-1).children[0].href,lesbianNation.files[0].src);
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withLesbianNationCover)'));
+console.log('PASS Lesbian Nation: identical supplied cover, native ratio, title/author safety, immutable metadata and original PDF in actual renderer.');
