@@ -12,6 +12,18 @@
     coverAspect: '918/1188',
     tags: [name],
     files: [{format: 'pdf', src: '/livros/feminismo-radical/palestinian-womens-disappearing-act.pdf', size: 251338}]
+  }, {
+    key: 'radical-rape-racism-white-womens-movement',
+    title: "Rape, Racism, and the White Women's Movement",
+    author: 'Alison Edwards',
+    year: 1979,
+    language: 'English',
+    description: 'Sojourner Truth Organization, Chicago. 2ª impressão, 1979. PDF original de 29 páginas.',
+    cover: '/assets/library-covers/rape-racism-white-womens-movement.png',
+    coverAlt: "Primeira página de Rape, Racism, and the White Women's Movement — Alison Edwards",
+    coverAspect: '1188/918',
+    tags: [name],
+    files: [{format: 'pdf', src: '/livros/feminismo-radical/rape-racism-white-womens-movement.pdf', size: 2000024}]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
