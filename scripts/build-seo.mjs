@@ -1,5 +1,6 @@
 // Gera uma página estática indexável para cada seção e categoria, atualiza o sitemap
 // e injeta o mapa do site em public/index.html. Execute: npm run build:seo
+import './build-admin-library.mjs';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
