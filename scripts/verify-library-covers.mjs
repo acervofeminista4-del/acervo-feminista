@@ -849,3 +849,26 @@ console.log('PASS Rape/Racism: original PDF SHA-256, first-page dimensions, meta
 assert.equal(createHash('sha256').update(rrwwmImage).digest('hex'),'9a22b362201d44d1a78b81e4997294cceb9521408962a4a38d72e2ae18e700f4');
 assert.equal(rrwwm.coverAspect,'183/275');
 console.log('PASS replacement Rape/Racism cover: exact supplied image, native ratio, original PDF unchanged.');
+
+// Brownmiller: only classify the existing work; preserve files, cover and identity.
+const brownmillerHelper=html.slice(html.indexOf(' function withBrownmillerFolder('),html.indexOf(' let items=[],folderOpen=false;'));
+const brownmillerContext=vm.createContext({RADICAL_FOLDER:radical.name,norm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()});
+vm.runInContext(brownmillerHelper+';globalThis.apply=withBrownmillerFolder;',brownmillerContext);
+const brownmiller={key:'existing-brownmiller',title:'Against Our Will: Men, Women and Rape',author:'Susan Brownmiller',language:'English',cover:'/existing-cover.jpg',tags:['Original'],files:[{format:'pdf',src:'/existing-brownmiller.pdf'}]};
+for(const title of ['Against Our Will','AGAINST OUR WILL: Men, Women, and Rape']){
+ const original={...brownmiller,title};const result=brownmillerContext.apply(original);
+ assert.equal(result.tags[0],radical.name);assert.ok(result.tags.includes('Original'));
+ for(const key of ['key','title','author','cover','files','language'])assert.equal(result[key],original[key]);
+ assert.deepEqual(original.tags,['Original']);assert.equal(brownmillerContext.apply(result).tags.filter(t=>t===radical.name).length,1);
+}
+for(const original of [{...brownmiller,author:'Outra pessoa'},{...brownmiller,title:'Uma crítica a Against Our Will'},{...brownmiller,title:'Rape, Racism, and the White Women\'s Movement'}])assert.equal(brownmillerContext.apply(original),original);
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[brownmiller]}});
+nodes['lib-q'].value='';nodes['lib-lang'].value='en';nodes['lib-format'].value='pdf';
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+for(const query of ['Against Our Will','Susan Brownmiller']){
+ nodes['lib-q'].value=query;nodes['lib-radical-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
+ const card=nodes['lib-grid'].children[0].children[0];assert.equal(card.children[0].children[1].src,brownmiller.cover);
+ assert.equal(card.children[1].children.at(-1).children[0].href,brownmiller.files[0].src);
+}
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withBrownmillerFolder)'));
+console.log('PASS Brownmiller: Radical classification, title/author safety, immutable tags, original cover/PDF/key preserved and actual folder/search/PDF/English renderer.');
