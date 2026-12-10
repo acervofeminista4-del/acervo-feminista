@@ -942,7 +942,7 @@ nodes['lib-q'].value='Lesbian Nation';nodes['lib-lang'].value='en';nodes['lib-fo
 vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));nodes['lib-all'].onclick();
 const lesbianCard=nodes['lib-grid'].children[0].children[0];
 assert.equal(lesbianCard.children[0].children[1].src,'/assets/library-covers/lesbian-nation.png');
-assert.equal(lesbianCard.children[0].attrs.style,'aspect-ratio:324/500');
+assert.equal(lesbianCard.children[0].attrs.style,'aspect-ratio:auto');
 assert.equal(lesbianCard.children[1].children.at(-1).children[0].href,lesbianNation.files[0].src);
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withLesbianNationCover)'));
 console.log('PASS Lesbian Nation: identical supplied cover, native ratio, title/author safety, immutable metadata and original PDF in actual renderer.');
@@ -965,3 +965,16 @@ assert.equal(amazonCard.children[0].children[1].src,amazon.cover);
 assert.equal(amazonCard.children[1].children.at(-1).children[0].href,amazon.files[0].src);
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withAmazonOdysseyCover)'));
 console.log('PASS Amazon Odyssey: natural aspect, no fixed-height crop/letterbox, original cover/PDF/tags retained, unrelated works untouched.');
+
+// Fifteen visible works from the user's screenshots; preserve existing collections and files.
+vm.runInContext('globalThis.recentWorks=RECENT_RADICAL_WORKS;globalThis.classifyRecent=withRecentRadicalWorks;',radicalContext);
+for(const [title,author] of radicalContext.recentWorks){
+ const original={key:'existing',title,author,tags:['Original'],cover:'/original.jpg',files:[{format:'pdf',src:'/original.pdf'}]};
+ const result=radicalContext.classifyRecent(original);
+ assert.equal(result.tags[0],radical.name);assert.ok(result.tags.includes('Original'));assert.equal(result.coverNatural,true);
+ assert.equal(result.files,original.files);assert.equal(result.cover,original.cover);assert.equal(result.key,original.key);
+ assert.deepEqual(original.tags,['Original']);assert.equal(radicalContext.classifyRecent(result).tags.filter(t=>t===radical.name).length,1);
+ assert.equal(radicalContext.classifyRecent({...original,author:'Outra pessoa'}).coverNatural,undefined);
+}
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withRecentRadicalWorks)'));
+console.log('PASS screenshot works: Radical classification, original tags/files/covers preserved, natural cover sizing, all generated pages.');
