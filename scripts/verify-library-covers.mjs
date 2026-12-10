@@ -898,3 +898,28 @@ assert.ok(classifiedStone.tags.includes(context.window.acervoTransfeminismos.nam
 assert.equal(radicalContext.classifyStone(classifiedStone).tags.filter(tag=>tag===radical.name).length,1);
 for(const other of [{...stone,author:'Outra pessoa'},{...stone,title:'O Império contra-ataca: um manifesto pós-transexual'}, {...stone,title:'Uma crítica a '+stone.title}])assert.equal(radicalContext.classifyStone(other),other);
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withStoneFolder)'));
+
+// Janice Raymond: classify the existing book without changing files or other collections.
+const raymond={key:'existing-raymond',title:'The Transsexual Empire: The Making of the She-Male',author:'Janice G. Raymond',language:'English',cover:'/existing-raymond.jpg',tags:['Original'],files:[{format:'pdf',src:'/existing-raymond.pdf'}]};
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?localBooks:{library:[raymond]}});
+nodes['lib-lang'].value='en';nodes['lib-format'].value='pdf';nodes['lib-q'].value=raymond.title;
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+nodes['lib-radical-folder'].onclick();
+assert.equal(nodes['lib-grid'].children.length,1);
+const raymondCard=nodes['lib-grid'].children[0].children[0];
+assert.ok(raymondCard,'Raymond must render as a book in the Radical folder, not an empty state');
+assert.equal(raymondCard.children[1].children[1].textContent,raymond.title);
+assert.equal(raymondCard.children[0].children[1].src,raymond.cover);
+assert.equal(raymondCard.children[1].children.at(-1).children[0].href,raymond.files[0].src);
+vm.runInContext('globalThis.classifyRaymond=withRaymondFolder;',radicalContext);
+for(const title of ['The Transsexual Empire',raymond.title,'The Transexual Empire']){
+ for(const author of ['Janice Raymond','Janice G. Raymond']){
+  const original={...raymond,title,author};const result=radicalContext.classifyRaymond(original);
+  assert.equal(result.tags[0],radical.name);assert.ok(result.tags.includes('Original'));
+  for(const key of ['key','title','author','cover','files','language'])assert.equal(result[key],original[key]);
+  assert.deepEqual(original.tags,['Original']);assert.equal(radicalContext.classifyRaymond(result).tags.filter(t=>t===radical.name).length,1);
+ }
+}
+for(const other of [{...raymond,author:'Outra pessoa'},{...raymond,title:stone.title,author:stone.author},{...raymond,title:'Uma crítica a The Transsexual Empire'}])assert.equal(radicalContext.classifyRaymond(other),other);
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withRaymondFolder)'));
+console.log('PASS Raymond: Radical classification, title/author safety, immutable tags, original cover/PDF/key preserved and actual folder/search/PDF/English renderer.');
