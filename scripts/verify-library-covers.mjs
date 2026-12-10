@@ -768,3 +768,33 @@ for(const query of ['Palestinian','Amal Amireh']){
 nodes['lib-lang'].value='pt';nodes['lib-radical-folder'].onclick();assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('/assets/feminismo-radical-library.js?v=1'));
 console.log('PASS Amal Amireh: identical uploaded PDF, native cover ratio, immutable deduplication, Radical folder/title/author/PDF/English filters, offline fallback and generated pages.');
+
+// Existing Mary Daly letter: classify and cover without creating a new record/PDF.
+const maryHelper=html.slice(html.indexOf(' function withMaryDalyLetter('),html.indexOf(' let items=[],folderOpen=false;'));
+const maryContext=vm.createContext({RADICAL_FOLDER:radical.name,norm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()});
+vm.runInContext(maryHelper+';globalThis.apply=withMaryDalyLetter;',maryContext);
+const maryLetter={key:'existing-letter',title:'Carta aberta a Mary Daly',author:'Audre Lorde',language:'Português',tags:['Original'],cover:'/old.jpg',files:[{format:'pdf',src:'/original-letter.pdf'}]};
+for(const title of ['Carta aberta a Mary Daly','CARTA ABERTA À MARY DALY','Uma carta aberta a Mary Daly','Carta aberta para Mary Daly']){
+ const original={...maryLetter,title};const applied=maryContext.apply(original);
+ assert.equal(applied.tags[0],radical.name);assert.ok(applied.tags.includes('Original'));
+ for(const key of ['key','title','author','language','files'])assert.equal(applied[key],original[key]);
+ assert.equal(applied.coverAspect,'615/875');assert.equal(original.cover,'/old.jpg');
+ assert.equal(maryContext.apply(applied).tags.filter(t=>t===radical.name).length,1);
+}
+for(const title of ['Mary Daly','Gyn/Ecology','Uma crítica à carta aberta a Mary Daly']){
+ const other={...maryLetter,title};assert.equal(maryContext.apply(other),other);
+}
+assert.equal(createHash('sha256').update(fs.readFileSync('public/assets/library-covers/carta-aberta-mary-daly-first-page.jpg')).digest('hex'),'aea6eec463ae5adc3b27ce852e2198073651c88f7b93f4c0afaf450181c746ec');
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[maryLetter]}});
+nodes['lib-q'].value='';nodes['lib-format'].value='pdf';nodes['lib-lang'].value='pt';
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+nodes['lib-radical-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
+for(const query of ['Mary Daly','Audre Lorde']){
+ nodes['lib-q'].value=query;nodes['lib-radical-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
+ const card=nodes['lib-grid'].children[0].children[0];
+ assert.equal(card.children[0].children[1].src,'/assets/library-covers/carta-aberta-mary-daly-first-page.jpg');
+ assert.equal(card.children[0].attrs.style,'aspect-ratio:615/875');
+ assert.equal(card.children[1].children.at(-1).children[0].href,'/original-letter.pdf');
+}
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withMaryDalyLetter)'));
+console.log('PASS Mary Daly letter: exact supplied cover, native ratio, title variants, original PDF/identity/tags preserved, no new record, Radical folder/search/Portuguese/PDF filters and generated pages.');
