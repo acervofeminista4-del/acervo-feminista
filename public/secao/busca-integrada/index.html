@@ -3215,6 +3215,11 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(!['carta aberta a mary daly','uma carta aberta a mary daly','carta aberta para mary daly'].includes(title))return item;
   return {...item,cover:'/assets/library-covers/carta-aberta-mary-daly-first-page.jpg',coverAlt:'Primeira página de Carta aberta a Mary Daly',coverAspect:'615/875',tags:[RADICAL_FOLDER,...(item.tags||[]).filter(tag=>tag!==RADICAL_FOLDER)]}
  }
+ function withGynEcologyCover(item){
+  const title=norm(item.title).replace(/[^a-z0-9]+/g,' ').trim();
+  if(!/^gyn ecology(?:$| )/.test(title)||!norm(item.author).includes('mary daly'))return item;
+  return {...item,cover:'/assets/library-covers/gyn-ecology-mary-daly.png',coverAlt:'Capa de Gyn/Ecology: The Metaethics of Radical Feminism — Mary Daly',coverAspect:'185/273'}
+ }
  let items=[],folderOpen=false;
  function el(t,c,x){const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
  function render(){const grid=$('lib-grid');if(!grid)return;const q=norm($('lib-q').value),f=$('lib-format').value,l=$('lib-lang').value;
@@ -3242,7 +3247,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   ]).then(([d,supplied])=>{items=window.acervoFeminismosNegros.merge(window.acervoTransfeminismos.merge((d&&Array.isArray(d.library)?d.library:[]).filter(x=>Array.isArray(x.files)&&x.files.length).map(window.acervoLibraryCollection.apply),supplied||[]));
    if(window.acervoFeminismosSocialistas)items=window.acervoFeminismosSocialistas.merge(items);
    if(window.acervoFeminismoRadical)items=window.acervoFeminismoRadical.merge(items);
-   items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter);
+   items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover);
    if(!supplied)$('lib-count').setAttribute('title','Não foi possível carregar a coleção de Transfeminismos. Recarregue para tentar novamente.');
    const s=$('lib-lang');[...new Set(items.map(x=>langCode(x.language)).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;s.append(o)});render()}).catch(()=>{$('lib-count').textContent='Biblioteca indisponível no momento.'})});
 })();

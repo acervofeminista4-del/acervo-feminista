@@ -798,3 +798,27 @@ for(const query of ['Mary Daly','Audre Lorde']){
 }
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withMaryDalyLetter)'));
 console.log('PASS Mary Daly letter: exact supplied cover, native ratio, title variants, original PDF/identity/tags preserved, no new record, Radical folder/search/Portuguese/PDF filters and generated pages.');
+
+// Gyn/Ecology: supplied cover only; never reclassify or change the managed PDF.
+const gynHelper=html.slice(html.indexOf(' function withGynEcologyCover('),html.indexOf(' let items=[],folderOpen=false;'));
+const gynContext=vm.createContext({norm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()});
+vm.runInContext(gynHelper+';globalThis.apply=withGynEcologyCover;',gynContext);
+const gyn={key:'existing-gyn',title:'Gyn/Ecology: The Metaethics of Radical Feminism',author:'Mary Daly',language:'English',cover:'/old.png',tags:['Original'],files:[{format:'pdf',src:'/existing-gyn.pdf'}]};
+for(const title of ['Gyn/Ecology','Gyn Ecology','GYN/ECOLOGY: The Metaethics of Radical Feminism']){
+ const original={...gyn,title};const result=gynContext.apply(original);
+ assert.equal(result.cover,'/assets/library-covers/gyn-ecology-mary-daly.png');assert.equal(result.coverAspect,'185/273');
+ for(const key of ['key','title','author','files','tags','language'])assert.equal(result[key],original[key]);
+ assert.equal(original.cover,'/old.png');
+}
+for(const original of [{...gyn,author:'Outra autora'},{...gyn,title:'An Open Letter to Mary Daly'},{...gyn,title:'Uma crítica de Gyn/Ecology'}])assert.equal(gynContext.apply(original),original);
+assert.equal(createHash('sha256').update(fs.readFileSync('public/assets/library-covers/gyn-ecology-mary-daly.png')).digest('hex'),'421dbab32864e8ea8298e28978acbde69edb30f8302afd76f78fafb6dbad8167');
+context.fetch=async url=>({ok:true,json:async()=>url.includes('transfeminismos-data')?[]:{library:[gyn]}});
+nodes['lib-q'].value='Gyn/Ecology';nodes['lib-lang'].value='en';nodes['lib-format'].value='pdf';
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));nodes['lib-all'].onclick();
+assert.equal(nodes['lib-grid'].children.length,1);
+const gynCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(gynCard.children[0].children[1].src,'/assets/library-covers/gyn-ecology-mary-daly.png');
+assert.equal(gynCard.children[0].attrs.style,'aspect-ratio:185/273');
+assert.equal(gynCard.children[1].children.at(-1).children[0].href,'/existing-gyn.pdf');
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withGynEcologyCover)'));
+console.log('PASS Gyn/Ecology: supplied image unchanged, native ratio, title/author matching, original PDF/tags/key preserved and real renderer with PDF/English/search filters.');
