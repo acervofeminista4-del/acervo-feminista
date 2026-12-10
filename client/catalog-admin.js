@@ -317,17 +317,24 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
       row.append(rm); box.append(row);
     });
   }
+  let libSource=null;
   function editLib(x) {
-    $('lib-key').value = x?.key || '';
+    libSource=x?.editorSource|| (x?{key:x.key,title:x.title,author:x.author}:null);
+    $('lib-natural').checked=x?.coverNatural===true;
+    $('lib-key').value = x?.key?.startsWith('lib-') ? x.key : '';
     ['title', 'author', 'year', 'language', 'translator', 'description', 'cover'].forEach((k) => { $('lib-' + k).value = x?.[k] || ''; });
     $('lib-cover-alt').value = x?.coverAlt || '';
-    $('lib-tags').value = (x?.tags || []).join(', ');
+    $('lib-tags').value = (x?.tags || []).join('\n');
     libFiles = (x?.files || []).map((f) => ({ ...f }));
     $('lib-form-heading').textContent = x ? 'Editar obra' : 'Nova obra';
     renderLibFiles();
   }
   async function loadLib() {
     const d = await api('/api/admin?kind=library');
+    const response=await fetch('/assets/transfeminismos-data.json?v=2');
+    if(!response.ok)throw new Error('Não foi possível carregar as coleções locais. Recarregue para tentar novamente.');
+    const supplied=await response.json();
+    d.items=window.acervoAdminLibrary.merge(d.items,supplied);
     const list = $('lib-list');
     list.replaceChildren();
     if (!d.items.length) list.innerHTML = '<p class="muted">Nenhuma obra na biblioteca ainda.</p>';
@@ -344,7 +351,7 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
         await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'deleteLibrary', key: x.key }) });
         loadLib();
       };
-      a.append(ed, del); div.append(a); list.append(div);
+      a.append(ed); if(x.key?.startsWith('lib-'))a.append(del); div.append(a); list.append(div);
     });
   }
   $('lib-new').onclick = () => editLib(null);
@@ -376,9 +383,10 @@ export function initCatalogAdmin({ $, api, token, message, esc }) {
         body: JSON.stringify({
           action: 'saveLibrary',
           item: {
+            editorSource:libSource, coverNatural:$('lib-natural').checked,
             key: $('lib-key').value || undefined, title: $('lib-title').value, author: $('lib-author').value, year: $('lib-year').value,
             language: $('lib-language').value, translator: $('lib-translator').value, description: $('lib-description').value,
-            cover: $('lib-cover').value.trim(), coverAlt: $('lib-cover-alt').value, tags: $('lib-tags').value, files: libFiles,
+            cover: $('lib-cover').value.trim(), coverAlt: $('lib-cover-alt').value, tags: $('lib-tags').value.split('\n').map(tag=>tag.trim()).filter(Boolean), files: libFiles,
           },
         }),
       });

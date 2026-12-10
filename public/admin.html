@@ -40,7 +40,8 @@
 <div class="field"><label for="lib-title">Título</label><input id="lib-title" required></div>
 <div class="two"><div class="field"><label for="lib-author">Autora(s)</label><input id="lib-author"></div><div class="field"><label for="lib-year">Ano</label><input id="lib-year" inputmode="numeric"></div></div>
 <div class="two"><div class="field"><label for="lib-language">Idioma</label><input id="lib-language"></div><div class="field"><label for="lib-translator">Tradução</label><input id="lib-translator"></div></div>
-<div class="field"><label for="lib-tags">Temas (separados por vírgula)</label><input id="lib-tags"></div>
+<div class="field"><label for="lib-tags">Pastas e temas (um por linha)</label><textarea id="lib-tags" rows="3"></textarea></div>
+<label><input type="checkbox" id="lib-natural"> Capa inteira, sem cortes nem faixas extras</label>
 <div class="field"><label for="lib-description">Resumo</label><textarea id="lib-description" rows="4"></textarea></div>
 <div class="field"><label for="lib-cover">Capa</label><input id="lib-cover"><label class="btn light upload-btn">Enviar capa<input id="lib-cover-file" type="file" accept="image/*" class="sr-only"></label></div>
 <div class="field"><label for="lib-cover-alt">Descrição da capa</label><input id="lib-cover-alt"></div>
@@ -72,4 +73,11 @@
 <button id="av-sub-add" data-sub-control type="button" class="btn light">Adicionar fala ao final</button></section></div>
 <details id="av-sub-raw"><summary>Editar texto completo (WebVTT / SRT)</summary><p class="muted">Separe as falas por uma linha em branco. Exemplo: 00:00:01.000 --&gt; 00:00:04.000, seguido do texto na próxima linha. Alterações válidas atualizam a revisão por fala.</p><div class="field"><label for="av-sub-text">Texto completo da legenda (WebVTT ou SRT)</label><textarea id="av-sub-text" rows="14" maxlength="600000" spellcheck="true" style="width:100%;white-space:pre-wrap"></textarea></div></details>
 <p class="muted">Salvar a legenda atualiza apenas o formulário. Depois clique em “Salvar e publicar” na produção. Cancelar não altera a legenda anterior.</p><div id="av-sub-editor-status" class="status hidden" role="status" aria-live="polite"></div><div class="actions"><button type="button" id="av-sub-save" class="btn pink">Salvar legenda no formulário</button><button type="button" id="av-sub-close" class="btn light">Cancelar</button></div></dialog><dialog id="gallery-dialog" aria-labelledby="gallery-dialog-title"><div class="toolbar"><h3 id="gallery-dialog-title">Escolher imagem pública</h3><button type="button" id="gallery-close" class="btn light">Fechar</button></div><div id="gallery-picker" class="gallery"></div></dialog></main>
+<script src="/assets/library-collection.js?v=8"></script>
+<script src="/assets/transfeminismos-library.js?v=5"></script>
+<script src="/assets/feminismos-negros-library.js?v=25"></script>
+<script src="/assets/feminismos-socialistas-library.js?v=21"></script>
+<script src="/assets/feminismo-radical-library.js?v=3"></script>
+<script src="/assets/library-edits.js?v=1"></script>
+<script src="/assets/admin-library-catalog.js?v=1"></script>
 <script type="module" src="/assets/admin.bundle.js"></script></body></html>

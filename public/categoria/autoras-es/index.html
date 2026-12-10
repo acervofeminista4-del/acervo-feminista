@@ -3171,6 +3171,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
 <script src="/assets/feminismos-negros-library.js?v=25"></script>
 <script src="/assets/feminismos-socialistas-library.js?v=21"></script>
 <script src="/assets/feminismo-radical-library.js?v=3"></script>
+<script src="/assets/library-edits.js?v=1"></script>
 <script id="acervo-library-a11y">
 (function(){
  const $=id=>document.getElementById(id);
@@ -3310,6 +3311,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
    if(window.acervoFeminismosSocialistas)items=window.acervoFeminismosSocialistas.merge(items);
    if(window.acervoFeminismoRadical)items=window.acervoFeminismoRadical.merge(items);
    items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover).map(withBrownmillerFolder).map(withStoneFolder).map(withRaymondFolder).map(withLesbianNationCover).map(withAmazonOdysseyCover).map(withRecentRadicalWorks);
+   if(window.acervoLibraryEdits)items=window.acervoLibraryEdits.apply(items,d?.library||[]);
    if(!supplied)$('lib-count').setAttribute('title','Não foi possível carregar a coleção de Transfeminismos. Recarregue para tentar novamente.');
    const s=$('lib-lang');[...new Set(items.map(x=>langCode(x.language)).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;s.append(o)});render()}).catch(()=>{$('lib-count').textContent='Biblioteca indisponível no momento.'})});
 })();
