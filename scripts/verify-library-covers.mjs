@@ -978,3 +978,18 @@ for(const [title,author] of radicalContext.recentWorks){
 }
 for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withRecentRadicalWorks)'));
 console.log('PASS screenshot works: Radical classification, original tags/files/covers preserved, natural cover sizing, all generated pages.');
+
+vm.runInContext('globalThis.missingCover=withSuppliedMissingCovers;',radicalContext);
+for(const [title,author,file,sha] of [
+ ['O Império Contra Ataca: um manifesto pós-transexual','Sandy Stone','imperio-contra-ataca-enviada.png','e4ce21b96e716b449addd9494676076f3a9eabcf75e3651e6027b0baa92b61db'],
+ ['Toward a Feminist Theory of the State','Catharine A. MacKinnon','toward-feminist-theory-state.png','5c296c677bb420ea33025807455eb97b99f0ecb71ecdf1d287846681ff25b4b3'],
+ ['Unpacking Queer Politics','Sheila Jeffreys','unpacking-queer-politics.png','88f4a2e03ce1cd1157805b73ce297710885fc0705f8905caa173fc3c91601e68']
+]){
+ assert.equal(createHash('sha256').update(fs.readFileSync('public/assets/library-covers/'+file)).digest('hex'),sha);
+ const original={title,author,key:'original',cover:'/broken.jpg',files:[{format:'pdf',src:'/original.pdf'}],tags:['Original']};
+ const result=radicalContext.missingCover(original);
+ assert.equal(result.cover,'/assets/library-covers/'+file);assert.equal(result.coverNatural,true);
+ assert.equal(result.files,original.files);assert.equal(result.tags,original.tags);assert.equal(original.cover,'/broken.jpg');
+ assert.equal(radicalContext.missingCover({...original,author:'Outra pessoa'}).cover,'/broken.jpg');
+}
+console.log('PASS three supplied covers: exact image bytes, title/author matching, natural ratio, original PDFs/tags/identity preserved.');
