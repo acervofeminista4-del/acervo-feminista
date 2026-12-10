@@ -3220,6 +3220,11 @@ summary: "Entrada submetida ao repositório enciclopédico."
   if(!/^gyn ecology(?:$| )/.test(title)||!norm(item.author).includes('mary daly'))return item;
   return {...item,cover:'/assets/library-covers/gyn-ecology-mary-daly.png',coverAlt:'Capa de Gyn/Ecology: The Metaethics of Radical Feminism — Mary Daly',coverAspect:'185/273'}
  }
+ function withLesbianNationCover(item){
+  const title=norm(item.title).replace(/[^a-z0-9]+/g,' ').trim();
+  if(!/^lesbian nation(?:$| )/.test(title)||norm(item.author).trim()!=='jill johnston')return item;
+  return {...item,cover:'/assets/library-covers/lesbian-nation.png',coverAlt:'Capa de Lesbian Nation — Jill Johnston',coverAspect:'324/500'}
+ }
  function withRaymondFolder(item){
   const title=norm(item.title).replace(/[^a-z0-9]+/g,' ').trim();
   const author=norm(item.author).replace(/[^a-z0-9]+/g,' ').trim();
@@ -3264,7 +3269,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
   ]).then(([d,supplied])=>{items=window.acervoFeminismosNegros.merge(window.acervoTransfeminismos.merge((d&&Array.isArray(d.library)?d.library:[]).filter(x=>Array.isArray(x.files)&&x.files.length).map(window.acervoLibraryCollection.apply),supplied||[]));
    if(window.acervoFeminismosSocialistas)items=window.acervoFeminismosSocialistas.merge(items);
    if(window.acervoFeminismoRadical)items=window.acervoFeminismoRadical.merge(items);
-   items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover).map(withBrownmillerFolder).map(withStoneFolder).map(withRaymondFolder);
+   items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover).map(withBrownmillerFolder).map(withStoneFolder).map(withRaymondFolder).map(withLesbianNationCover);
    if(!supplied)$('lib-count').setAttribute('title','Não foi possível carregar a coleção de Transfeminismos. Recarregue para tentar novamente.');
    const s=$('lib-lang');[...new Set(items.map(x=>langCode(x.language)).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;s.append(o)});render()}).catch(()=>{$('lib-count').textContent='Biblioteca indisponível no momento.'})});
 })();
