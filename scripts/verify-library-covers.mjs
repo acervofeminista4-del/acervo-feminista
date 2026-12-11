@@ -739,7 +739,7 @@ console.log('PASS SCUM Manifesto: Radical classification, title variants, PDF/co
 vm.runInContext(fs.readFileSync('public/assets/feminismo-radical-library.js','utf8'),context);
 const radical=context.window.acervoFeminismoRadical;
 const amireh=radical.books[0];
-assert.equal(radical.books.length,2);
+assert.equal(radical.books.length,3);
 assert.equal(amireh.author,'Amal Amireh');
 assert.equal(amireh.tags[0],radical.name);
 assert.equal(createHash('sha256').update(fs.readFileSync('public'+amireh.files[0].src)).digest('hex'),'575eca4a2b0d87831e32b1e347f8b0d1a031ddbea59f36f61c479eb411f77bd5');
@@ -748,15 +748,15 @@ const amirehCover=fs.readFileSync('public'+amireh.cover);
 assert.equal(amireh.coverAspect,amirehCover.readUInt32BE(16)+'/'+amirehCover.readUInt32BE(20));
 const managedAmireh={...amireh,key:'managed-amireh',title:amireh.title.replace('’',"'"),cover:'/old.png',tags:['Original'],files:[{format:'epub',src:'/original.epub'},{format:'pdf',src:'/old.pdf'}]};
 const mergedAmireh=radical.merge([managedAmireh]);
-assert.equal(mergedAmireh.length,2);assert.equal(mergedAmireh[0].key,'managed-amireh');
+assert.equal(mergedAmireh.length,3);assert.equal(mergedAmireh[0].key,'managed-amireh');
 assert.ok(mergedAmireh[0].tags.includes('Original'));assert.equal(mergedAmireh[0].files[0].src,'/original.epub');
 assert.equal(mergedAmireh[0].files[1].src,amireh.files[0].src);assert.equal(managedAmireh.cover,'/old.png');
-assert.equal(radical.merge(mergedAmireh).length,2);
-assert.equal(radical.merge([{...managedAmireh,author:'Outra autora'}]).length,3);
+assert.equal(radical.merge(mergedAmireh).length,3);
+assert.equal(radical.merge([{...managedAmireh,author:'Outra autora'}]).length,4);
 context.fetch=async()=>{throw new Error('offline')};
 nodes['lib-q'].value='';nodes['lib-format'].value='';nodes['lib-lang'].value='';
 vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
-nodes['lib-radical-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,2);
+nodes['lib-radical-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,3);
 for(const query of ['Palestinian','Amal Amireh']){
  nodes['lib-q'].value=query;nodes['lib-format'].value='pdf';nodes['lib-lang'].value='en';nodes['lib-radical-folder'].onclick();
  assert.equal(nodes['lib-grid'].children.length,1);
@@ -766,7 +766,7 @@ for(const query of ['Palestinian','Amal Amireh']){
  assert.equal(card.children[1].children.at(-1).children[0].href,amireh.files[0].src);
 }
 nodes['lib-lang'].value='pt';nodes['lib-radical-folder'].onclick();assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('/assets/feminismo-radical-library.js?v=3'));
+for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('/assets/feminismo-radical-library.js?v=4'));
 console.log('PASS Amal Amireh: identical uploaded PDF, native cover ratio, immutable deduplication, Radical folder/title/author/PDF/English filters, offline fallback and generated pages.');
 
 // Existing Mary Daly letter: classify and cover without creating a new record/PDF.
@@ -833,8 +833,8 @@ const rrwwmImage=fs.readFileSync('public'+rrwwm.cover);
 assert.equal(rrwwm.coverAspect,rrwwmImage.readUInt32BE(16)+'/'+rrwwmImage.readUInt32BE(20));
 const managedRrwwm={...rrwwm,key:'managed-rrwwm',title:rrwwm.title.replace("'",'’'),tags:['Existing'],files:[{format:'epub',src:'/existing.epub'}]};
 const mergedRrwwm=radical.merge([managedRrwwm]);
-assert.equal(mergedRrwwm.length,2);assert.equal(mergedRrwwm[0].key,'managed-rrwwm');assert.ok(mergedRrwwm[0].tags.includes('Existing'));assert.equal(mergedRrwwm[0].files[0].src,'/existing.epub');
-assert.equal(radical.merge(mergedRrwwm).length,2);
+assert.equal(mergedRrwwm.length,3);assert.equal(mergedRrwwm[0].key,'managed-rrwwm');assert.ok(mergedRrwwm[0].tags.includes('Existing'));assert.equal(mergedRrwwm[0].files[0].src,'/existing.epub');
+assert.equal(radical.merge(mergedRrwwm).length,3);
 context.fetch=async()=>{throw new Error('offline')};
 nodes['lib-format'].value='pdf';nodes['lib-lang'].value='en';nodes['lib-q'].value='';
 vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
@@ -995,3 +995,19 @@ for(const [title,author,file,sha] of [
  assert.equal(radicalContext.missingCover({...original,author:'Outra pessoa'}).cover,'/broken.jpg');
 }
 console.log('PASS three supplied covers: exact image bytes, title/author matching, natural ratio, original PDFs/tags/identity preserved.');
+
+const willisArticle=radical.books.find(book=>book.key==='radical-feminism-feminist-radicalism-willis');
+assert.ok(willisArticle);assert.equal(willisArticle.tags[0],radical.name);
+assert.equal(createHash('sha256').update(fs.readFileSync('public'+willisArticle.files[0].src)).digest('hex'),'74c06633e6a08e42b2a14635d95f2eeef8e2fb86ce4e7f8414b508b4488a3ccb');
+assert.equal(fs.statSync('public'+willisArticle.files[0].src).size,willisArticle.files[0].size);
+const willisImage=fs.readFileSync('public'+willisArticle.cover);
+assert.equal(willisArticle.coverAspect,willisImage.readUInt32BE(16)+'/'+willisImage.readUInt32BE(20));
+context.fetch=async()=>{throw new Error('offline')};
+nodes['lib-q'].value=willisArticle.title;nodes['lib-lang'].value='en';nodes['lib-format'].value='pdf';
+vm.runInContext(inline,context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));nodes['lib-radical-folder'].onclick();
+assert.equal(nodes['lib-grid'].children.length,1);
+const willisCard=nodes['lib-grid'].children[0].children[0];
+assert.equal(willisCard.children[0].children[1].src,willisArticle.cover);
+assert.equal(willisCard.children[0].attrs.style,'aspect-ratio:'+willisArticle.coverAspect);
+assert.equal(willisCard.children[1].children.at(-1).children[0].href,willisArticle.files[0].src);
+console.log('PASS Willis article: original PDF hash/size, full first-page ratio, Radical folder/search/English/PDF rendering even offline.');

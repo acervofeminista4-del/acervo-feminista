@@ -24,6 +24,17 @@
     coverAspect: '183/275',
     tags: [name],
     files: [{format: 'pdf', src: '/livros/feminismo-radical/rape-racism-white-womens-movement.pdf', size: 2000024}]
+  }, {
+    key: 'radical-feminism-feminist-radicalism-willis',
+    title: 'Radical Feminism and Feminist Radicalism',
+    author: 'Ellen Willis',
+    language: 'English',
+    description: 'Artigo em inglês. PDF enviado preservado, com 27 páginas; capa extraída da primeira página integral.',
+    cover: '/assets/library-covers/radical-feminism-feminist-radicalism-first-page.png',
+    coverAlt: 'Primeira página de Radical Feminism and Feminist Radicalism — Ellen Willis',
+    coverAspect: '893/1263',
+    tags: [name],
+    files: [{format: 'pdf', src: '/livros/feminismo-radical/radical-feminism-feminist-radicalism.pdf', size: 3787038}]
   }];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
