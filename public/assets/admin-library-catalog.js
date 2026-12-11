@@ -27,6 +27,18 @@
   if(!/^gyn ecology(?:$| )/.test(title)||!norm(item.author).includes('mary daly'))return item;
   return {...item,cover:'/assets/library-covers/gyn-ecology-mary-daly.png',coverAlt:'Capa de Gyn/Ecology: The Metaethics of Radical Feminism — Mary Daly',coverAspect:'185/273'}
  }
+ function withSuppliedMissingCovers(item){
+  const clean=value=>norm(value).replace(/[^a-z0-9]+/g,' ').trim();
+  const title=clean(item.title),author=clean(item.author);
+  const covers=[
+   ['o imperio contra ataca','sandy stone','imperio-contra-ataca-enviada.png'],
+   ['toward a feminist theory of the state','catharine','toward-feminist-theory-state.png'],
+   ['unpacking queer politics','sheila jeffreys','unpacking-queer-politics.png']
+  ];
+  const match=covers.find(([t,a])=>(title===t||title.startsWith(t+' '))&&author.includes(a));
+  if(!match)return item;
+  return {...item,cover:'/assets/library-covers/'+match[2],coverAlt:'Capa de '+item.title+' — '+item.author,coverNatural:true}
+ }
  const RECENT_RADICAL_WORKS=[
   ['nacemos de mujer','adrienne rich'],
   ['a dialetica do sexo','shulamith firestone'],
@@ -94,7 +106,7 @@
   let items=window.acervoFeminismosNegros.merge(window.acervoTransfeminismos.merge(managed.map(window.acervoLibraryCollection.apply),supplied));
   items=window.acervoFeminismosSocialistas.merge(items);
   items=window.acervoFeminismoRadical.merge(items);
-  items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover).map(withBrownmillerFolder).map(withStoneFolder).map(withRaymondFolder).map(withLesbianNationCover).map(withAmazonOdysseyCover).map(withRecentRadicalWorks);
+  items=items.map(withRadicalFolder).map(withSchottenCover).map(withScumFolder).map(withMaryDalyLetter).map(withGynEcologyCover).map(withBrownmillerFolder).map(withStoneFolder).map(withRaymondFolder).map(withLesbianNationCover).map(withAmazonOdysseyCover).map(withRecentRadicalWorks).map(withSuppliedMissingCovers);
   return window.acervoLibraryEdits.apply(items,managed);
  }
  window.acervoAdminLibrary={merge};
