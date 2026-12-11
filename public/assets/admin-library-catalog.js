@@ -31,6 +31,7 @@
   const clean=value=>norm(value).replace(/[^a-z0-9]+/g,' ').trim();
   const title=clean(item.title),author=clean(item.author);
   const covers=[
+   ['the essential ellen willis','ellen willis','essential-ellen-willis.png'],
    ['o imperio contra ataca','sandy stone','imperio-contra-ataca-enviada.png'],
    ['toward a feminist theory of the state','catharine','toward-feminist-theory-state.png'],
    ['unpacking queer politics','sheila jeffreys','unpacking-queer-politics.png']
