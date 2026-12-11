@@ -981,6 +981,7 @@ console.log('PASS screenshot works: Radical classification, original tags/files/
 
 vm.runInContext('globalThis.missingCover=withSuppliedMissingCovers;',radicalContext);
 for(const [title,author,file,sha] of [
+ ['The Essential Ellen Willis','Ellen Willis','essential-ellen-willis.png','dd05c3621bdd55a1a926bb78b3637b073c97616c2c8d76ea90eee55e1d33c020'],
  ['O Império Contra Ataca: um manifesto pós-transexual','Sandy Stone','imperio-contra-ataca-enviada.png','e4ce21b96e716b449addd9494676076f3a9eabcf75e3651e6027b0baa92b61db'],
  ['Toward a Feminist Theory of the State','Catharine A. MacKinnon','toward-feminist-theory-state.png','5c296c677bb420ea33025807455eb97b99f0ecb71ecdf1d287846681ff25b4b3'],
  ['Unpacking Queer Politics','Sheila Jeffreys','unpacking-queer-politics.png','88f4a2e03ce1cd1157805b73ce297710885fc0705f8905caa173fc3c91601e68']
