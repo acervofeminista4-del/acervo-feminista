@@ -25,7 +25,7 @@ const card=nodes['lib-grid'].children[0].children[0];assert.equal(card.children[
 nodes['lib-q'].value='emancipação';nodes['lib-lang'].value='pt';nodes['lib-format'].value='pdf';nodes['lib-socialistas-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
 nodes['lib-q'].value='inexistente';nodes['lib-socialistas-folder'].onclick();assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-socialistas-folder'].attrs['aria-pressed'],'false');assert.ok(nodes['lib-grid'].children.length>1);
-for(const base of ['secao','categoria','audiovisual'])for(const dir of fs.readdirSync('public/'+base)){const p=`public/${base}/${dir}/index.html`;if(fs.existsSync(p)){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('id="lib-socialistas-folder"'));assert.ok(s.includes('/assets/feminismos-socialistas-library.js?v=21'));}}
+for(const base of ['secao','categoria','audiovisual'])for(const dir of fs.readdirSync('public/'+base)){const p=`public/${base}/${dir}/index.html`;if(fs.existsSync(p)){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('id="lib-socialistas-folder"'));assert.ok(s.includes('/assets/feminismos-socialistas-library.js?v=22'));}}
 console.log('PASS socialistas: original PDF hash, cover aspect, immutable deduplication, offline folder/search/language/format, downloads, all generated pages.');
 
 const saff=books.find(book=>book.key==='socialistas-genero-patriarcado-violencia');
@@ -275,3 +275,15 @@ for(const query of ['A Questão Feminina','Clara Zetkin','Elaine Calça']){
  assert.equal(card.children[0].attrs.style,'aspect-ratio:'+zetkin.coverAspect);assert.equal(card.children[0].children[1].src,zetkin.cover);assert.equal(card.children[1].children.at(-1).children[0].href,zetkin.files[0].src);
 }
 console.log('PASS Clara Zetkin: original PDF hash, full cover aspect, edition/translator and folder/search/Portuguese/PDF filters.');
+
+// Existing managed book: classification only, without duplicating or replacing assets.
+const sexo={key:'lib-existing-sexo',title:'O Sexo do Capitalismo',author:'Autoria do catálogo',cover:'/existing-cover.png',tags:['Original'],files:[{format:'pdf',src:'/existing.pdf'}]};
+for(const title of [sexo.title,'O Sexo do Capitalismo: uma análise']){
+ const original={...sexo,title};const result=merge([original]).find(item=>item.key===original.key);
+ assert.equal(result.tags[0],name);assert.ok(result.tags.includes('Original'));
+ for(const key of ['key','title','author','cover','files'])assert.equal(result[key],original[key]);
+ assert.deepEqual(original.tags,['Original']);assert.equal(merge([result]).find(item=>item.key===result.key).tags.filter(tag=>tag===name).length,1);
+}
+const other={...sexo,title:'Uma crítica a O Sexo do Capitalismo'};
+assert.equal(merge([other])[0],other);
+console.log('PASS O Sexo do Capitalismo: classification only, original cover/PDF/tags/key preserved, idempotent, unrelated titles untouched.');
