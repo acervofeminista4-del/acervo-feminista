@@ -3,6 +3,7 @@
  const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const RADICAL_FOLDER='Feminismo Radical: História, Perspectiva e Crítica a Corrente';
  function withRadicalFolder(item){
+  if(/^enemy feminisms(?:$| )/.test(norm(item.title).replace(/[^a-z0-9]+/g,' ').trim())&&norm(item.author).trim()==='sophie lewis')return {...item,tags:[RADICAL_FOLDER,...(item.tags||[]).filter(tag=>tag!==RADICAL_FOLDER)]};
   const title=norm(item.title).trim();
   if(!/^scapegoat(?:$|[\s:—–-])/.test(title)||!norm(item.author).includes('andrea dworkin'))return item;
   return {...item,cover:'/assets/library-covers/scapegoat-andrea-dworkin.png',coverAlt:'Capa de Scapegoat: The Jews, Israel and Women’s Liberation — Andrea Dworkin',coverAspect:'362/552',tags:[RADICAL_FOLDER,...(item.tags||[]).filter(tag=>tag!==RADICAL_FOLDER)]}
