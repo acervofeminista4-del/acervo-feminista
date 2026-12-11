@@ -981,6 +981,7 @@ console.log('PASS screenshot works: Radical classification, original tags/files/
 
 vm.runInContext('globalThis.missingCover=withSuppliedMissingCovers;',radicalContext);
 for(const [title,author,file,sha] of [
+ ['Rape Redefined','Catharine A. MacKinnon','rape-redefined-first-page.png','913d597a69a79b14793d13390414c8b9c88dc16f1503d5c86b7491b8715f1a71'],
  ['The Essential Ellen Willis','Ellen Willis','essential-ellen-willis.png','dd05c3621bdd55a1a926bb78b3637b073c97616c2c8d76ea90eee55e1d33c020'],
  ['O Império Contra Ataca: um manifesto pós-transexual','Sandy Stone','imperio-contra-ataca-enviada.png','e4ce21b96e716b449addd9494676076f3a9eabcf75e3651e6027b0baa92b61db'],
  ['Toward a Feminist Theory of the State','Catharine A. MacKinnon','toward-feminist-theory-state.png','5c296c677bb420ea33025807455eb97b99f0ecb71ecdf1d287846681ff25b4b3'],
