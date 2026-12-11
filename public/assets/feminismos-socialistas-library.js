@@ -453,7 +453,11 @@
 ];
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   function merge(managed) {
-    const result = [...managed];
+    const result = managed.map(item => {
+      const title = norm(item.title);
+      if (title !== 'o sexo do capitalismo' && !title.startsWith('o sexo do capitalismo ')) return item;
+      return {...item, tags: [name, ...(item.tags || []).filter(tag => tag !== name)]};
+    });
     for (const book of books) {
       const index = result.findIndex(item => {
         if (norm(item.title) === norm(book.title) && norm(item.author) === norm(book.author)) return true;
