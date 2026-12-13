@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { parseSubtitle, subtitleCues } from '../client/subtitle-format.js';
-const html = fs.readFileSync('public/index.html', 'utf8');
+const html = fs.readFileSync('src/pages/index.html', 'utf8');
 const item = vm.runInNewContext(html.match(/const MOOLAadeItem=([\s\S]*?);\n/)[0] + ';MOOLAadeItem;');
 assert.equal(item.subtitles.find(s => s.lang === 'pt').src, '/legendas/moolaade-pt.vtt');
 assert.equal(item.subtitle, '/legendas/moolaade-pt.vtt');
@@ -47,7 +47,7 @@ select.value = 'pt'; select.dispatch('change'); assert.equal(status.hidden, fals
 track.readyState = 2; track.dispatch('load'); assert.equal(status.hidden, true);
 assert.ok(html.includes('/assets/media/selo-acervo-v3.webp'));
 assert.equal(fs.readFileSync('public/assets/media/selo-acervo-v3.webp').subarray(0,4).toString(), 'RIFF');
-for (const page of ['public/secao/audiovisual/index.html','public/audiovisual/documentarios-e-filmes/index.html']) {
+for (const page of ['src/pages/secao/audiovisual/index.html','src/pages/audiovisual/documentarios-e-filmes/index.html']) {
   const generated = fs.readFileSync(page, 'utf8');
   assert.ok(generated.includes('/assets/media/selo-acervo-v3.webp'));
   assert.ok(!generated.includes('media%2Fpublic%2Fmoolaade-pt.vtt'));

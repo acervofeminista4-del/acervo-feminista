@@ -36,7 +36,7 @@ const mapped=server.mapLibrary({entry_key:response.key,title:'Título revisado',
 assert.equal(mapped.editorOverride,true);assert.equal(mapped.editorSource.key,original.key);assert.equal(mapped.files[0].src,original.files[0].src);
 assert.ok((await server.saveLibraryItem({...original,files:[{format:'pdf',src:'javascript:alert(1)'}]})).error);
 console.log('PASS persistence: original identity, editable flags, local PDFs, full folder labels and unsafe-file rejection.');
-const html=fs.readFileSync('public/index.html','utf8');
+const html=fs.readFileSync('src/pages/index.html','utf8');
 assert.ok(html.indexOf('acervoLibraryEdits.apply')>html.indexOf('items=items.map(withRadicalFolder)'));
 const admin=fs.readFileSync('client/catalog-admin.js','utf8');
 assert.match(admin,/libSource=x\?\.editorSource/);assert.match(admin,/lib-tags'\)\.value\.split\('\\n'\)/);

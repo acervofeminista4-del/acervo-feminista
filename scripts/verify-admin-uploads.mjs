@@ -93,7 +93,7 @@ await uploadContext.uploadOne(file('large.mp4','video/mp4',MAX_VIDEO_UPLOAD_BYTE
 assert.equal(transfers,1);
 await assert.rejects(uploadContext.uploadOne(file('large.mp4','video/mp4',MAX_VIDEO_UPLOAD_BYTES+1),{makePublic:false}),/15 GB/);
 assert.equal(transfers,1);
-const html = await fs.readFile(new URL('../public/admin.html',import.meta.url),'utf8');
+const html = await fs.readFile(new URL('../src/pages/admin.html',import.meta.url),'utf8');
 assert.match(html,/vídeos até 15 GB; áudios até 5 GB/);
 assert.match(html,/vídeos até 15 GB; demais arquivos até 5 GB/);
 console.log('PASS Files tab: large video uses multipart/video token payload, oversize never transfers; UI states separate video/audio limits.');

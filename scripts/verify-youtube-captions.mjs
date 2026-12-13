@@ -76,7 +76,7 @@ let resolveText;globalThis.fetch=async()=>({ok:true,text:()=>new Promise(r=>reso
 const wrap3=new Element('div');const dispose3=mountYoutubeCaptions(wrap3,item,'https://www.youtube-nocookie.com/embed/HKFy8FT7djM');await settle();const before=instances;dispose3();resolveText(vtt);await settle();assert.equal(instances,before);
 console.log('PASS failed download and cancellation during async loading.');
 globalThis.setInterval=realSetInterval;globalThis.clearInterval=realClearInterval;
-let html=fs.readFileSync(root+'/public/index.html','utf8');
+let html=fs.readFileSync(root+'/src/pages/index.html','utf8');
 let script=html.match(/<script id="acervo-audiovisual-script">([\s\S]*?)<\/script>/)[1];new vm.Script(script);
 script=script.replace(/\}\)\(\);\s*$/, 'globalThis.api={read,setCloud(v){cloudItems=v}};})();');
 const context={URL,location,document:{getElementById:()=>null,addEventListener(){}},window:{}};vm.createContext(context);vm.runInContext(script,context);

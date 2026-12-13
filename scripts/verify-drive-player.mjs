@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const html=fs.readFileSync('public/index.html','utf8');
+const html=fs.readFileSync('src/pages/index.html','utf8');
 const source=html.slice(html.indexOf(' const safeUrl=value'),html.indexOf(' const MOOLAadeItem='));
 const c=vm.createContext({URL,location:{origin:'https://acervofeminista.org'}});
 vm.runInContext(source+';globalThis.detect=videoSource;',c);
@@ -29,8 +29,8 @@ assert.equal(link.href,base+'/view');assert.equal(link.target,'_blank');assert.e
 // Generated routes must use the same player implementation as the home page.
 const script=html.match(/<script id="acervo-audiovisual-script">([\s\S]*?)<\/script>/)[1];
 let count=0;
-for(const dir of ['secao','categoria','audiovisual'])for(const name of fs.readdirSync('public/'+dir)){
- const path='public/'+dir+'/'+name+'/index.html';if(!fs.existsSync(path))continue;
+for(const dir of ['secao','categoria','audiovisual'])for(const name of fs.readdirSync('src/pages/'+dir)){
+ const path='src/pages/'+dir+'/'+name+'/index.html';if(!fs.existsSync(path))continue;
  assert.equal(fs.readFileSync(path,'utf8').match(/<script id="acervo-audiovisual-script">([\s\S]*?)<\/script>/)[1],script,path);count++;
 }
 assert.equal(count,23);

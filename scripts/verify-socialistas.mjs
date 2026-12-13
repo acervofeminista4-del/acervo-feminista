@@ -19,13 +19,13 @@ class Element {
 const nodes=Object.fromEntries(['lib-grid','lib-count','lib-q','lib-format','lib-lang','lib-all','lib-liberal-folder','lib-trans-folder','lib-negros-folder','lib-socialistas-folder','lib-folder-title'].map(id=>[id,new Element()]));
 const callbacks=[];context.document={getElementById:id=>nodes[id],addEventListener:(event,cb)=>{if(event==='DOMContentLoaded')callbacks.push(cb)},createElement:()=>new Element(),createTextNode:text=>({textContent:text})};context.localStorage={getItem:()=>null};
 context.fetch=async()=>{throw new Error('offline')};
-const html=fs.readFileSync('public/index.html','utf8');vm.runInContext(html.match(/<script id="acervo-library-a11y">([\s\S]*?)<\/script>/)[1],context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
+const html=fs.readFileSync('src/pages/index.html','utf8');vm.runInContext(html.match(/<script id="acervo-library-a11y">([\s\S]*?)<\/script>/)[1],context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
 nodes['lib-socialistas-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,21);assert.equal(nodes['lib-socialistas-folder'].attrs['aria-pressed'],'true');assert.equal(nodes['lib-folder-title'].textContent,name);
 const card=nodes['lib-grid'].children[0].children[0];assert.equal(card.children[0].attrs.style,'aspect-ratio:'+book.coverAspect);assert.equal(card.children[0].children[1].src,book.cover);assert.equal(card.children[1].children.at(-1).children[0].href,book.files[0].src);
 nodes['lib-q'].value='emancipação';nodes['lib-lang'].value='pt';nodes['lib-format'].value='pdf';nodes['lib-socialistas-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,1);
 nodes['lib-q'].value='inexistente';nodes['lib-socialistas-folder'].onclick();assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-socialistas-folder'].attrs['aria-pressed'],'false');assert.ok(nodes['lib-grid'].children.length>1);
-for(const base of ['secao','categoria','audiovisual'])for(const dir of fs.readdirSync('public/'+base)){const p=`public/${base}/${dir}/index.html`;if(fs.existsSync(p)){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('id="lib-socialistas-folder"'));assert.ok(s.includes('/assets/feminismos-socialistas-library.js?v=22'));}}
+for(const base of ['secao','categoria','audiovisual'])for(const dir of fs.readdirSync('src/pages/'+base)){const p=`src/pages/${base}/${dir}/index.html`;if(fs.existsSync(p)){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('id="lib-socialistas-folder"'));assert.ok(s.includes('/assets/feminismos-socialistas-library.js?v=22'));}}
 console.log('PASS socialistas: original PDF hash, cover aspect, immutable deduplication, offline folder/search/language/format, downloads, all generated pages.');
 
 const saff=books.find(book=>book.key==='socialistas-genero-patriarcado-violencia');
