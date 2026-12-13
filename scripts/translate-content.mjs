@@ -6,7 +6,7 @@ const LANGS = { en: 'English', es: 'Spanish', fr: 'French' };
 const OUT = new URL('../public/assets/i18n-content.json', import.meta.url);
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
-const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+const html = await readFile(new URL('../src/pages/index.html', import.meta.url), 'utf8');
 const i18nSrc = await readFile(new URL('../public/assets/i18n.js', import.meta.url), 'utf8');
 
 const dictLiteral = i18nSrc.slice(i18nSrc.indexOf('const T = [') + 10, i18nSrc.indexOf('\n  ];') + 4);

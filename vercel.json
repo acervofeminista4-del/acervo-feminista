@@ -10,10 +10,10 @@
       "maxDuration": 300
     }
   },
-  "framework": null,
-  "buildCommand": "",
+  "framework": "astro",
+  "buildCommand": "npm run build",
   "installCommand": "npm install",
-  "outputDirectory": "public",
+  "outputDirectory": "dist",
   "redirects": [
     {
       "source": "/audiovisual/palestras-e-conferencias/:path*",

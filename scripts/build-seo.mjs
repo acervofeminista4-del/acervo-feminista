@@ -1,5 +1,5 @@
 // Gera uma página estática indexável para cada seção e categoria, atualiza o sitemap
-// e injeta o mapa do site em public/index.html. Execute: npm run build:seo
+// e injeta o mapa do site em src/pages/index.html. Execute: npm run build:seo
 import './build-admin-library.mjs';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -12,6 +12,7 @@ for (const file of ['.env.development.local', '.env.local', '/vercel/share/.env.
 
 const root = process.cwd();
 const publicDir = path.join(root, 'public');
+const pagesDir = path.join(root, 'src', 'pages');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const KIND_LABEL = { categoria: 'Categorias', secao: 'Seções', audiovisual: 'Audiovisual' };
 const titleOf = (r) => r.title || (r.kind === 'categoria' ? `${r.label} — Categoria | Acervo Feminista` : r.kind === 'audiovisual' ? `${r.label} — Audiovisual | Acervo Feminista` : `${r.label} | Acervo Feminista`);
@@ -191,14 +192,14 @@ await writeFile(path.join(publicDir, 'assets', 'routes.js'), `window.__ACERVO_RO
 // Nas páginas de rota o título principal é o do banner; a entrada em destaque, renderizada por JS, vira h2.
 const DEMOTE_FEATURED_H1 = `<script>(function(){function d(){var b=document.getElementById('featured-entry-box');if(!b)return;var h=b.querySelector('h1');if(!h)return;var n=document.createElement('h2');n.className=h.className;n.innerHTML=h.innerHTML;h.replaceWith(n)}function s(){var b=document.getElementById('featured-entry-box');if(!b)return false;d();new MutationObserver(d).observe(b,{childList:true});return true}if(!s())document.addEventListener('DOMContentLoaded',s)})();</script>`;
 
-const baseHtml = strip(await readFile(path.join(publicDir, 'index.html'), 'utf8'));
+const baseHtml = strip(await readFile(path.join(pagesDir, 'index.html'), 'utf8'));
 const allEntries = await loadEntries();
 
 const homeHead = injectHead(baseHtml, `<script type="application/ld+json">${jsonLd(homeGraph())}</script>`);
 const home = injectBeforeLastBody(homeHead, `${sitemapNav()}<script src="/assets/routes.js" defer></script>`);
-await writeFile(path.join(publicDir, 'index.html'), home);
+await writeFile(path.join(pagesDir, 'index.html'), home);
 
-for (const dir of ['categoria', 'secao', 'audiovisual']) await rm(path.join(publicDir, dir), { recursive: true, force: true });
+for (const dir of ['categoria', 'secao', 'audiovisual']) await rm(path.join(pagesDir, dir), { recursive: true, force: true });
 
 for (const r of ROUTES) {
   const entries = entriesFor(r, allEntries);
@@ -207,7 +208,7 @@ for (const r of ROUTES) {
   html = injectBeforeLastBody(html, DEMOTE_FEATURED_H1);
   html = html.replace(/(<section id="topo")/, `${banner(r, entries)}$1`);
   html = injectBeforeLastBody(html, `${sitemapNav()}<script src="/assets/routes.js" defer></script>`);
-  const dir = path.join(publicDir, r.kind, r.slug);
+  const dir = path.join(pagesDir, r.kind, r.slug);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'index.html'), html);
 }

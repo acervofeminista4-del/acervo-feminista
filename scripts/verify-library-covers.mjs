@@ -37,7 +37,7 @@ vm.runInContext(fs.readFileSync('public/assets/transfeminismos-library.js','utf8
 // Isolate existing collection fixtures; exercise the real new collection below.
 context.window.acervoFeminismosNegros={name:'Feminismos Negros: História, Perspectiva e Crítica',merge:items=>items};
 const callbacks=[];
-const html=fs.readFileSync('public/index.html','utf8');
+const html=fs.readFileSync('src/pages/index.html','utf8');
 const inline=html.match(/<script id="acervo-library-a11y">([\s\S]*?)<\/script>/)[1];
 context.document={getElementById:id=>nodes[id],addEventListener:(event,cb)=>{if(event==='DOMContentLoaded')callbacks.push(cb)},createElement:()=>new Element(),createTextNode:text=>({textContent:text})};
 context.localStorage={getItem:()=>null};
@@ -50,7 +50,7 @@ assert.equal(nodes['lib-grid'].children.length,20);assert.equal(nodes['lib-folde
 assert.equal(nodes['lib-liberal-folder'].attrs['aria-pressed'],'true');
 nodes['lib-q'].value='Friedan';nodes['lib-liberal-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,2);
 nodes['lib-q'].value='';nodes['lib-all'].onclick();assert.equal(nodes['lib-grid'].children.length,21);
-for(const file of fs.readdirSync('public/secao')){const path='public/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=8'));}
+for(const file of fs.readdirSync('src/pages/secao')){const path='src/pages/secao/'+file+'/index.html';if(fs.existsSync(path))assert.ok(fs.readFileSync(path,'utf8').includes('/assets/library-collection.js?v=8'));}
 console.log('PASS: real renderer applies covers; folder filters 20/21 books, combines with search, returns all books, generated section pages include the feature.');
 
 assert.match(html,/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:cover;object-position:center/);
@@ -206,7 +206,7 @@ assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 console.log('PASS TSQ renderer: folder, title/author/series search, English/PDF filters, supplied cover and local PDF link work with API offline.');
 
 // The Drive embed is removed; local collections remain on all generated pages.
-const generatedPages=['public/index.html',...['secao','categoria','audiovisual'].flatMap(kind=>fs.readdirSync('public/'+kind).filter(slug=>fs.existsSync(`public/${kind}/${slug}/index.html`)).map(slug=>`public/${kind}/${slug}/index.html`))];
+const generatedPages=['src/pages/index.html',...['secao','categoria','audiovisual'].flatMap(kind=>fs.readdirSync('src/pages/'+kind).filter(slug=>fs.existsSync(`src/pages/${kind}/${slug}/index.html`)).map(slug=>`src/pages/${kind}/${slug}/index.html`))];
 for(const page of generatedPages){
  const markup=fs.readFileSync(page,'utf8');
  assert.ok(!markup.includes('lib-drive-folder'),page);
@@ -621,7 +621,7 @@ console.log('PASS all 19 collection covers: individual border colors in real ren
 
 // The shared rule covers managed, local and future books, at every responsive width.
 const fillRule=/\.lib-cover img\{[^}]*position:absolute;[^}]*width:100%;height:100%;object-fit:cover;object-position:center/;
-for(const page of ['public/index.html',...generatedPages]){
+for(const page of ['src/pages/index.html',...generatedPages]){
  const markup=fs.readFileSync(page,'utf8');
  assert.match(markup,fillRule,page);
  assert.doesNotMatch(markup,/\.lib-cover img\{[^}]*object-fit:contain/,page);
@@ -686,7 +686,7 @@ assert.equal(nodes['lib-radical-folder'].attrs['aria-pressed'],'true');
 assert.equal(nodes['lib-folder-title'].textContent,'Feminismo Radical: História, Perspectiva e Crítica a Corrente');
 assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
 nodes['lib-all'].onclick();assert.equal(nodes['lib-radical-folder'].attrs['aria-pressed'],'false');assert.equal(nodes['lib-grid'].children.length,beforeRadical);
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('id="lib-radical-folder"'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('id="lib-radical-folder"'));
 console.log('PASS Radical folder: exact requested label, selectable empty state, selection reset, existing collection preserved, all generated pages.');
 
 
@@ -766,7 +766,7 @@ for(const query of ['Palestinian','Amal Amireh']){
  assert.equal(card.children[1].children.at(-1).children[0].href,amireh.files[0].src);
 }
 nodes['lib-lang'].value='pt';nodes['lib-radical-folder'].onclick();assert.match(nodes['lib-grid'].children[0].textContent,/Nenhuma obra/);
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('/assets/feminismo-radical-library.js?v=4'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('/assets/feminismo-radical-library.js?v=4'));
 console.log('PASS Amal Amireh: identical uploaded PDF, native cover ratio, immutable deduplication, Radical folder/title/author/PDF/English filters, offline fallback and generated pages.');
 
 // Existing Mary Daly letter: classify and cover without creating a new record/PDF.
@@ -796,7 +796,7 @@ for(const query of ['Mary Daly','Audre Lorde']){
  assert.equal(card.children[0].attrs.style,'aspect-ratio:615/875');
  assert.equal(card.children[1].children.at(-1).children[0].href,'/original-letter.pdf');
 }
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withMaryDalyLetter)'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withMaryDalyLetter)'));
 console.log('PASS Mary Daly letter: exact supplied cover, native ratio, title variants, original PDF/identity/tags preserved, no new record, Radical folder/search/Portuguese/PDF filters and generated pages.');
 
 // Gyn/Ecology: supplied cover only; never reclassify or change the managed PDF.
@@ -820,7 +820,7 @@ const gynCard=nodes['lib-grid'].children[0].children[0];
 assert.equal(gynCard.children[0].children[1].src,'/assets/library-covers/gyn-ecology-mary-daly.png');
 assert.equal(gynCard.children[0].attrs.style,'aspect-ratio:185/273');
 assert.equal(gynCard.children[1].children.at(-1).children[0].href,'/existing-gyn.pdf');
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withGynEcologyCover)'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withGynEcologyCover)'));
 console.log('PASS Gyn/Ecology: supplied image unchanged, native ratio, title/author matching, original PDF/tags/key preserved and real renderer with PDF/English/search filters.');
 
 // Uploaded Alison Edwards pamphlet is available even without the managed API.
@@ -870,7 +870,7 @@ for(const query of ['Against Our Will','Susan Brownmiller']){
  const card=nodes['lib-grid'].children[0].children[0];assert.equal(card.children[0].children[1].src,brownmiller.cover);
  assert.equal(card.children[1].children.at(-1).children[0].href,brownmiller.files[0].src);
 }
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withBrownmillerFolder)'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withBrownmillerFolder)'));
 console.log('PASS Brownmiller: Radical classification, title/author safety, immutable tags, original cover/PDF/key preserved and actual folder/search/PDF/English renderer.');
 
 // Sandy Stone: include only the requested English work, preserving its existing collection.
@@ -897,7 +897,7 @@ assert.equal(classifiedStone.files,stone.files);assert.equal(classifiedStone.key
 assert.ok(classifiedStone.tags.includes(context.window.acervoTransfeminismos.name));
 assert.equal(radicalContext.classifyStone(classifiedStone).tags.filter(tag=>tag===radical.name).length,1);
 for(const other of [{...stone,author:'Outra pessoa'},{...stone,title:'O Império contra-ataca: um manifesto pós-transexual'}, {...stone,title:'Uma crítica a '+stone.title}])assert.equal(radicalContext.classifyStone(other),other);
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withStoneFolder)'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withStoneFolder)'));
 
 // Janice Raymond: classify the existing book without changing files or other collections.
 const raymond={key:'existing-raymond',title:'The Transsexual Empire: The Making of the She-Male',author:'Janice G. Raymond',language:'English',cover:'/existing-raymond.jpg',tags:['Original'],files:[{format:'pdf',src:'/existing-raymond.pdf'}]};
@@ -921,7 +921,7 @@ for(const title of ['The Transsexual Empire',raymond.title,'The Transexual Empir
  }
 }
 for(const other of [{...raymond,author:'Outra pessoa'},{...raymond,title:stone.title,author:stone.author},{...raymond,title:'Uma crítica a The Transsexual Empire'}])assert.equal(radicalContext.classifyRaymond(other),other);
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withRaymondFolder)'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withRaymondFolder)'));
 console.log('PASS Raymond: Radical classification, title/author safety, immutable tags, original cover/PDF/key preserved and actual folder/search/PDF/English renderer.');
 
 // Lesbian Nation: exact supplied cover, native ratio, existing downloads/tags unchanged.
@@ -944,7 +944,7 @@ const lesbianCard=nodes['lib-grid'].children[0].children[0];
 assert.equal(lesbianCard.children[0].children[1].src,'/assets/library-covers/lesbian-nation.png');
 assert.equal(lesbianCard.children[0].attrs.style,'aspect-ratio:auto');
 assert.equal(lesbianCard.children[1].children.at(-1).children[0].href,lesbianNation.files[0].src);
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withLesbianNationCover)'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withLesbianNationCover)'));
 console.log('PASS Lesbian Nation: identical supplied cover, native ratio, title/author safety, immutable metadata and original PDF in actual renderer.');
 
 // Amazon Odyssey: natural image height removes frame cropping and letterboxing.
@@ -963,7 +963,7 @@ assert.equal(amazonCard.children[0].attrs.style,'aspect-ratio:auto');
 assert.equal(amazonCard.children[0].children[1].attrs.style,'position:relative;height:auto;object-fit:contain;object-position:center');
 assert.equal(amazonCard.children[0].children[1].src,amazon.cover);
 assert.equal(amazonCard.children[1].children.at(-1).children[0].href,amazon.files[0].src);
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withAmazonOdysseyCover)'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withAmazonOdysseyCover)'));
 console.log('PASS Amazon Odyssey: natural aspect, no fixed-height crop/letterbox, original cover/PDF/tags retained, unrelated works untouched.');
 
 // Fifteen visible works from the user's screenshots; preserve existing collections and files.
@@ -976,7 +976,7 @@ for(const [title,author] of radicalContext.recentWorks){
  assert.deepEqual(original.tags,['Original']);assert.equal(radicalContext.classifyRecent(result).tags.filter(t=>t===radical.name).length,1);
  assert.equal(radicalContext.classifyRecent({...original,author:'Outra pessoa'}).coverNatural,undefined);
 }
-for(const page of ['public/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withRecentRadicalWorks)'));
+for(const page of ['src/pages/index.html',...generatedPages])assert.ok(fs.readFileSync(page,'utf8').includes('.map(withRecentRadicalWorks)'));
 console.log('PASS screenshot works: Radical classification, original tags/files/covers preserved, natural cover sizing, all generated pages.');
 
 vm.runInContext('globalThis.missingCover=withSuppliedMissingCovers;',radicalContext);

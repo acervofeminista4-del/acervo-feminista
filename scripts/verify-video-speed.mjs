@@ -7,7 +7,7 @@ class Element {
  addEventListener(event,handler){this.listeners[event]=handler}
  setAttribute(){}
 }
-const html=fs.readFileSync('public/index.html','utf8');
+const html=fs.readFileSync('src/pages/index.html','utf8');
 const source=html.match(/const rate=el\('label','av-ctl-rate[\s\S]*?controls.append\(rate\);/)[0];
 const controls=new Element(),media={playbackRate:1};
 vm.runInNewContext(source,{el:()=>new Element(),document:{createElement:()=>new Element()},m:media,controls});

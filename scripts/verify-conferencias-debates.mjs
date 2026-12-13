@@ -13,7 +13,7 @@ assert.equal(context.normalizeAvCategory('Entrevista / Debate'),category);
 assert.equal(context.normalizeAvCategory('Palestras & Conferências'),category);
 const saved=await context.saveAudiovisual({title:'Debate de teste',category,url:'https://example.invalid/debate.mp4'});
 assert.ok(!saved.error);assert.ok(writes.length);assert.ok(writes.some(args=>args.includes(category)));
-const html=fs.readFileSync('public/index.html','utf8');
+const html=fs.readFileSync('src/pages/index.html','utf8');
 class Element{constructor(){this.children=[];this.attrs={};this.style={};this.listeners={};}append(...x){this.children.push(...x)}setAttribute(k,v){this.attrs[k]=v}addEventListener(k,v){this.listeners[k]=v}}
 const list=new Element();let selected;
 const ui=vm.createContext({URL,document:{createTextNode:text=>({textContent:text})},window:{addEventListener(){}},requestAnimationFrame(){},el:(t,c,x)=>{const e=new Element();e.textContent=x;e.className=c;return e;},icon:()=>new Element(),$:()=>list,read:()=>[{category:'Conferências & Debates',title:'Debate de teste'}],renderBillboard(){},makeCard:item=>({title:item.title}),openManage:cat=>{selected=cat;}});
@@ -25,9 +25,9 @@ const row=list.children.find(row=>row.attrs['aria-label']===category);assert.ok(
 assert.equal(row.children[0].children[1].textContent,'1 título');
 row.children[1].children[1].children.at(-1).listeners.click();assert.equal(selected,category);
 assert.ok(html.includes('<option>Palestras &amp; Debates</option>'));
-assert.ok(fs.readFileSync('public/admin.html','utf8').includes('<option>Palestras &amp; Debates</option>'));
+assert.ok(fs.readFileSync('src/pages/admin.html','utf8').includes('<option>Palestras &amp; Debates</option>'));
 const route=ROUTES.find(r=>r.avCategory===category);assert.equal(routePath(route),'/audiovisual/conferencias-e-debates/');
-const page=fs.readFileSync('public'+routePath(route)+'index.html','utf8');assert.ok(page.includes('Palestras & Debates'));assert.ok(page.includes("'Palestras & Debates'"));
+const page=fs.readFileSync('src/pages'+routePath(route)+'index.html','utf8');assert.ok(page.includes('Palestras & Debates'));assert.ok(page.includes("'Palestras & Debates'"));
 assert.ok(fs.readFileSync('public/sitemap.xml','utf8').includes('/audiovisual/conferencias-e-debates/'));
 console.log('PASS Palestras & Debates: server normalization/save, legacy categories preserved, real row rendering, public/admin selectors, route and sitemap.');
 
@@ -35,7 +35,7 @@ assert.equal(context.normalizeAvCategory('Aulas'),'Aulas & Conferências');
 assert.equal(context.normalizeAvCategory('Aula / Conferência'),'Aulas & Conferências');
 const aulaRoute=ROUTES.find(r=>r.avCategory==='Aulas & Conferências');assert.equal(routePath(aulaRoute),'/audiovisual/aulas/');
 assert.ok(html.includes('<option>Aulas &amp; Conferências</option>'));assert.ok(!html.includes('<option>Aulas</option>'));
-assert.ok(fs.readFileSync('public/admin.html','utf8').includes('<option>Aulas &amp; Conferências</option>'));
+assert.ok(fs.readFileSync('src/pages/admin.html','utf8').includes('<option>Aulas &amp; Conferências</option>'));
 vm.runInContext("read=()=>[{category:'Aulas',title:'Aula existente'}];",ui);list.children=[];ui.render();
 const aulaRow=list.children.find(row=>row.attrs['aria-label']==='Aulas & Conferências');assert.ok(aulaRow);assert.equal(aulaRow.children[0].children[1].textContent,'1 título');
 aulaRow.children[1].children[1].children.at(-1).listeners.click();assert.equal(selected,'Aulas & Conferências');
@@ -45,7 +45,7 @@ vm.runInContext("read=()=>['Palestras & Conferências','Entrevista / Debate','Pa
 assert.equal(list.children.filter(row=>row.attrs['aria-label']===category).length,1);
 assert.equal(list.children.find(row=>row.attrs['aria-label']===category).children[0].children[1].textContent,'3 títulos');
 assert.ok(!list.children.some(row=>row.attrs['aria-label']==='Palestras e conferências'));
-for(const path of ['public/index.html','public/admin.html'])assert.ok(!fs.readFileSync(path,'utf8').includes('<option>Palestras &amp; Conferências</option>'));
+for(const path of ['src/pages/index.html','src/pages/admin.html'])assert.ok(!fs.readFileSync(path,'utf8').includes('<option>Palestras &amp; Conferências</option>'));
 assert.ok(!ROUTES.some(r=>r.slug==='palestras-e-conferencias'));
 const redirect=JSON.parse(fs.readFileSync('vercel.json','utf8')).redirects.find(r=>r.source==='/audiovisual/palestras-e-conferencias/:path*');
 assert.equal(redirect.destination,'/audiovisual/conferencias-e-debates/:path*');assert.equal(redirect.permanent,true);
@@ -60,7 +60,7 @@ console.log('PASS ampersands: all audiovisual row names standardized; previous n
 
 const expectedRowNames=['Filmes & Documentários','Palestras & Debates','Entrevistas','Aulas & Conferências','Seminário','Áudios & Podcasts','Registros de Manifestações','Galeria de Imagens'];
 assert.deepEqual(list.children.map(row=>row.attrs['aria-label']).filter(name=>name!=='Adicionados recentemente'),expectedRowNames);
-for(const path of ['public/index.html','public/admin.html'])assert.ok(fs.readFileSync(path,'utf8').includes('<option value="Galeria de imagens">Galeria de Imagens</option>'));
+for(const path of ['src/pages/index.html','src/pages/admin.html'])assert.ok(fs.readFileSync(path,'utf8').includes('<option value="Galeria de imagens">Galeria de Imagens</option>'));
 console.log('PASS title capitalization: every audiovisual row uses capitalized main words, public/admin gallery label capitalized without changing stored category.');
 
 const videoId='TQa0La1YlFw';
@@ -87,8 +87,8 @@ function optionValues(page,id){
  return [...select[1].matchAll(/<option(?: value="([^"]*)")?>([^<]*)<\/option>/g)].map(m=>(m[1]||m[2]).replaceAll('&amp;','&'));
 }
 assert.deepEqual(optionValues(html,'av-category'),categories);
-assert.deepEqual(optionValues(fs.readFileSync('public/admin.html','utf8'),'av-form-category'),categories);
-for(const r of ROUTES)assert.deepEqual(optionValues(fs.readFileSync('public'+routePath(r)+'index.html','utf8'),'av-category'),categories);
+assert.deepEqual(optionValues(fs.readFileSync('src/pages/admin.html','utf8'),'av-form-category'),categories);
+for(const r of ROUTES)assert.deepEqual(optionValues(fs.readFileSync('src/pages'+routePath(r)+'index.html','utf8'),'av-category'),categories);
 for(const c of categories){
  assert.equal(context.normalizeAvCategory(c),c);
  const url='https://example.invalid/seminario.mp4';

@@ -8,7 +8,7 @@ for(const path of ['/admin/:path*','/admin.html']){
  for(const value of ['acervofeminista.org','www.acervofeminista.org','www.acervofeminista.site.evil.invalid'])assert.ok(!host.test(value));
  assert.ok(rule.destination.startsWith('https://acervofeminista.org/admin'));
 }
-for(const file of ['public/index.html','public/secao/audiovisual/index.html']){
+for(const file of ['src/pages/index.html','src/pages/secao/audiovisual/index.html']){
  const html=fs.readFileSync(file,'utf8');assert.match(html,/<a href="https:\/\/acervofeminista.org\/admin"[^>]*>Área administrativa<\/a>/);
  assert.ok(html.includes("a.href='https://acervofeminista.org/admin';a.textContent='Área administrativa'"));
 }

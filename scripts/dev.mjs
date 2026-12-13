@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 for (const file of ['.env.development.local', '.env.local']) if (existsSync(file)) process.loadEnvFile(file);
 
 const root = process.cwd();
-const publicDir = path.join(root, 'public');
+const publicDir = path.join(root, 'dist');
 const port = Number(process.env.PORT) || 3000;
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.vtt': 'text/vtt', '.json': 'application/json', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.bib': 'application/x-bibtex; charset=utf-8', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.pdf': 'application/pdf' };
 
