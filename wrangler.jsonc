@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "acervo-feminista",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  "alias": { "@vercel/blob": "./cloudflare/blob.js" },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "acervo-feminista-media" }],
+  "triggers": { "crons": ["0 6 * * *"] },
+  "vars": { "NEXT_PUBLIC_SITE_URL": "https://acervofeminista.org" },
+  "observability": { "enabled": true }
+}

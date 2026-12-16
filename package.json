@@ -12,8 +12,12 @@
     "jose": "^6.1.0"
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1192.0",
+    "@aws-sdk/lib-storage": "^3.1192.0",
     "@neon/auth": "^0.8.2",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20261210.1",
+    "wrangler": "^4.175.0"
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
@@ -28,6 +32,12 @@
     "predev": "npm run build",
     "dev:astro": "astro dev",
     "preview": "astro preview",
-    "test": "node scripts/verify-astro.mjs && node scripts/verify-all.mjs"
+    "test": "node scripts/verify-astro.mjs && node scripts/verify-all.mjs",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "dev:cloudflare": "npm run build:cloudflare && wrangler dev",
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
+    "check:cloudflare": "npm run build:cloudflare && wrangler deploy --dry-run",
+    "smoke:cloudflare": "node scripts/smoke-cloudflare.mjs",
+    "migrate:cloudflare": "node scripts/migrate-blob-to-r2.mjs"
   }
 }
