@@ -38,6 +38,9 @@
     "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
     "check:cloudflare": "npm run build:cloudflare && wrangler deploy --dry-run",
     "smoke:cloudflare": "node scripts/smoke-cloudflare.mjs",
-    "migrate:cloudflare": "node scripts/migrate-blob-to-r2.mjs"
+    "migrate:cloudflare": "node scripts/migrate-blob-to-r2.mjs",
+    "start": "node server/start.mjs",
+    "build:render": "node scripts/build-render.mjs",
+    "backup:render": "node scripts/backup-render.mjs"
   }
 }

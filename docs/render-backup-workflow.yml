@@ -1,0 +1,28 @@
+name: Backup do site Render (opt-in)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: render-daily-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    # Disabled by default: never starts writing production data on merge alone.
+    if: vars.RENDER_BACKUPS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.0'
+      - name: Executar backup autenticado
+        run: node scripts/backup-render.mjs
+        env:
+          RENDER_BACKUP_URL: ${{ vars.RENDER_BACKUP_URL }}
+          RENDER_CRON_SECRET: ${{ secrets.RENDER_CRON_SECRET }}

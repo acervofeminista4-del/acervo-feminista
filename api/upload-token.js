@@ -17,6 +17,11 @@ export default async function handler(req, res) {
         return {
           ...uploadPolicy(contentType),
           addRandomSuffix: true,
+          // Outside Vercel the SDK needs an explicit public callback endpoint.
+          // Never derive it from the caller's Host or forwarded headers.
+          ...(typeof process !== 'undefined' && process.env.RENDER_EXTERNAL_URL
+            ? { callbackUrl: new URL('/api/upload-token', process.env.RENDER_EXTERNAL_URL).href }
+            : {}),
           tokenPayload: JSON.stringify({ email: user.email }),
         };
       },
