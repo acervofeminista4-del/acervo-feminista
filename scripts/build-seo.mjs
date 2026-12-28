@@ -215,7 +215,7 @@ for (const r of ROUTES) {
 
 const today = new Date().toISOString().slice(0, 10);
 const url = (loc, priority, freq = 'weekly') => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[url(SITE + '/', '1.0'), ...ROUTES.map((r) => url(urlOf(r), r.kind === 'categoria' ? '0.8' : '0.7'))].join('\n')}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[url(SITE + '/', '1.0'), url(SITE + '/apoie/', '0.7'), url(SITE + '/tribunas-de-debates/', '0.8'), ...ROUTES.map((r) => url(urlOf(r), r.kind === 'categoria' ? '0.8' : '0.7'))].join('\n')}\n</urlset>\n`;
 await writeFile(path.join(publicDir, 'sitemap.xml'), sitemap);
 
 console.log(`Geradas ${ROUTES.length} páginas, sitemap.xml e assets/routes.js (${allEntries.length} entradas lidas do banco).`);

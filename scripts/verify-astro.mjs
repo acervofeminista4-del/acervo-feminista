@@ -11,7 +11,8 @@ async function files(dir) {
 }
 
 const pages = (await files('src/pages')).filter(file => file.endsWith('.html'));
-assert.equal(pages.length, 28);
+assert.equal(pages.length, 30);
+for (const route of ['apoie', 'tribunas-de-debates']) assert.ok(pages.includes(`src/pages/${route}/index.html`));
 for (const page of pages) {
   const relative = path.relative('src/pages', page);
   assert.deepEqual(await readFile(path.join('dist', relative)), await readFile(page), relative);

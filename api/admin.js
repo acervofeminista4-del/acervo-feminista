@@ -7,7 +7,7 @@ export default async function handler(req,res){
  if(req.method==='OPTIONS')return res.status(204).end();const user=await requireAdmin(req);if(req.method==='GET'&&req.query.kind==='whoami')return send(res,200,{admin:!!user});if(!user)return send(res,401,{error:'Acesso administrativo não autorizado.'});
  try{
   if(req.method==='GET'){
-   if(req.query.kind==='entries')return send(res,200,{entries:await sql`SELECT id,entry_key,title,body,section,metadata,updated_at FROM public.content_entries WHERE COALESCE(metadata->>'type','entry') NOT IN ('discussion-topic','discussion-comment','audiovisual','library') ORDER BY updated_at DESC`});
+   if(req.query.kind==='entries')return send(res,200,{entries:await sql`SELECT id,entry_key,title,body,section,metadata,updated_at FROM public.content_entries WHERE COALESCE(metadata->>'type','entry') NOT IN ('tribune','donation-settings','library-folder','discussion-topic','discussion-comment','audiovisual','library') ORDER BY updated_at DESC`});
    if(req.query.kind==='articles')return send(res,200,{articles:await sql`SELECT * FROM public.articles ORDER BY updated_at DESC`});
    if(req.query.kind==='audiovisual')return send(res,200,{items:(await sql`SELECT entry_key,title,body,section,metadata FROM public.content_entries WHERE metadata->>'type'='audiovisual' ORDER BY updated_at DESC`).map(mapAudiovisual)});
    if(req.query.kind==='library')return send(res,200,{items:(await sql`SELECT entry_key,title,body,section,metadata FROM public.content_entries WHERE metadata->>'type'='library' ORDER BY updated_at DESC`).map(mapLibrary)});

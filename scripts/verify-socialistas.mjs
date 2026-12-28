@@ -13,11 +13,12 @@ assert.equal(book.coverAspect,cover.readUInt32BE(16)+'/'+cover.readUInt32BE(20))
 const managed={...book,key:'managed',cover:'/old.png',coverAspect:undefined,tags:['Original'],files:[{format:'epub',src:'/keep.epub'}]};
 const combined=merge([managed]);assert.equal(combined.length,21);assert.equal(combined[0].key,'managed');assert.equal(combined[0].coverAspect,book.coverAspect);assert.equal(combined[0].files[0].src,'/keep.epub');assert.ok(combined[0].tags.includes('Original'));assert.equal(managed.cover,'/old.png');
 class Element {
- constructor(){this.children=[];this.value='';this.attrs={};this.hidden=false;}
+ constructor(){this.dataset={};this.children=[];this.value='';this.attrs={};this.hidden=false;}
  append(...children){this.children.push(...children)}replaceChildren(...children){this.children=children}setAttribute(k,v){this.attrs[k]=v}addEventListener(){}
 }
 const nodes=Object.fromEntries(['lib-grid','lib-count','lib-q','lib-format','lib-lang','lib-all','lib-liberal-folder','lib-trans-folder','lib-negros-folder','lib-socialistas-folder','lib-folder-title'].map(id=>[id,new Element()]));
-const callbacks=[];context.document={getElementById:id=>nodes[id],addEventListener:(event,cb)=>{if(event==='DOMContentLoaded')callbacks.push(cb)},createElement:()=>new Element(),createTextNode:text=>({textContent:text})};context.localStorage={getItem:()=>null};
+nodes['lib-all'].parentElement=new Element();
+const callbacks=[];context.document={querySelectorAll:()=>[],getElementById:id=>nodes[id],addEventListener:(event,cb)=>{if(event==='DOMContentLoaded')callbacks.push(cb)},createElement:()=>new Element(),createTextNode:text=>({textContent:text})};context.localStorage={getItem:()=>null};
 context.fetch=async()=>{throw new Error('offline')};
 const html=fs.readFileSync('src/pages/index.html','utf8');vm.runInContext(html.match(/<script id="acervo-library-a11y">([\s\S]*?)<\/script>/)[1],context);callbacks.at(-1)();await new Promise(resolve=>setImmediate(resolve));
 nodes['lib-socialistas-folder'].onclick();assert.equal(nodes['lib-grid'].children.length,21);assert.equal(nodes['lib-socialistas-folder'].attrs['aria-pressed'],'true');assert.equal(nodes['lib-folder-title'].textContent,name);
