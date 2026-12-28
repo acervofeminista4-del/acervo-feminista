@@ -58,6 +58,15 @@ os demais scripts do projeto. Depois execute `npm run build` e `npm test`.
 Os testes exercitam os handlers e formulários reais com autenticação, DOM e banco
 simulados, além das validações e da preservação dos arquivos existentes. Não
 comprovam conexão com Neon, sessão real, aprovação editorial nem um pagamento.
-A autenticação atual não autoriza origens arbitrárias de preview; não foi adicionado
-bypass de autenticação. Para validar envio/moderação em um ambiente publicado é
-necessária uma sessão autorizada pela configuração de autenticação existente.
+A autenticação não autoriza origens arbitrárias de preview. Apenas em
+`VERCEL_ENV=preview`, o proxy aceita as origens HTTPS exatas de `VERCEL_URL` e
+`VERCEL_BRANCH_URL`, fornecidas pela Vercel no servidor. Sem essas variáveis,
+as origens adicionais continuam bloqueadas. A lista de produção não muda;
+não há wildcard de `vercel.app` nem bypass de sessão ou de permissões.
+
+O Neon Auth também precisa autorizar a origem exata na lista de domínios confiáveis
+da branch de teste (https://neon.com/docs/auth/guides/configure-domains). Esta mudança
+não altera essa configuração do provedor. Não use `https://*.vercel.app`. As variáveis
+de banco e autenticação da prévia devem apontar para o mesmo ambiente de teste,
+separado da produção. Para validar envio/moderação em um ambiente publicado é
+necessária uma sessão autorizada de teste; não compartilhe senhas ou tokens no chat.
