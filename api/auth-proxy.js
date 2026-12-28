@@ -1,9 +1,19 @@
 const SITE_ORIGINS=new Set(['https://acervofeminista.org','https://www.acervofeminista.org','https://acervofeminista.site','https://www.acervofeminista.site']);
 const SAFE_PATH=/^[a-zA-Z0-9/_-]{1,80}$/;
 
+// Only Vercel's server-side deployment metadata may add preview origins.
+// Never trust Host/X-Forwarded-Host or a wildcard covering other Vercel projects.
+const trustedOrigin=(origin)=>{
+ if(SITE_ORIGINS.has(origin))return true;
+ if(process.env.VERCEL_ENV!=='preview')return false;
+ return [process.env.VERCEL_URL,process.env.VERCEL_BRANCH_URL].some(host=>
+  typeof host==='string'&&/^[a-z0-9-]+\.vercel\.app$/i.test(host)&&origin===`https://${host}`
+ );
+};
+
 const siteOrigin=(req)=>{
  const origin=String(req.headers.origin||'');
- if(origin)return SITE_ORIGINS.has(origin)?origin:null;
+ if(origin)return trustedOrigin(origin)?origin:null;
  // Requests without Origin (for example session reads) use the current site.
  return 'https://acervofeminista.org';
 };
