@@ -144,4 +144,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://acervofeminista.org/apoie/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://acervofeminista.org/tribunas-de-debates/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

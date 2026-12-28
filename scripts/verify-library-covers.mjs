@@ -26,7 +26,7 @@ assert.equal(new Set(covers.map(c=>c.cover)).size,20);
 console.log('PASS: 20 local covers; title/author matching, language editions, volume safety, immutable enrichment, original files/tags preserved.');
 // Exercise actual inline library renderer against a simulated public catalog.
 class Element {
- constructor(){this.children=[];this.value='';this.attrs={};this.textContent='';this.hidden=false;}
+ constructor(){this.dataset={};this.children=[];this.value='';this.attrs={};this.textContent='';this.hidden=false;}
  append(...children){this.children.push(...children)}
  replaceChildren(...children){this.children=children}
  setAttribute(k,v){this.attrs[k]=v}
@@ -36,10 +36,11 @@ const nodes=Object.fromEntries(['lib-grid','lib-count','lib-q','lib-format','lib
 vm.runInContext(fs.readFileSync('public/assets/transfeminismos-library.js','utf8'),context);
 // Isolate existing collection fixtures; exercise the real new collection below.
 context.window.acervoFeminismosNegros={name:'Feminismos Negros: História, Perspectiva e Crítica',merge:items=>items};
+nodes['lib-all'].parentElement=new Element();
 const callbacks=[];
 const html=fs.readFileSync('src/pages/index.html','utf8');
 const inline=html.match(/<script id="acervo-library-a11y">([\s\S]*?)<\/script>/)[1];
-context.document={getElementById:id=>nodes[id],addEventListener:(event,cb)=>{if(event==='DOMContentLoaded')callbacks.push(cb)},createElement:()=>new Element(),createTextNode:text=>({textContent:text})};
+context.document={querySelectorAll:()=>[],getElementById:id=>nodes[id],addEventListener:(event,cb)=>{if(event==='DOMContentLoaded')callbacks.push(cb)},createElement:()=>new Element(),createTextNode:text=>({textContent:text})};
 context.localStorage={getItem:()=>null};
 context.fetch=async(url)=>url.includes('transfeminismos-data')?({ok:true,json:async()=>[]}):({ok:true,json:async()=>({library:[...covers.map(c=>({...c,files:[{format:'pdf',src:'/book.pdf'}]})),{...unrelated,files:[{format:'pdf',src:'/other.pdf'}]}]})});
 vm.runInContext(inline,context);

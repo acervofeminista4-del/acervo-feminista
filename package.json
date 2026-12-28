@@ -41,6 +41,7 @@
     "migrate:cloudflare": "node scripts/migrate-blob-to-r2.mjs",
     "start": "node server/start.mjs",
     "build:render": "node scripts/build-render.mjs",
-    "backup:render": "node scripts/backup-render.mjs"
+    "backup:render": "node scripts/backup-render.mjs",
+    "build:initiatives": "esbuild client/donations.js client/tribunes.js --bundle --minify --format=esm --outdir=public/assets --entry-names=[name].bundle"
   }
 }
