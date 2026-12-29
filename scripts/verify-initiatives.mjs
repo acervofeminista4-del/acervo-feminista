@@ -80,9 +80,12 @@ const ui=vm.createContext({$,document:{createElement:()=>new Element()},Option:c
 vm.runInContext(fs.readFileSync('client/initiatives-admin.js','utf8').replace('export ',''),ui);
 const load=ui.initInitiativesAdmin({$,api:ui.api,message:ui.message});await load();
 assert.equal($('donation-pix').value,'public-pix');assert.equal($('folders-list').children[0].textContent,'Minha pasta, inteira');
+$('donation-pix').value='Rascunho Pix';$('donation-link').value='https://payments.example/rascunho';
 $('folder-name').value='Nova pasta';await $('folder-form').handlers.submit({preventDefault(){}});assert.equal(saved.at(-1).action,'createFolder');
+assert.equal($('donation-pix').value,'Rascunho Pix','Criar uma pasta não pode sobrescrever os destinos ainda não salvos.');
+assert.equal($('donation-link').value,'https://payments.example/rascunho');
 $('folder-pick').value='Minha pasta, inteira';$('lib-tags').value='Outra pasta';$('folder-add-book').onclick();$('folder-add-book').onclick();assert.equal($('lib-tags').value,'Outra pasta\nMinha pasta, inteira');
-await $('donations-form').handlers.submit({preventDefault(){}});assert.equal(saved.at(-1).paymentUrl,settings.donations.paymentUrl);
+await $('donations-form').handlers.submit({preventDefault(){}});assert.equal(saved.at(-1).paymentUrl,'https://payments.example/rascunho');
 console.log('PASS actual admin controls: settings load, empty folder creation, comma-preserving membership with deduplication, donation destination save.');
 
 const html=fs.readFileSync('src/pages/index.html','utf8');
@@ -111,10 +114,10 @@ console.log('PASS actual donation page: both channels, public recipient/link, cl
 const publicNodes=new Map(),get=id=>{if(!publicNodes.has(id))publicNodes.set(id,new Element());return publicNodes.get(id);};
 for(const id of ['tribune-title','tribune-form']){get(id).scrollIntoView=()=>{};get(id).focus=()=>{};}
 get('tribune-form').reset=()=>{get('tribune-title').value='';get('tribune-body').value='';};
-let sent,expired=false;
+let sent,expired=false,rejectedSession=false;
 const publicAuth={getSession:async()=>({data:{user:{id:'fixture-user'}}}),token:async()=>expired?{error:{message:'Expired'}}:{data:{token:'fixture-token'}},signIn:{email:async()=>({data:{user:{id:'fixture-user'}}})},signOut:async()=>({})};
 const publicUI=vm.createContext({document:{getElementById:get,createElement:()=>new Element()},createAuthClient:()=>publicAuth,location:{origin:'https://site.example',search:'?texto='+rootId},URLSearchParams,Date,Map,fetch:async(url,options)=>{
- if(options?.method==='POST'){sent=JSON.parse(options.body);return{ok:true,json:async()=>({message:'Enviado para aprovação.'})};}
+ if(options?.method==='POST'){if(rejectedSession)return{ok:false,status:401,json:async()=>({error:'Entre na sua conta para enviar um texto.'})};sent=JSON.parse(options.body);return{ok:true,json:async()=>({message:'Enviado para aprovação.'})};}
  return{ok:true,json:async()=>({items:[{...publicTribune(root),title:'<img src=x onerror=alert(1)> '},{...publicTribune(reply)}],nextOffset:null})};
 }});
 vm.runInContext(fs.readFileSync('client/tribunes.js','utf8').replace(/^import .*;\n/gm,''),publicUI);await new Promise(resolve=>setTimeout(resolve,0));
@@ -123,5 +126,35 @@ const first=get('debate-texts').children[0];assert.match(first.children[0].textC
 first.children.at(-1).onclick();assert.match(get('reply-context').textContent,/Réplica a:/);
 get('tribune-title').value='Minha réplica';get('tribune-body').value='Corpo da réplica';get('tribune-author').value='Assinatura';
 await get('tribune-form').handlers.submit({preventDefault(){}});assert.equal(sent.parentId,rootId);assert.equal(sent.action,'submitTribune');assert.equal(sent.body,'Corpo da réplica');assert.match(get('submission-status').textContent,/aprovação/);assert.equal(get('tribune-body').value,'');
+rejectedSession=true;get('tribune-body').value='Rascunho após rejeição do servidor';await get('tribune-form').handlers.submit({preventDefault(){}});assert.equal(get('tribune-body').value,'Rascunho após rejeição do servidor');assert.equal(get('tribune-send').disabled,true,'HTTP 401 deve pedir novo login, mesmo quando auth.token ainda retorna um token.');assert.equal(get('tribune-login').hidden,false);assert.match(get('submission-status').textContent,/Sessão expirada/);
+await get('tribune-login').handlers.submit({preventDefault(){},submitter:new Element()});rejectedSession=false;
 expired=true;get('tribune-body').value='Rascunho preservado';await get('tribune-form').handlers.submit({preventDefault(){}});assert.equal(get('tribune-body').value,'Rascunho preservado');assert.equal(get('tribune-send').disabled,true);assert.match(get('submission-status').textContent,/Sessão expirada/);
 console.log('PASS actual Tribunas page: public thread reading, literal untrusted text, linked reply submission, pending confirmation and expired-session draft preservation.');
+
+// Slow or failed pages must remain retryable without duplicate debates/replies.
+for (const isThread of [false,true]) {
+ let completePage, pageRequests=0, fail=true;
+ const paginationNodes=new Map(),paginationGet=id=>{if(!paginationNodes.has(id))paginationNodes.set(id,new Element());return paginationNodes.get(id);};
+ const urls=[];
+ const paginationUI=vm.createContext({document:{getElementById:paginationGet,createElement:()=>new Element()},createAuthClient:()=>publicAuth,location:{origin:'https://site.example',search:isThread?'?texto='+rootId:''},URLSearchParams,Date,Map,fetch:async url=>{
+  urls.push(url);pageRequests++;
+  if(pageRequests===1)return{ok:true,json:async()=>({items:[publicTribune(root)],nextOffset:50})};
+  if(fail){fail=false;return{ok:false,status:503,json:async()=>({error:'Indisponível para teste'})};}
+  return new Promise(resolve=>{completePage=()=>resolve({ok:true,json:async()=>({items:[publicTribune(reply)],nextOffset:null})});});
+ }});
+ vm.runInContext(fs.readFileSync('client/tribunes.js','utf8').replace(/^import .*;\n/gm,''),paginationUI);await new Promise(resolve=>setTimeout(resolve,0));
+ const button=paginationGet(isThread?'debate-more':'tribune-more');
+ await button.onclick();
+ assert.equal(button.disabled,false);assert.equal(button.hidden,false);
+ assert.match(paginationGet('tribune-status').textContent,/Indisponível/);
+ const firstClick=button.onclick(),secondClick=button.onclick();
+ assert.equal(pageRequests,3,'Cliques simultâneos não podem solicitar a mesma página duas vezes.');
+ assert.equal(button.disabled,true);
+ assert.equal(urls[1],urls[2],'A tentativa após erro deve manter o mesmo offset.');
+ assert.match(urls[2],/offset=50/);
+ completePage();await Promise.all([firstClick,secondClick]);
+ assert.equal(paginationGet(isThread?'debate-texts':'tribune-list').children.length,2);
+ assert.equal(button.hidden,true);assert.equal(button.disabled,false);
+ assert.equal(paginationGet('tribune-status').textContent,'');
+}
+console.log('PASS debates/replies pagination: single pending request, preserved offset after failure, retry, no duplicates, final hidden control.');

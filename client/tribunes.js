@@ -6,7 +6,11 @@ let parentId = '', nextOffset = null, signedIn = false;
 async function request(url, options = {}) {
   const res = await fetch(url, options);
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Não foi possível carregar os debates. Tente novamente.');
+  if (!res.ok) {
+    const error = new Error(data.error || 'Não foi possível carregar os debates. Tente novamente.');
+    error.status = res.status;
+    throw error;
+  }
   return data;
 }
 function sessionState(user) {
@@ -45,7 +49,12 @@ $('tribune-form').addEventListener('submit', async e => {
     const result = await request('/api/initiatives', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ action: 'submitTribune', parentId, title: $('tribune-title').value, authorName: $('tribune-author').value, body: $('tribune-body').value }) });
     $('submission-status').textContent = result.message;
     $('tribune-form').reset(); cancelReply();
-  } catch (error) { $('submission-status').textContent = error.message; }
+  } catch (error) {
+    if (error.status === 401) {
+      sessionState(null);
+      $('submission-status').textContent = 'Sessão expirada. Entre novamente; seu rascunho foi mantido nesta página.';
+    } else $('submission-status').textContent = error.message;
+  }
   finally { $('tribune-send').disabled = !signedIn; }
 });
 async function list(append = false) {
@@ -77,8 +86,18 @@ async function thread(id, append = false) {
     const button = text('button', 'Responder / rebater este texto'); button.type = 'button'; button.onclick = () => reply(item); article.append(button); $('debate-texts').append(article);
   }
 }
-$('tribune-more').onclick = () => list(true).catch(e => { $('tribune-status').textContent = e.message; });
+function paginate(buttonId, load) {
+  const button = $(buttonId);
+  button.onclick = async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    try { await load(); $('tribune-status').textContent = ''; }
+    catch (e) { $('tribune-status').textContent = e.message; }
+    finally { button.disabled = false; }
+  };
+}
+paginate('tribune-more', () => list(true));
 auth.getSession().then(r => sessionState(r.data?.user)).catch(() => sessionState(null));
 const id = new URLSearchParams(location.search).get('texto');
-$('debate-more').onclick = () => thread(id, true).catch(e => { $('tribune-status').textContent = e.message; });
+paginate('debate-more', () => thread(id, true));
 (id ? thread(id) : list()).catch(e => { $('tribune-status').textContent = e.message; });

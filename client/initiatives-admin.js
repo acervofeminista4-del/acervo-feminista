@@ -3,11 +3,13 @@ export function initInitiativesAdmin({ $, api, message }) {
   const report = error => message('panel-message', error.message, 'error');
   let nextOffset = null;
   const text = (tag, value) => { const el = document.createElement(tag); el.textContent = value; return el; };
-  async function settings() {
+  async function settings({ loadDonations = true } = {}) {
     const data = await api('/api/initiatives?kind=settings');
-    $('donation-recipient').value = data.donations.recipient;
-    $('donation-pix').value = data.donations.pix;
-    $('donation-link').value = data.donations.paymentUrl;
+    if (loadDonations) {
+      $('donation-recipient').value = data.donations.recipient;
+      $('donation-pix').value = data.donations.pix;
+      $('donation-link').value = data.donations.paymentUrl;
+    }
     $('folders-list').replaceChildren();
     $('folder-pick').replaceChildren(new Option('Selecione uma pasta', ''));
     for (const folder of data.folders) {
@@ -48,7 +50,7 @@ export function initInitiativesAdmin({ $, api, message }) {
   });
   $('folder-form').addEventListener('submit', async e => {
     e.preventDefault();
-    try { await post({ action: 'createFolder', name: $('folder-name').value }); $('folder-name').value = ''; await settings(); message('panel-message', 'Pasta disponível. Edite uma obra para incluí-la nessa pasta.'); }
+    try { await post({ action: 'createFolder', name: $('folder-name').value }); $('folder-name').value = ''; await settings({ loadDonations: false }); message('panel-message', 'Pasta disponível. Edite uma obra para incluí-la nessa pasta.'); }
     catch (e) { report(e); }
   });
   $('folder-add-book').onclick = () => {
