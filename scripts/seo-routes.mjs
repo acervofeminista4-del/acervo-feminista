@@ -1,4 +1,4 @@
-export const SITE = 'https://www.acervofeminista.site';
+export const SITE = 'https://acervofeminista.org';
 
 // kind: categoria | secao | audiovisual. `target` is applied by /assets/routes.js in the browser.
 export const ROUTES = [

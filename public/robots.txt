@@ -6,4 +6,4 @@ Disallow: /senha
 Disallow: /senha.html
 Disallow: /api/
 
-Sitemap: https://www.acervofeminista.site/sitemap.xml
+Sitemap: https://acervofeminista.org/sitemap.xml
