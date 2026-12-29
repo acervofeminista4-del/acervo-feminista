@@ -33,7 +33,7 @@
   function setMeta(route) {
     var title = route ? route.title : document.documentElement.getAttribute('data-home-title');
     var desc = route ? route.description : document.documentElement.getAttribute('data-home-desc');
-    var url = 'https://www.acervofeminista.site' + (route ? route.path : '/');
+    var url = 'https://acervofeminista.org' + (route ? route.path : '/');
     if (title) document.title = title;
     var d = document.querySelector('meta[name="description"]'); if (d && desc) d.setAttribute('content', desc);
     var c = document.querySelector('link[rel="canonical"]'); if (c) c.setAttribute('href', url);
