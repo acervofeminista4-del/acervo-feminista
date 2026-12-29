@@ -2327,7 +2327,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
         }
 
         function getFilteredEntries(forceLang = null) {
-            state.search = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+            state.search = (document.getElementById('search-input')?.value || '').trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
             state.language = document.getElementById('language-filter')?.value || 'all';
             state.sort = document.getElementById('sort-select')?.value || 'recent';
 
@@ -2359,7 +2359,7 @@ summary: "Entrada submetida ao repositório enciclopédico."
                         e.summary,
                         e.translator || '',
                         ...(e.axes || [])
-                    ].join(' ').toLowerCase();
+                    ].join(' ').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
                     return haystack.includes(state.search);
                 });
             }
